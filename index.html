@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#15151e" />
+    <title>Predestinato — Comenzá tu carrera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="garage-shell">
+      <div class="ambient ambient--one" aria-hidden="true"></div>
+      <div class="ambient ambient--two" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Predestinato, inicio">
+          <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>PREDESTINATO</span>
+        </a>
+        <div class="season-tag"><span></span> UNA VIDA · UNA CARRERA</div>
+      </header>
+
+      <section class="hero" id="intro-screen" aria-labelledby="screen-title">
+        <div class="hero__copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> SIMULADOR DE CARRERA</p>
+          <h1 id="screen-title">Tu historia.<br /><em>Tu legado.</em></h1>
+          <p class="hero__description">
+            Empezá desde cero y construí una vida en el automovilismo. Cada decisión,
+            cada riesgo y cada décima pueden cambiar tu destino.
+          </p>
+          <button class="intro-button" type="button" id="create-driver-button">
+            <span>CREAR TU IDENTIDAD</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+          </button>
+          <p class="intro-note">NUEVA PARTIDA · UNA DECISIÓN A LA VEZ</p>
+        </div>
+        <div class="hero__race-line" aria-hidden="true"><span>START</span><i></i><b>01</b></div>
+      </section>
+
+      <form class="setup-card" id="career-form" novalidate hidden>
+        <div class="setup-card__heading">
+          <div>
+            <button class="back-button" type="button" id="back-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M10 7l-5 5 5 5" /></svg>
+              VOLVER
+            </button>
+            <p class="section-kicker">TU IDENTIDAD</p>
+            <h2>Creá tu identidad</h2>
+            <p class="setup-card__intro">Todavía no empezó la carrera. Primero definí quién va a vivirla.</p>
+          </div>
+          <button class="random-button" type="button" id="randomize-button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" /></svg>
+            AL AZAR
+          </button>
+        </div>
+
+        <div class="identity-grid">
+          <label class="field field--wide">
+            <span>NOMBRE DEL PILOTO</span>
+            <input id="driver-name" name="driverName" type="text" maxlength="24" placeholder="Escribí tu nombre" autocomplete="name" />
+          </label>
+
+          <div class="field field--country">
+            <span>PAÍS DE NACIMIENTO</span>
+            <div class="country-picker" id="country-picker">
+              <button class="country-picker__trigger" id="country-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span id="country-trigger-content">Elegí un país</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+              </button>
+              <div class="country-picker__menu" id="country-menu" role="listbox" aria-label="País de nacimiento" hidden>
+                <button type="button" role="option" data-value="Argentina" data-flag="assets/flags/ar.png"><img src="assets/flags/ar.png" alt="" />Argentina</button>
+                <button type="button" role="option" data-value="Brasil" data-flag="assets/flags/br.png"><img src="assets/flags/br.png" alt="" />Brasil</button>
+                <button type="button" role="option" data-value="Inglaterra" data-flag="assets/flags/england.png"><img src="assets/flags/england.png" alt="" />Inglaterra</button>
+                <button type="button" role="option" data-value="España" data-flag="assets/flags/es.png"><img src="assets/flags/es.png" alt="" />España</button>
+                <button type="button" role="option" data-value="Francia" data-flag="assets/flags/fr.png"><img src="assets/flags/fr.png" alt="" />Francia</button>
+                <button type="button" role="option" data-value="Italia" data-flag="assets/flags/it.png"><img src="assets/flags/it.png" alt="" />Italia</button>
+                <button type="button" role="option" data-value="Alemania" data-flag="assets/flags/de.png"><img src="assets/flags/de.png" alt="" />Alemania</button>
+                <button type="button" role="option" data-value="Países Bajos" data-flag="assets/flags/nl.png"><img src="assets/flags/nl.png" alt="" />Países Bajos</button>
+                <button type="button" role="option" data-value="Bélgica" data-flag="assets/flags/be.png"><img src="assets/flags/be.png" alt="" />Bélgica</button>
+                <button type="button" role="option" data-value="Portugal" data-flag="assets/flags/pt.png"><img src="assets/flags/pt.png" alt="" />Portugal</button>
+              </div>
+              <select id="country" name="country" tabindex="-1" aria-hidden="true">
+                <option value="">Elegí un país</option>
+                <option value="Argentina" data-flag="assets/flags/ar.png">Argentina</option>
+                <option value="Brasil" data-flag="assets/flags/br.png">Brasil</option>
+                <option value="Inglaterra" data-flag="assets/flags/england.png">Inglaterra</option>
+                <option value="España" data-flag="assets/flags/es.png">España</option>
+                <option value="Francia" data-flag="assets/flags/fr.png">Francia</option>
+                <option value="Italia" data-flag="assets/flags/it.png">Italia</option>
+                <option value="Alemania" data-flag="assets/flags/de.png">Alemania</option>
+                <option value="Países Bajos" data-flag="assets/flags/nl.png">Países Bajos</option>
+                <option value="Bélgica" data-flag="assets/flags/be.png">Bélgica</option>
+                <option value="Portugal" data-flag="assets/flags/pt.png">Portugal</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="field field--code">
+            <span>ABREVIACIÓN</span>
+            <input id="driver-code" name="driverCode" type="text" minlength="3" maxlength="3" placeholder="LOP" autocomplete="off" spellcheck="false" aria-describedby="driver-code-help" />
+            <small id="driver-code-help">TRES LETRAS</small>
+          </label>
+
+          <label class="field field--number">
+            <span>DORSAL</span>
+            <input id="racing-number" name="racingNumber" type="number" min="1" max="99" placeholder="27" inputmode="numeric" />
+          </label>
+        </div>
+
+        <fieldset class="difficulty-picker">
+          <legend>DIFICULTAD · CAPITAL INICIAL</legend>
+          <div class="difficulty-grid">
+            <label>
+              <input type="radio" name="difficulty" value="easy" />
+              <span><small>FÁCIL</small><strong>USD 1.000.000</strong><b>Más margen para equipos y mejoras.</b></span>
+            </label>
+            <label>
+              <input type="radio" name="difficulty" value="normal" checked />
+              <span><small>NORMAL</small><strong>USD 500.000</strong><b>La experiencia equilibrada.</b></span>
+            </label>
+            <label>
+              <input type="radio" name="difficulty" value="hard" />
+              <span><small>DIFÍCIL</small><strong>USD 250.000</strong><b>Cada gasto puede terminar tu carrera.</b></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="driver-preview" aria-live="polite">
+          <div class="helmet" aria-hidden="true">
+            <span class="helmet__shine"></span>
+            <strong id="preview-number">27</strong>
+          </div>
+          <div class="driver-preview__copy">
+            <span>PERFIL DEL PILOTO</span>
+            <div><strong id="preview-name">TU NOMBRE</strong><b id="preview-code">---</b></div>
+            <small id="preview-origin">ELEGÍ TU PAÍS</small>
+          </div>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert"></p>
+
+        <button class="primary-button" type="submit">
+          <span>CONTINUAR</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+        </button>
+        <p class="fine-print">Vas a poder revisar esta identidad antes de comenzar la partida.</p>
+      </form>
+
+      <section class="team-screen screen-panel" id="team-screen" aria-labelledby="team-screen-title" hidden>
+        <div class="screen-panel__header">
+          <div>
+            <button class="back-button" type="button" id="team-back-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M10 7l-5 5 5 5" /></svg>
+              VOLVER A IDENTIDAD
+            </button>
+            <p class="section-kicker">TU PRIMER ASIENTO</p>
+            <h2 id="team-screen-title">Elegí tu primer equipo</h2>
+            <p>Recibís tres ofertas compatibles con tu región: una estructura de alto rendimiento, una equilibrada y una de bajo costo.</p>
+          </div>
+          <div class="candidate-chip">
+            <span>CANDIDATO</span>
+            <strong id="team-driver-name">PILOTO</strong>
+            <small id="team-driver-origin">DORSAL 27</small>
+          </div>
+        </div>
+
+        <p class="team-market-note" id="team-market-note">MERCADO REGIONAL · TRES OFERTAS DISPONIBLES</p>
+        <div class="team-grid" id="team-grid"></div>
+
+        <div class="team-selection-summary" id="team-selection-summary" aria-live="polite">
+          <span>SELECCIONÁ UN EQUIPO PARA COMPARAR EL IMPACTO EN TU CARRERA</span>
+        </div>
+
+        <button class="primary-button" type="button" id="confirm-team-button" disabled>
+          <span>FIRMAR Y CONTINUAR</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+        </button>
+      </section>
+
+      <section class="card-screen screen-panel" id="card-screen" aria-labelledby="card-screen-title" hidden>
+        <div class="screen-panel__header">
+          <div>
+            <button class="back-button" type="button" id="card-back-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M10 7l-5 5 5 5" /></svg>
+              VOLVER A EQUIPOS
+            </button>
+            <p class="section-kicker">PRIMERA CARTA</p>
+            <h2 id="card-screen-title">Elegí tu instinto</h2>
+            <p>Ya tenés equipo. Ahora definí la primera característica que va a moldear tu forma de correr.</p>
+          </div>
+          <div class="candidate-chip">
+            <span>EQUIPO ELEGIDO</span>
+            <strong id="card-team-name">VÉRTICE KART</strong>
+            <small>LA CARTA MODIFICA TUS ESTADÍSTICAS</small>
+          </div>
+        </div>
+
+        <fieldset class="style-picker style-picker--standalone">
+          <legend>SELECCIONÁ UNA CARTA</legend>
+          <div class="style-grid">
+            <label class="style-option">
+              <input type="radio" name="driverStyle" value="Atacante" />
+              <span class="style-card">
+                <span class="style-card__index">01</span>
+                <span class="style-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M10 5h9v9" /></svg></span>
+                <span class="style-card__content">
+                  <strong>ATACANTE</strong>
+                  <small>+3 velocidad · +2 agresividad</small>
+                  <span>Ves un hueco y vas. Más oportunidades, más riesgo.</span>
+                </span>
+                <i class="style-card__check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8 2.5 2.5L12 5" /></svg></i>
+              </span>
+            </label>
+
+            <label class="style-option">
+              <input type="radio" name="driverStyle" value="Calculador" />
+              <span class="style-card">
+                <span class="style-card__index">02</span>
+                <span class="style-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /></svg></span>
+                <span class="style-card__content">
+                  <strong>CALCULADOR</strong>
+                  <small>+3 consistencia · +2 ritmo</small>
+                  <span>Leés la carrera. Llegar también es parte de ganar.</span>
+                </span>
+                <i class="style-card__check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8 2.5 2.5L12 5" /></svg></i>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="card-screen__note" id="card-selection-note">Esta elección es permanente para el inicio de la partida.</p>
+        <button class="primary-button" type="button" id="confirm-card-button" disabled>
+          <span>ELEGIR CARTA Y EMPEZAR</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+        </button>
+      </section>
+
+      <section class="career-screen" id="career-screen" aria-labelledby="career-event-title" hidden>
+        <div class="career-hud">
+          <div class="career-hud__identity">
+            <div class="career-rating"><strong id="career-rating">50</strong><span>MEDIA</span></div>
+            <div class="career-driver">
+              <div class="career-driver__name">
+                <img id="career-flag" src="assets/flags/ar.png" alt="" />
+                <strong id="career-driver-name">PILOTO</strong>
+                <b class="career-driver__code" id="career-driver-code">PIL</b>
+                <span>· #<b id="career-number">27</b></span>
+              </div>
+              <small id="career-subtitle">VÉRTICE KART · 2026 · 8 AÑOS</small>
+              <div class="career-context"><b id="career-championship">RMC GRAND NATIONAL · MICRO MAX</b></div>
+            </div>
+            <div class="career-team">
+              <img id="career-team-logo" src="assets/team-logos/tony-kart.png" alt="" />
+              <span id="career-team-wordmark" hidden></span>
+            </div>
+          </div>
+
+          <div class="career-results">
+            <div><strong id="career-wins">0</strong><span>VICTORIAS</span></div>
+            <div><strong id="career-races">0</strong><span>CARRERAS</span></div>
+            <div><strong id="career-titles">0</strong><span>TÍTULOS</span></div>
+          </div>
+
+          <div class="career-attributes">
+            <div><strong><b id="stat-speed">50</b><i id="trend-speed">—</i></strong><span>VELOCIDAD</span></div>
+            <div><strong><b id="stat-pace">50</b><i id="trend-pace">—</i></strong><span>RITMO</span></div>
+            <div><strong><b id="stat-fitness">50</b><i id="trend-fitness">—</i></strong><span>RESISTENCIA</span></div>
+            <div><strong><b id="stat-aggression">50</b><i id="trend-aggression">—</i></strong><span>AGRESIVIDAD</span></div>
+            <div><strong><b id="stat-consistency">50</b><i id="trend-consistency">—</i></strong><span>CONSISTENCIA</span></div>
+          </div>
+
+          <div class="career-trajectory" aria-label="Evolución de la carrera">
+            <div>
+              <span>FASE DE CARRERA</span>
+              <strong id="career-phase-label">INICIACIÓN</strong>
+              <small id="career-phase-copy">El crecimiento todavía es lento.</small>
+            </div>
+            <div>
+              <span>VENTANA DE PLENITUD</span>
+              <strong id="career-peak-label">25–33 AÑOS</strong>
+              <small id="career-care-label">KINESIOLOGÍA · 0 DE 3 AÑOS EXTRA</small>
+            </div>
+          </div>
+
+          <div class="career-economy">
+            <div><span>VALOR DE MERCADO</span><strong id="career-value">USD 0</strong></div>
+            <div><span>GANADO EN CARRERA</span><strong id="career-earned">USD 0</strong></div>
+            <div><span>CAPITAL</span><strong id="career-budget">USD 355.000</strong></div>
+          </div>
+
+          <div class="career-contract-strip">
+            <div>
+              <span>CONTRATO ACTUAL</span>
+              <strong id="career-contract-label">2 TEMPORADAS · VENCE EN 2027</strong>
+              <small id="career-contract-terms">COSTO POR TEMPORADA · SIN SUELDO</small>
+            </div>
+            <div>
+              <span>PROGRAMA DE DESARROLLO</span>
+              <strong id="career-program-label">INDEPENDIENTE</strong>
+              <small id="career-program-support">FINANCIACIÓN PROPIA · LIBERTAD TOTAL</small>
+            </div>
+            <div class="superlicence-status" id="superlicence-status">
+              <span>SUPERLICENCIA FIA</span>
+              <strong><b id="superlicence-points">0</b>/40 PUNTOS</strong>
+              <small id="superlicence-copy">TODAVÍA NO SUMASTE PUNTOS · VENTANA DE 3 AÑOS</small>
+              <div class="superlicence-progress" aria-hidden="true"><i id="superlicence-progress"></i></div>
+            </div>
+          </div>
+
+          <div class="career-fame">
+            <div>
+              <span>FAMA <b id="fame-label">2/100</b></span>
+              <span>FORMA <strong id="form-label">NEUTRA · 0</strong></span>
+            </div>
+            <div class="career-fame__bar"><i id="fame-progress"></i></div>
+          </div>
+
+          <div class="career-matchups">
+            <div class="matchup-card">
+              <span>COMPAÑERO DE EQUIPO</span>
+              <div><b id="teammate-name">TOMÁS ACOSTA</b><strong><i id="teammate-score-player">0</i>–<i>0</i></strong></div>
+              <small id="teammate-objective">Terminá por delante en más carreras.</small>
+            </div>
+            <div class="matchup-card matchup-card--rival">
+              <span>ARCHIRRIVAL</span>
+              <div><b id="rival-name">BRUNO FERREIRA</b><strong><i id="rival-score-player">0</i>–<i>0</i></strong></div>
+              <small id="rival-objective">Superalo a lo largo de la temporada.</small>
+            </div>
+          </div>
+
+          <div class="career-hud__footer">
+            <div class="season-progress">
+              <div><span>PRETEMPORADA</span><b id="season-stage-label">SEMANA 1 DE 4</b></div>
+              <div class="season-progress__bar"><i id="season-progress-fill"></i></div>
+            </div>
+            <div class="career-hud__actions">
+              <button type="button" id="open-store-button" aria-label="Abrir tienda">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L20.5 8H6M9 20h.01M17 20h.01" /></svg>
+                <span>TIENDA</span>
+              </button>
+              <button type="button" id="open-training-button" aria-label="Abrir puntos de refuerzo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v6M3 10v4M18 9v6M21 10v4M6 12h12" /></svg>
+                <span>ENTRENAMIENTO</span>
+              </button>
+              <button type="button" id="open-program-button" aria-label="Ver contrato y objetivos del programa de desarrollo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5M16.5 15.5l1 1 2-2" /></svg>
+                <span>OBJETIVOS</span>
+              </button>
+              <button type="button" id="open-career-button" aria-label="Ver carrera del piloto">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4" /></svg>
+                <span>VER CARRERA</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="career-event" aria-live="polite">
+          <section class="event-stage" id="card-event-stage">
+            <p class="section-kicker" id="card-event-kicker">SEMANA 1 DE 4 · PRIMERA DECISIÓN</p>
+            <h2 id="career-event-title">Tu primera jornada de pruebas</h2>
+            <p id="card-event-description">El equipo te entrega el kart por primera vez. Elegí una preparación para orientar tu desarrollo.</p>
+
+            <div class="decision-deck-note"><em id="decision-risk-rule">LA CONSISTENCIA REDUCE EL RIESGO DE ACCIDENTE</em></div>
+            <div class="decision-grid" id="decision-grid"></div>
+
+            <div class="event-action-bar">
+              <span id="decision-selection-status">ELEGÍ UNA CARTA PARA CONTINUAR</span>
+              <button class="event-continue-button" type="button" id="continue-decision-button" disabled>
+                CONFIRMAR Y CONTINUAR
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+              </button>
+            </div>
+
+            <div class="decision-result" id="decision-result" hidden>
+              <span>CARTA INCORPORADA</span>
+              <strong id="decision-result-title"></strong>
+              <p id="decision-result-copy"></p>
+            </div>
+          </section>
+
+          <section class="event-stage story-decision" id="story-decision-stage" aria-labelledby="story-decision-title" hidden>
+            <p class="section-kicker">DECISIÓN · FUERA DE PISTA</p>
+            <h2 id="story-decision-title">El equipo espera una respuesta</h2>
+            <p id="story-decision-copy">Tus decisiones también construyen la clase de piloto que vas a ser.</p>
+            <div class="story-decision-grid" id="story-decision-options" role="radiogroup" aria-label="Opciones de decisión"></div>
+            <div class="event-action-bar">
+              <span id="story-decision-status">ELEGÍ CÓMO RESPONDER</span>
+              <button class="event-continue-button" type="button" id="confirm-story-decision" disabled>
+                TOMAR DECISIÓN
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+              </button>
+            </div>
+            <div class="decision-result" id="story-decision-result" hidden>
+              <span>DECISIÓN TOMADA</span>
+              <strong id="story-decision-result-title"></strong>
+              <p id="story-decision-result-copy"></p>
+              <button class="event-continue-button" type="button" id="continue-to-skill-button">CONTINUAR TEMPORADA</button>
+            </div>
+          </section>
+
+          <section class="event-stage skill-event" id="skill-event-stage" aria-labelledby="skill-event-title" hidden>
+            <p class="section-kicker" id="skill-event-kicker">JORNADA 3 DE 4 · PRUEBA DE HABILIDAD</p>
+            <h2 id="skill-event-title">Tu primera largada</h2>
+            <p id="skill-event-lead">El equipo quiere medir tus reflejos. Elegí cuánto arriesgar y reaccioná cuando se apaguen las cinco luces.</p>
+
+            <div class="prestige-event-banner" id="prestige-event-banner" hidden>
+              <span>EVENTO ESPECIAL · PARTICIPACIÓN OBLIGATORIA</span>
+              <strong id="prestige-event-name">CARRERA DE PRESTIGIO</strong>
+              <p id="prestige-event-copy"></p>
+            </div>
+
+            <div class="skill-game-panel" id="reaction-game-panel">
+              <div class="start-strategy-grid" role="radiogroup" aria-label="Estrategia de largada">
+                <label>
+                  <input type="radio" name="startStrategy" value="safe" />
+                  <span><small>PLAN A</small><strong>ASEGURAR LA SALIDA</strong><b>Menos riesgo de toque. Una largada sólida vale más que una maniobra desesperada.</b></span>
+                </label>
+                <label>
+                  <input type="radio" name="startStrategy" value="attack" />
+                  <span><small>PLAN B</small><strong>BUSCAR EL HUECO</strong><b>Podés ganar más posiciones, pero aumentan el riesgo de toque y el costo de reparación.</b></span>
+                </label>
+              </div>
+
+              <div class="reaction-console">
+                <div class="start-lights" id="start-lights" aria-label="Semáforo de largada">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="reaction-readout">
+                  <span>TIEMPO DE REACCIÓN</span>
+                  <strong id="reaction-time">---.---</strong>
+                  <small id="reaction-status">ELEGÍ UNA ESTRATEGIA PARA INICIAR</small>
+                </div>
+                <button class="reaction-button" type="button" id="reaction-button" disabled>INICIAR PRUEBA</button>
+              </div>
+              <div class="reaction-result" id="reaction-result" hidden>
+                <span>PRUEBA COMPLETADA</span>
+                <strong id="reaction-result-title"></strong>
+                <p id="reaction-result-copy"></p>
+                <button class="event-continue-button" type="button" id="show-summary-button">VER INFORME DE JORNADA</button>
+              </div>
+            </div>
+
+            <div class="skill-game-panel braking-game" id="braking-game-panel" hidden>
+              <div class="braking-brief">
+                <span>FRENADA DE ATAQUE</span>
+                <strong>Encontrá el punto exacto</strong>
+                <p>El marcador recorre la barra. Frená cuando esté dentro de la zona óptima; cuanto más cerca del centro, mejor será la maniobra.</p>
+              </div>
+              <div class="braking-hud"><span>ZONA ÓPTIMA <b id="braking-zone-readout">20%</b></span><span>INTENTO <b>ÚNICO</b></span></div>
+              <div class="braking-meter" id="braking-meter" role="img" aria-label="Barra de precisión de frenada">
+                <span class="braking-meter__target" id="braking-target"></span>
+                <i class="braking-meter__cursor" id="braking-cursor"></i>
+              </div>
+              <p class="skill-instruction" id="braking-status">Iniciá la medición y preparate para frenar.</p>
+              <button class="reaction-button braking-button" type="button" id="braking-button">INICIAR MEDICIÓN</button>
+              <div class="reaction-result" id="braking-result" hidden></div>
+            </div>
+
+            <div class="skill-game-panel enduro-game" id="enduro-game-panel" hidden>
+              <div class="enduro-hud"><span>TIEMPO <b id="enduro-time">20</b></span><span>ADELANTAMIENTOS <b id="enduro-score">0/12</b></span></div>
+              <div class="enduro-road" id="enduro-road" aria-label="Pista de tres carriles">
+                <i></i><i></i><i></i>
+                <div class="enduro-rival" id="enduro-rival"><span>RIVAL</span></div>
+                <div class="enduro-player" id="enduro-player"><span>VOS</span></div>
+              </div>
+              <p class="skill-instruction" id="enduro-status">Cambiá de carril para pasar el kart que aparece adelante.</p>
+              <div class="enduro-controls">
+                <button type="button" data-enduro-lane="0">IZQUIERDA</button>
+                <button type="button" data-enduro-lane="1">CENTRO</button>
+                <button type="button" data-enduro-lane="2">DERECHA</button>
+              </div>
+              <button class="reaction-button" type="button" id="enduro-start-button">INICIAR ENDURANCE</button>
+              <div class="reaction-result" id="enduro-result" hidden></div>
+            </div>
+
+            <div class="skill-game-panel simon-game" id="simon-game-panel" hidden>
+              <div class="simon-board" id="simon-board" aria-label="Secuencia de señales">
+                <button type="button" data-simon-pad="0" aria-label="Señal uno"><span>1</span></button>
+                <button type="button" data-simon-pad="1" aria-label="Señal dos"><span>2</span></button>
+                <button type="button" data-simon-pad="2" aria-label="Señal tres"><span>3</span></button>
+                <button type="button" data-simon-pad="3" aria-label="Señal cuatro"><span>4</span></button>
+              </div>
+              <p class="skill-instruction" id="simon-status">Memorizá la secuencia de señales del ingeniero.</p>
+              <button class="reaction-button" type="button" id="simon-start-button">MOSTRAR SECUENCIA</button>
+              <div class="reaction-result" id="simon-result" hidden></div>
+            </div>
+
+            <div class="skill-game-panel memory-game" id="memory-game-panel" hidden>
+              <div class="memory-hud"><span>PAREJAS <b id="memory-pairs">0/6</b></span><span>INTENTOS <b id="memory-attempts">0</b></span></div>
+              <div class="memory-grid" id="memory-grid" aria-label="Memotest de piezas de carrera"></div>
+              <p class="skill-instruction" id="memory-status">Encontrá las seis parejas antes de agotar los intentos.</p>
+              <button class="reaction-button" type="button" id="memory-start-button">MEZCLAR Y EMPEZAR</button>
+              <div class="reaction-result" id="memory-result" hidden></div>
+            </div>
+
+            <div class="skill-game-panel challenge-game" id="challenge-game-panel" hidden>
+              <div class="challenge-hud">
+                <span id="challenge-category">CONTROL DEL AUTO</span>
+                <strong id="challenge-counter">LISTO</strong>
+              </div>
+              <div class="challenge-arena" id="challenge-arena" aria-live="polite"></div>
+              <p class="skill-instruction" id="challenge-status">Leé la consigna y comenzá cuando estés preparado.</p>
+              <button class="reaction-button challenge-start" type="button" id="challenge-start-button">INICIAR PRUEBA</button>
+              <div class="reaction-result" id="challenge-result" hidden></div>
+            </div>
+          </section>
+
+          <section class="event-stage event-summary" id="event-summary-stage" aria-labelledby="event-summary-title" hidden>
+            <div class="event-summary__topline"><strong>INFORME DE PISTA</strong><span id="event-summary-season">2026 · PRETEMPORADA 1</span></div>
+            <div class="motorsport-celebration" id="motorsport-celebration" aria-label="Celebración de victoria con champán" hidden>
+              <svg class="champagne-spray" viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M92 178 Q260 6 510 82" />
+                <path d="M908 178 Q740 6 490 82" />
+                <path class="champagne-spray__fine" d="M102 180 Q310 52 540 42" />
+                <path class="champagne-spray__fine" d="M898 180 Q690 52 460 42" />
+              </svg>
+              <div class="champagne-bottle champagne-bottle--left" aria-hidden="true"><i></i><b></b></div>
+              <div class="champagne-bottle champagne-bottle--right" aria-hidden="true"><i></i><b></b></div>
+              <div class="motorsport-celebration__copy">
+                <span>PRIMER PUESTO · CELEBRACIÓN DE PODIO</span>
+                <strong>VICTORIA EN PISTA</strong>
+                <small>El equipo descorcha el champán.</small>
+              </div>
+            </div>
+            <h2 id="event-summary-title">Resumen de la jornada</h2>
+            <p id="event-summary-lead"></p>
+
+            <div class="event-summary__score">
+              <span>NOTA DE LA JORNADA</span>
+              <strong id="event-summary-score">0.0</strong>
+            </div>
+
+            <div class="event-summary__money" id="event-summary-money">
+              <span>BALANCE DEL DÍA</span>
+              <strong id="event-summary-money-copy"></strong>
+            </div>
+
+            <div class="event-summary__facts" id="event-summary-facts"></div>
+
+            <button class="summary-continue-button" type="button" id="summary-continue-button">SIMULAR RESTO DE LA TEMPORADA</button>
+          </section>
+        </div>
+
+        <section class="motorsport-world" aria-labelledby="motorsport-world-title">
+          <div class="motorsport-world__header">
+            <div>
+              <p class="section-kicker">EL MUNDO SIGUE GIRANDO</p>
+              <h2 id="motorsport-world-title">Campeonatos</h2>
+              <p>Seguí tu categoría y mirá qué está pasando en la ruta hacia la Fórmula 1.</p>
+            </div>
+            <div class="motorsport-world__season"><span>TEMPORADA SIMULADA</span><strong id="world-season-label">2026</strong></div>
+          </div>
+
+          <label class="championship-picker" for="championship-select">
+            <span>VER CLASIFICACIÓN</span>
+            <select id="championship-select" aria-label="Elegir campeonato"></select>
+          </label>
+
+          <div class="standings-context">
+            <div><span id="standings-category-label">TU CAMPEONATO</span><strong id="standings-championship-name">CAMPEONATO DE KARTING</strong></div>
+            <p id="standings-world-note">Las posiciones evolucionan con ciclos de rendimiento y movimientos limitados entre temporadas.</p>
+          </div>
+
+          <div class="standings-grid">
+            <section class="standings-panel" aria-labelledby="driver-standings-title">
+              <div class="standings-panel__title"><h3 id="driver-standings-title">PILOTOS</h3><span id="driver-grid-count">0 COMPETIDORES</span></div>
+              <div class="standings-table-wrap">
+                <table class="standings-table">
+                  <thead><tr><th scope="col">POS.</th><th scope="col">PILOTO</th><th scope="col">EQUIPO</th><th scope="col">PTS.</th></tr></thead>
+                  <tbody id="driver-standings-body"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="standings-panel" aria-labelledby="team-standings-title">
+              <div class="standings-panel__title"><h3 id="team-standings-title">EQUIPOS</h3><span id="team-grid-count">0 EQUIPOS</span></div>
+              <div class="standings-table-wrap">
+                <table class="standings-table">
+                  <thead><tr><th scope="col">POS.</th><th scope="col">EQUIPO</th><th scope="col">TENDENCIA</th><th scope="col">PTS.</th></tr></thead>
+                  <tbody id="team-standings-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+          <p class="motorsport-world__disclaimer">UNIVERSO FICTICIO A PARTIR DE LAS PARRILLAS INICIALES DE 2026 · LOS RESULTADOS NO SON PRONÓSTICOS REALES</p>
+        </section>
+      </section>
+
+      <div class="race-loading" id="race-loading" role="status" aria-live="assertive" hidden>
+        <div class="season-race-visual" aria-hidden="true">
+          <div class="season-race-track"><i></i><i></i><i></i></div>
+          <svg class="season-race-car" viewBox="0 0 84 148">
+            <path d="M24 30 32 10h20l8 20 8 13v55l-9 28H25l-9-28V43z" />
+            <path d="M29 43h26l7 17H22zM26 78h32v27H26z" />
+            <path class="season-race-car__accent" d="M38 15h8v92h-8z" />
+            <rect x="6" y="35" width="14" height="31" rx="5" /><rect x="64" y="35" width="14" height="31" rx="5" />
+            <rect x="5" y="93" width="15" height="35" rx="5" /><rect x="64" y="93" width="15" height="35" rx="5" />
+            <path d="M11 24h62v10H11zM8 124h68v11H8z" />
+          </svg>
+        </div>
+        <strong id="season-transition-title">AVANZANDO LA TEMPORADA</strong>
+        <span id="season-transition-copy">CORRIENDO FECHAS · CALCULANDO RESULTADOS</span>
+      </div>
+
+      <footer class="footer-line">
+        <span>PRED//01</span>
+        <a href="https://www.pexels.com/photo/high-speed-formula-racing-car-on-track-29252111/" target="_blank" rel="noreferrer">FOTO: JONATHAN BORBA / PEXELS</a>
+      </footer>
+    </main>
+
+    <dialog class="game-dialog store-dialog" id="store-dialog">
+      <div class="game-dialog__header">
+        <div>
+          <p class="section-kicker">MEJORAS Y CONSUMIBLES</p>
+          <h2>TIENDA</h2>
+        </div>
+        <div class="store-balance"><span>CAPITAL</span><strong id="store-balance">USD 0</strong></div>
+        <button class="dialog-close" type="button" data-close-dialog="store-dialog" aria-label="Cerrar tienda">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="game-dialog__body">
+        <section class="store-section">
+          <h3>STAFF <span>MEJORAN TU JUEGO DURANTE LA TEMPORADA</span></h3>
+          <div class="store-list" id="store-staff-list"></div>
+        </section>
+        <section class="store-section">
+          <h3>CONSUMIBLES <span>DURAN ENTRE UNA Y DOS TEMPORADAS</span></h3>
+          <div class="store-grid" id="store-consumables-list"></div>
+        </section>
+        <section class="store-section">
+          <h3>ESTILO DE VIDA <span>BIENESTAR Y EXPOSICIÓN FUERA DE PISTA</span></h3>
+          <div class="store-grid" id="store-lifestyle-list"></div>
+        </section>
+      </div>
+      <p class="store-status" id="store-status" aria-live="polite"></p>
+    </dialog>
+
+    <dialog class="game-dialog training-dialog" id="training-dialog">
+      <div class="game-dialog__header">
+        <div>
+          <p class="section-kicker">DESARROLLO DEL PILOTO</p>
+          <h2>PUNTOS DE REFUERZO</h2>
+        </div>
+        <div class="training-balance"><span>DISPONIBLES</span><strong id="training-points">7 PUNTOS</strong></div>
+        <button class="dialog-close" type="button" data-close-dialog="training-dialog" aria-label="Cerrar entrenamiento">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="game-dialog__body">
+        <p class="training-intro">Repartí tus puntos según el piloto que querés construir. Cada punto aporta 0,2 de mejora interna; el HUD mantiene las estadísticas redondeadas. Los siete puntos equivalen a 1,4 por temporada.</p>
+        <div class="training-list" id="training-list">
+          <div class="training-row" data-training-stat="speed"><span>VELOCIDAD</span><small>Acelerar, clasificar y encontrar el límite.</small><div><button type="button" data-training-action="minus" aria-label="Quitar punto de velocidad">−</button><b id="training-speed">50</b><button type="button" data-training-action="plus" aria-label="Agregar punto de velocidad">+</button></div></div>
+          <div class="training-row" data-training-stat="pace"><span>RITMO</span><small>Sostener tiempos competitivos durante la carrera.</small><div><button type="button" data-training-action="minus" aria-label="Quitar punto de ritmo">−</button><b id="training-pace">50</b><button type="button" data-training-action="plus" aria-label="Agregar punto de ritmo">+</button></div></div>
+          <div class="training-row" data-training-stat="fitness"><span>RESISTENCIA</span><small>Mantener precisión cuando aparece la fatiga.</small><div><button type="button" data-training-action="minus" aria-label="Quitar punto de resistencia">−</button><b id="training-fitness">50</b><button type="button" data-training-action="plus" aria-label="Agregar punto de resistencia">+</button></div></div>
+          <div class="training-row" data-training-stat="aggression"><span>AGRESIVIDAD</span><small>Atacar y defender con mayor determinación.</small><div><button type="button" data-training-action="minus" aria-label="Quitar punto de agresividad">−</button><b id="training-aggression">50</b><button type="button" data-training-action="plus" aria-label="Agregar punto de agresividad">+</button></div></div>
+          <div class="training-row" data-training-stat="consistency"><span>CONSISTENCIA</span><small>Reducir errores y la probabilidad de accidente.</small><div><button type="button" data-training-action="minus" aria-label="Quitar punto de consistencia">−</button><b id="training-consistency">50</b><button type="button" data-training-action="plus" aria-label="Agregar punto de consistencia">+</button></div></div>
+        </div>
+        <p class="training-status" id="training-status" aria-live="polite">Todavía no asignaste puntos.</p>
+        <button class="primary-button training-apply" type="button" id="apply-training-button" disabled><span>CONFIRMAR ENTRENAMIENTO</span></button>
+      </div>
+    </dialog>
+
+    <dialog class="game-dialog career-dialog" id="career-dialog">
+      <div class="game-dialog__header">
+        <div>
+          <p class="section-kicker">HISTORIAL DEL PILOTO</p>
+          <h2>MI CARRERA</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog="career-dialog" aria-label="Cerrar carrera">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="career-dialog__profile">
+        <img id="history-flag" src="assets/flags/ar.png" alt="" />
+        <div><strong id="history-driver-name">PILOTO #27</strong><span id="history-origin">ARGENTINA</span></div>
+        <b id="history-rating">50 MEDIA</b>
+      </div>
+      <div class="career-timeline" id="career-timeline">
+        <p class="career-timeline__empty">Todavía no terminaste ninguna temporada. El historial se completa cuando se publica la clasificación final.</p>
+      </div>
+    </dialog>
+
+    <dialog class="game-dialog program-dialog" id="program-dialog">
+      <div class="game-dialog__header">
+        <div>
+          <p class="section-kicker">DESARROLLO Y FINANCIACIÓN</p>
+          <h2>MI PROGRAMA</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog="program-dialog" aria-label="Cerrar objetivos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="program-overview" id="program-overview"></div>
+      <div class="program-objectives">
+        <section>
+          <div class="program-section-title"><span>OBJETIVOS DE LA TEMPORADA</span><b id="program-season-status">EN CURSO</b></div>
+          <div class="objective-list" id="program-season-objectives"></div>
+        </section>
+        <section>
+          <div class="program-section-title"><span>RUTA DE CARRERA</span><b id="program-career-status">SIN COMPROMISO</b></div>
+          <div class="objective-list" id="program-career-objectives"></div>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog class="game-dialog season-results-dialog" id="season-results-dialog">
+      <div class="season-results__masthead">
+        <strong>PREDESTINATO MOTORSPORT</strong>
+        <span id="season-results-meta">2026 · TEMPORADA 1</span>
+      </div>
+      <div class="season-results__header">
+        <div><p class="section-kicker">TEMPORADA COMPLETADA</p><h2 id="season-results-title">Tu año, en números</h2><p id="season-results-lead"></p></div>
+        <div class="season-results__position"><span>POSICIÓN FINAL</span><strong id="season-results-position">P1</strong></div>
+      </div>
+      <div class="season-results__body">
+        <div class="season-results__rating" id="season-results-rating-box" data-tone="steady">
+          <span>NOTA DE LA TEMPORADA</span>
+          <strong id="season-results-rating">0,0</strong>
+        </div>
+        <article class="season-results__learning" id="season-results-learning">
+          <span>LO QUE DEJA EL AÑO</span>
+          <strong id="season-results-learning-title">CADA VUELTA CUENTA</strong>
+          <p id="season-results-learning-copy"></p>
+        </article>
+        <div class="season-results__metrics">
+          <article><span>CARRERAS</span><strong id="season-results-races">0</strong></article>
+          <article><span>VICTORIAS</span><strong id="season-results-wins">0</strong></article>
+          <article><span>PODIOS</span><strong id="season-results-podiums">0</strong></article>
+          <article><span>PUNTOS</span><strong id="season-results-points">0</strong></article>
+        </div>
+        <div class="season-results__story" id="season-results-story"></div>
+        <div class="season-results__balance"><span>BALANCE CONTRACTUAL</span><strong id="season-results-payout">USD 0</strong><small id="season-results-next-step"></small></div>
+        <button class="primary-button" type="button" id="season-results-continue"><span>IR A LA PRETEMPORADA SIGUIENTE</span></button>
+      </div>
+    </dialog>
+
+    <dialog class="game-dialog press-dialog" id="press-dialog">
+      <div class="press-dialog__masthead">
+        <div><p class="section-kicker">SALA DE PRENSA</p><h2>La rueda de prensa</h2></div>
+        <div class="press-dialog__fame"><span>FAMA</span><strong id="press-fame">0</strong></div>
+      </div>
+      <div class="press-dialog__context">
+        <span id="press-team-profile">PERFIL DEL EQUIPO</span>
+        <strong id="press-context-title">Leé la sala</strong>
+        <p id="press-context-copy"></p>
+      </div>
+      <div class="press-dialog__body">
+        <section class="press-dialog__question" id="press-question-stage">
+          <div class="press-dialog__progress"><span id="press-question-count">PREGUNTA 1 DE 3</span><i><b id="press-progress-bar"></b></i></div>
+          <h3 id="press-question"></h3>
+          <div class="press-answer-grid" id="press-answer-grid"></div>
+        </section>
+        <aside class="press-transcript" aria-live="polite">
+          <span>LA TRANSCRIPCIÓN</span>
+          <div id="press-transcript-list"><p>Todavía no respondiste.</p></div>
+        </aside>
+        <section class="press-result" id="press-result" hidden>
+          <span>CONFERENCIA TERMINADA</span>
+          <strong id="press-result-title"></strong>
+          <p id="press-result-copy"></p>
+          <div class="press-result__balance"><span>CAMBIO DE FAMA</span><b id="press-fame-change">0</b></div>
+          <button class="primary-button" type="button" id="press-continue"><span>SEGUIR LA CARRERA</span></button>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog class="game-dialog transfer-dialog" id="transfer-dialog">
+      <div class="game-dialog__header">
+        <div>
+          <p class="section-kicker">VENTANA CONTRACTUAL</p>
+          <h2>MERCADO DE PILOTOS</h2>
+        </div>
+        <div class="market-year"><span>TEMPORADA</span><strong id="market-year">2027</strong></div>
+      </div>
+      <div class="market-intro">
+        <div><span>CONTRATO FINALIZADO</span><strong id="expired-contract-team">EQUIPO</strong><small id="expired-contract-copy"></small></div>
+        <p id="market-intro-copy">Compará la duración, el costo o sueldo garantizado y las primas. No podés cambiar de equipo mientras tu contrato esté vigente.</p>
+      </div>
+      <form id="market-form">
+        <section class="market-section" aria-labelledby="market-teams-title">
+          <div class="market-section__heading"><div><span>PASO 1</span><h3 id="market-teams-title">ELEGÍ TU PRÓXIMO CONTRATO</h3></div><small id="market-terms-note">TODOS LOS IMPORTES SON POR TEMPORADA</small></div>
+          <div class="market-offers-grid" id="market-offers-grid"></div>
+        </section>
+        <section class="market-section" id="market-programs-section" aria-labelledby="market-programs-title">
+          <div class="market-section__heading"><div><span>PASO 2 · OPCIONAL</span><h3 id="market-programs-title">ELEGÍ QUIÉN IMPULSA TU CARRERA</h3></div><small>EL PROGRAMA PUEDE FINANCIARTE, PERO TAMBIÉN EXIGIR RESULTADOS</small></div>
+          <div class="program-offers-grid" id="program-offers-grid"></div>
+        </section>
+        <div class="market-confirmation">
+          <p id="market-selection-summary" aria-live="polite">ELEGÍ UN CONTRATO PARA CONTINUAR.</p>
+          <button class="primary-button" type="submit" id="confirm-market-button" disabled><span>FIRMAR Y EMPEZAR LA TEMPORADA</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="game-dialog retirement-dialog" id="retirement-dialog">
+      <div class="retirement-dialog__flag">BANDERA A CUADROS</div>
+      <div class="retirement-dialog__content">
+        <p class="section-kicker">FINAL DE LA CARRERA PROFESIONAL</p>
+        <h2>La última vuelta</h2>
+        <p id="retirement-copy">Con 55 años llegó el momento de dejar el asiento. El automovilismo sigue generando nuevos pilotos, pero tu historia termina acá.</p>
+        <div class="retirement-summary">
+          <div><span>TEMPORADAS</span><strong id="retirement-seasons">32</strong></div>
+          <div><span>CARRERAS</span><strong id="retirement-races">0</strong></div>
+          <div><span>VICTORIAS</span><strong id="retirement-wins">0</strong></div>
+          <div><span>TÍTULOS</span><strong id="retirement-titles">0</strong></div>
+          <div><span>CAPITAL FINAL</span><strong id="retirement-capital">USD 0</strong></div>
+        </div>
+        <button class="primary-button" type="button" id="retirement-finish-button"><span>VOLVER AL INICIO</span></button>
+      </div>
+    </dialog>
+
+    <script src="cards.js"></script>
+    <script src="world.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

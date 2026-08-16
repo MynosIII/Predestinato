@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vista previa de desafío</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    body { min-height: 100vh; display: grid; place-items: center; margin: 0; padding: 20px; background: #08090b; }
+    main { width: min(900px, 100%); }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="skill-game-panel challenge-game" style="--challenge-accent:#36a2d8">
+      <div class="challenge-hud"><span>TRABAJO EN BOXES</span><strong id="counter">0/4 RUEDAS</strong></div>
+      <div class="challenge-arena">
+        <div>
+          <div class="challenge-sequence"><b>1. TD</b><b>2. DI</b><b>3. TI</b><b>4. DD</b></div>
+          <div class="challenge-grid challenge-grid--four">
+            <button class="challenge-choice" type="button" data-wheel="DI">DI</button>
+            <button class="challenge-choice" type="button" data-wheel="DD">DD</button>
+            <button class="challenge-choice" type="button" data-wheel="TI">TI</button>
+            <button class="challenge-choice" type="button" data-wheel="TD">TD</button>
+          </div>
+        </div>
+      </div>
+      <p class="skill-instruction" id="status">Memorizá el orden indicado y tocá las ruedas sin equivocarte.</p>
+      <button class="reaction-button challenge-start" type="button" id="start">MOSTRAR ORDEN</button>
+    </section>
+  </main>
+  <script>
+    const order = ["TD", "DI", "TI", "DD"];
+    let index = 0;
+    document.querySelector("#start").addEventListener("click", (event) => {
+      event.currentTarget.hidden = true;
+      document.querySelector("#status").textContent = "TOCÁ LAS RUEDAS EN EL ORDEN INDICADO";
+    });
+    document.querySelectorAll("[data-wheel]").forEach((button) => button.addEventListener("click", () => {
+      if (button.dataset.wheel !== order[index]) return;
+      document.querySelectorAll(".challenge-sequence b")[index].classList.add("is-done");
+      index += 1;
+      document.querySelector("#counter").textContent = `${index}/4 RUEDAS`;
+      if (index === 4) document.querySelector("#status").textContent = "PARADA COMPLETADA";
+    }));
+  </script>
+</body>
+</html>

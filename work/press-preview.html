@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vista de prueba · Rueda de prensa</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>body{min-height:100vh;display:grid;place-items:center;background:#090a0d}.press-dialog{position:relative;inset:auto;margin:auto}</style>
+</head>
+<body>
+  <dialog class="game-dialog press-dialog" open>
+    <div class="press-dialog__masthead"><div><p class="section-kicker">SALA DE PRENSA</p><h2>La rueda de prensa</h2></div><div class="press-dialog__fame"><span>FAMA</span><strong>18</strong></div></div>
+    <div class="press-dialog__context"><span>RED BULL JUNIOR PROGRAMME · PERFIL AGRESIVA</span><strong>Todos quieren una frase</strong><p>Red Bull Junior Programme responde mejor al tono CANCHERO Y FORMAL. Tu fama actual aporta hasta 5 puntos de margen para que una respuesta caiga bien.</p></div>
+    <div class="press-dialog__body">
+      <section class="press-dialog__question">
+        <div class="press-dialog__progress"><span>PREGUNTA 1 DE 3</span><i><b></b></i></div>
+        <h3>El paddock ya habla de vos. ¿Sentís que llegaste para quedarte?</h3>
+        <div class="press-answer-grid">
+          <button data-press-tone="swagger"><span>CANCHERO</span><strong>No vine a mirar. Si me dan el material, voy a ganar mucho más.</strong><small>Buscás el titular y aceptás quedar expuesto.</small></button>
+          <button data-press-tone="formal"><span>FORMAL</span><strong>Fue una gran temporada, pero el rendimiento se construye fecha a fecha.</strong><small>Protegés al equipo y respondés con precisión.</small></button>
+          <button data-press-tone="humble"><span>HUMILDE</span><strong>Todavía tengo muchísimo que aprender y el equipo hizo la diferencia.</strong><small>Asumís responsabilidad y bajás el ruido.</small></button>
+          <button data-press-tone="personality"><span>PERSONALIDAD</span><strong>Llegué siendo yo mismo. No pienso cambiar justo ahora que funciona.</strong><small>Marcás una postura propia sin esconderte.</small></button>
+        </div>
+      </section>
+      <aside class="press-transcript"><span>LA TRANSCRIPCIÓN</span><div><p>Todavía no respondiste.</p></div></aside>
+    </div>
+  </dialog>
+</body>
+</html>
