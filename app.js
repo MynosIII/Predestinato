@@ -66,12 +66,12 @@ const superlicenceProgress = document.querySelector("#superlicence-progress");
 const fameLabel = document.querySelector("#fame-label");
 const fameProgress = document.querySelector("#fame-progress");
 const formLabel = document.querySelector("#form-label");
-const careerPhaseLabel = document.querySelector("#career-phase-label");
-const careerPhaseCopy = document.querySelector("#career-phase-copy");
-const careerPeakLabel = document.querySelector("#career-peak-label");
-const careerCareLabel = document.querySelector("#career-care-label");
 const teammateName = document.querySelector("#teammate-name");
 const rivalName = document.querySelector("#rival-name");
+const teammateScorePlayer = document.querySelector("#teammate-score-player");
+const teammateScoreOther = document.querySelector("#teammate-score-other");
+const rivalScorePlayer = document.querySelector("#rival-score-player");
+const rivalScoreOther = document.querySelector("#rival-score-other");
 const statElements = {
   speed: document.querySelector("#stat-speed"),
   pace: document.querySelector("#stat-pace"),
@@ -86,10 +86,18 @@ const statTrendElements = {
   aggression: document.querySelector("#trend-aggression"),
   consistency: document.querySelector("#trend-consistency")
 };
+const uiTour = document.querySelector("#ui-tour");
+const uiTourSpotlight = document.querySelector("#ui-tour-spotlight");
+const uiTourPanel = document.querySelector("#ui-tour-panel");
+const uiTourCount = document.querySelector("#ui-tour-count");
+const uiTourTitle = document.querySelector("#ui-tour-title");
+const uiTourCopy = document.querySelector("#ui-tour-copy");
+const uiTourSkip = document.querySelector("#ui-tour-skip");
+const uiTourBack = document.querySelector("#ui-tour-back");
+const uiTourNext = document.querySelector("#ui-tour-next");
 
 const decisionGrid = document.querySelector("#decision-grid");
 let decisionButtons = [];
-const decisionRiskRule = document.querySelector("#decision-risk-rule");
 const cardEventStage = document.querySelector("#card-event-stage");
 const cardEventKicker = document.querySelector("#card-event-kicker");
 const careerEventTitle = document.querySelector("#career-event-title");
@@ -137,16 +145,6 @@ const brakingCursor = document.querySelector("#braking-cursor");
 const brakingStatus = document.querySelector("#braking-status");
 const brakingButton = document.querySelector("#braking-button");
 const brakingResult = document.querySelector("#braking-result");
-const enduroGamePanel = document.querySelector("#enduro-game-panel");
-const enduroTime = document.querySelector("#enduro-time");
-const enduroScore = document.querySelector("#enduro-score");
-const enduroRoad = document.querySelector("#enduro-road");
-const enduroRival = document.querySelector("#enduro-rival");
-const enduroPlayer = document.querySelector("#enduro-player");
-const enduroStatus = document.querySelector("#enduro-status");
-const enduroControls = [...document.querySelectorAll("[data-enduro-lane]")];
-const enduroStartButton = document.querySelector("#enduro-start-button");
-const enduroResult = document.querySelector("#enduro-result");
 const simonGamePanel = document.querySelector("#simon-game-panel");
 const simonBoard = document.querySelector("#simon-board");
 const simonPads = [...document.querySelectorAll("[data-simon-pad]")];
@@ -167,6 +165,9 @@ const challengeArena = document.querySelector("#challenge-arena");
 const challengeStatus = document.querySelector("#challenge-status");
 const challengeStartButton = document.querySelector("#challenge-start-button");
 const challengeResult = document.querySelector("#challenge-result");
+const crucialGamePanel = document.querySelector("#crucial-game-panel");
+const crucialGameRoot = document.querySelector("#crucial-game-root");
+const crucialGameResult = document.querySelector("#crucial-game-result");
 const eventSummaryStage = document.querySelector("#event-summary-stage");
 const eventSummarySeason = document.querySelector("#event-summary-season");
 const motorsportCelebration = document.querySelector("#motorsport-celebration");
@@ -192,6 +193,7 @@ const teamStandingsBody = document.querySelector("#team-standings-body");
 
 const storeDialog = document.querySelector("#store-dialog");
 const trainingDialog = document.querySelector("#training-dialog");
+const championshipDialog = document.querySelector("#championship-dialog");
 const careerDialog = document.querySelector("#career-dialog");
 const programDialog = document.querySelector("#program-dialog");
 const transferDialog = document.querySelector("#transfer-dialog");
@@ -210,6 +212,7 @@ const seasonResultsPodiums = document.querySelector("#season-results-podiums");
 const seasonResultsPoints = document.querySelector("#season-results-points");
 const seasonResultsStory = document.querySelector("#season-results-story");
 const seasonResultsPayout = document.querySelector("#season-results-payout");
+const seasonResultsFinanceBreakdown = document.querySelector("#season-results-finance-breakdown");
 const seasonResultsNextStep = document.querySelector("#season-results-next-step");
 const seasonResultsContinueButton = document.querySelector("#season-results-continue");
 const pressDialog = document.querySelector("#press-dialog");
@@ -230,8 +233,39 @@ const pressFameChange = document.querySelector("#press-fame-change");
 const pressContinueButton = document.querySelector("#press-continue");
 const openStoreButton = document.querySelector("#open-store-button");
 const openTrainingButton = document.querySelector("#open-training-button");
+const openChampionshipButton = document.querySelector("#open-championship-button");
 const openProgramButton = document.querySelector("#open-program-button");
-const openCareerButton = document.querySelector("#open-career-button");
+const openCareerProfileButton = document.querySelector("#open-career-profile-button");
+const openSponsorsButton = document.querySelector("#open-sponsors-button");
+const sponsorOfferBadge = document.querySelector("#sponsor-offer-badge");
+const sponsorDialog = document.querySelector("#sponsor-dialog");
+const sponsorBalance = document.querySelector("#sponsor-balance");
+const sponsorActiveCount = document.querySelector("#sponsor-active-count");
+const sponsorLastIncome = document.querySelector("#sponsor-last-income");
+const sponsorNegotiationPower = document.querySelector("#sponsor-negotiation-power");
+const sponsorActiveList = document.querySelector("#sponsor-active-list");
+const sponsorOfferList = document.querySelector("#sponsor-offer-list");
+const sponsorOffersSection = document.querySelector("#sponsor-offers-section");
+const sponsorNegotiation = document.querySelector("#sponsor-negotiation");
+const sponsorNegotiationBack = document.querySelector("#sponsor-negotiation-back");
+const sponsorNegotiationMonogram = document.querySelector("#sponsor-negotiation-monogram");
+const sponsorNegotiationMarket = document.querySelector("#sponsor-negotiation-market");
+const sponsorNegotiationTitle = document.querySelector("#sponsor-negotiation-title");
+const sponsorNegotiationDescription = document.querySelector("#sponsor-negotiation-description");
+const sponsorBaseSlider = document.querySelector("#sponsor-base-slider");
+const sponsorDurationSlider = document.querySelector("#sponsor-duration-slider");
+const sponsorBaseOutput = document.querySelector("#sponsor-base-output");
+const sponsorDurationOutput = document.querySelector("#sponsor-duration-output");
+const sponsorAttempts = document.querySelector("#sponsor-attempts");
+const sponsorPatienceFill = document.querySelector("#sponsor-patience-fill");
+const sponsorPreviewBase = document.querySelector("#sponsor-preview-base");
+const sponsorPreviewBonus = document.querySelector("#sponsor-preview-bonus");
+const sponsorPreviewObjective = document.querySelector("#sponsor-preview-objective");
+const sponsorPreviewPenalty = document.querySelector("#sponsor-preview-penalty");
+const sponsorPreviewExpected = document.querySelector("#sponsor-preview-expected");
+const sponsorNegotiationStatus = document.querySelector("#sponsor-negotiation-status");
+const acceptOriginalSponsor = document.querySelector("#accept-original-sponsor");
+const submitSponsorCounter = document.querySelector("#submit-sponsor-counter");
 const programOverview = document.querySelector("#program-overview");
 const programSeasonStatus = document.querySelector("#program-season-status");
 const programSeasonObjectives = document.querySelector("#program-season-objectives");
@@ -249,6 +283,8 @@ const marketProgramsSection = document.querySelector("#market-programs-section")
 const marketSelectionSummary = document.querySelector("#market-selection-summary");
 const confirmMarketButton = document.querySelector("#confirm-market-button");
 const retirementDialog = document.querySelector("#retirement-dialog");
+const careerEndKicker = document.querySelector("#career-end-kicker");
+const careerEndTitle = document.querySelector("#career-end-title");
 const retirementSeasons = document.querySelector("#retirement-seasons");
 const retirementRaces = document.querySelector("#retirement-races");
 const retirementWins = document.querySelector("#retirement-wins");
@@ -344,6 +380,7 @@ const SECOND_CAREER_AGE = 40;
 const ELITE_EXIT_AGE = 50;
 const MOTORSPORT_RETIREMENT_AGE = 55;
 const TRAINING_POINT_VALUE = 0.2;
+const DEFAULT_TRAINING_PLAN = Object.freeze({ speed: 1, pace: 1, fitness: 1, aggression: 1, consistency: 1 });
 
 const europeanCountries = [
   "Inglaterra", "España", "Francia", "Italia", "Alemania",
@@ -516,7 +553,7 @@ const teams = {
   },
   auroraFormula: {
     name: "Aurora Formula", cost: 188000, tier: "MONOPLAZAS JUNIOR", location: "Monza · Italia",
-    offerTier: "top", eligibleCountries: europeanCountries, minAge: 12, maxAge: 21, discipline: "formula", route: "FÓRMULA 4 · EUROPA",
+    offerTier: "top", eligibleCountries: europeanCountries, minAge: 12, maxAge: 21, discipline: "formula", route: "FÓRMULA 4 EUROPA",
     pace: 73, reliability: 77, support: 88, logo: null, wordmark: "AURORA", real: false,
     perk: "Aerodinámica, telemetría y primeras carreras con monoplazas.", summary: "El camino más directo hacia la pirámide de Fórmula 1.",
     bonuses: { speed: 3, pace: 2, aggression: 1 }
@@ -558,7 +595,7 @@ const teams = {
   },
   atlanticGtAcademy: {
     name: "Atlantic GT Academy", cost: 154000, tier: "RESISTENCIA JUNIOR", location: "Le Mans · Francia",
-    offerTier: "mid", eligibleCountries: countries, minAge: 14, maxAge: 32, discipline: "endurance", route: "GT4 · RESISTENCIA EUROPEA",
+    offerTier: "mid", eligibleCountries: countries, minAge: 14, maxAge: 32, discipline: "endurance", route: "GT4 RESISTENCIA EUROPEA",
     pace: 69, reliability: 87, support: 82, logo: null, wordmark: "ATLANTIC GT", real: false,
     perk: "Stints compartidos, tráfico multicategoría y gestión del auto.", summary: "Una ruta temprana hacia GT, Le Mans y el Mundial de Resistencia.",
     bonuses: { pace: 2, consistency: 3, fitness: 1 }
@@ -572,28 +609,28 @@ const teams = {
   },
   novaRegional: {
     name: "Nova Regional Racing", cost: 225000, tier: "FÓRMULA REGIONAL", location: "Barcelona · España",
-    offerTier: "top", eligibleCountries: countries, minAge: 15, maxAge: 25, discipline: "formula", route: "FÓRMULA REGIONAL",
+    offerTier: "top", eligibleCountries: countries, minAge: 14, maxAge: 25, discipline: "formula", route: "FÓRMULA REGIONAL",
     pace: 76, reliability: 79, support: 88, logo: null, wordmark: "NOVA", real: false,
     perk: "Más carga aerodinámica y un calendario internacional.", summary: "El paso intermedio entre F4 y las categorías FIA.",
     bonuses: { speed: 3, pace: 3 }
   },
   apexF3: {
     name: "Apex Formula 3", cost: 0, tier: "FÓRMULA 3", location: "Le Castellet · Francia",
-    offerTier: "top", eligibleCountries: countries, minAge: 17, maxAge: 29, discipline: "formula", route: "FIA FÓRMULA 3",
+    offerTier: "top", eligibleCountries: countries, minAge: 16, maxAge: 29, discipline: "formula", route: "FIA FÓRMULA 3",
     pace: 81, reliability: 77, support: 90, logo: null, wordmark: "APEX F3", real: false,
     perk: "Visibilidad internacional y presión de academias.", summary: "La primera categoría global en el camino de monoplazas.",
     bonuses: { speed: 4, pace: 3 }
   },
   grandPrixF2: {
     name: "Grand Prix Formula 2", cost: 0, tier: "FÓRMULA 2", location: "Silverstone · Inglaterra",
-    offerTier: "top", eligibleCountries: countries, minAge: 19, maxAge: 34, discipline: "formula", route: "FIA FÓRMULA 2",
+    offerTier: "top", eligibleCountries: countries, minAge: 17, maxAge: 34, discipline: "formula", route: "FIA FÓRMULA 2",
     pace: 85, reliability: 76, support: 92, logo: null, wordmark: "GP2", real: false,
     perk: "El último escalón antes de la Fórmula 1.", summary: "Contratos exigentes, máxima exposición y poco margen para fallar.",
     bonuses: { speed: 4, pace: 4, fitness: 1 }
   },
   vertexGrandPrix: {
     name: "Vertex Grand Prix", cost: 0, tier: "FÓRMULA 1", location: "Milton Keynes · Inglaterra",
-    offerTier: "top", eligibleCountries: countries, minAge: 20, maxAge: 42, minRating: 88, minFame: 50, discipline: "formula", route: "FÓRMULA 1",
+    offerTier: "top", eligibleCountries: countries, minAge: 18, maxAge: 42, minRating: 64, minFame: 12, discipline: "formula", route: "FÓRMULA 1",
     pace: 91, reliability: 86, support: 96, logo: null, wordmark: "VERTEX GP", real: false,
     perk: "La cima de los monoplazas y el calendario más expuesto del mundo.", summary: "Sólo aparece para pilotos con media y fama de nivel mundial.",
     bonuses: { speed: 5, pace: 5, fitness: 2 }
@@ -775,32 +812,32 @@ const teamNameRegions = {
 
 const developmentPrograms = {
   redbull: {
-    name: "Red Bull Junior Programme", type: "CONTROL ALTO", fundingRate: 0.82, seasonGrant: 45000, f1Years: 8, minFame: 8,
+    name: "Red Bull Junior Programme", type: "CONTROL ALTO", fundingRate: 0.82, seasonGrant: 45000, performanceGrant: 18000, sponsorReach: 14, f1Years: 8, minFame: 8,
     description: "Financia gran parte del asiento y decide con firmeza tus próximos equipos. El camino es rápido, pero un año flojo pesa mucho.",
     annualTargets: { wins: 2, podiums: 4, rating: 60 }, careerRating: 88
   },
   mercedes: {
-    name: "Mercedes Junior Programme", type: "CONTROL ALTO", fundingRate: 0.76, seasonGrant: 40000, f1Years: 9, minFame: 7,
+    name: "Mercedes Junior Programme", type: "CONTROL ALTO", fundingRate: 0.76, seasonGrant: 40000, performanceGrant: 16000, sponsorReach: 12, f1Years: 9, minFame: 7,
     description: "Plan técnico integral, preparación física y apoyo económico fuerte. Exige rendimiento sostenido y buena consistencia.",
     annualTargets: { wins: 1, podiums: 4, rating: 59 }, careerRating: 87
   },
   ferrari: {
-    name: "Scuderia Ferrari Driver Academy", type: "CONTROL MEDIO", fundingRate: 0.70, seasonGrant: 35000, f1Years: 9, minFame: 6,
+    name: "Scuderia Ferrari Driver Academy", type: "CONTROL MEDIO", fundingRate: 0.70, seasonGrant: 35000, performanceGrant: 14000, sponsorReach: 11, f1Years: 9, minFame: 6,
     description: "Acompañamiento técnico y una ruta europea definida. Conservás margen de negociación, pero la academia orienta cada ascenso.",
     annualTargets: { wins: 1, podiums: 3, rating: 59 }, careerRating: 87
   },
   mclaren: {
-    name: "McLaren Driver Development Programme", type: "CONTROL MEDIO", fundingRate: 0.64, seasonGrant: 32000, f1Years: 9, minFame: 5,
+    name: "McLaren Driver Development Programme", type: "CONTROL MEDIO", fundingRate: 0.64, seasonGrant: 32000, performanceGrant: 12000, sponsorReach: 10, f1Years: 9, minFame: 5,
     description: "Desarrollo flexible con salidas hacia Fórmula 1, resistencia e IndyCar. Ayuda a construir la carrera sin cerrarte un único camino.",
     annualTargets: { wins: 1, podiums: 3, rating: 58 }, careerRating: 85
   },
   williams: {
-    name: "Williams Driver Academy", type: "CONTROL BAJO", fundingRate: 0.48, seasonGrant: 28000, f1Years: 10, minFame: 4,
+    name: "Williams Driver Academy", type: "CONTROL BAJO", fundingRate: 0.48, seasonGrant: 28000, performanceGrant: 9000, sponsorReach: 8, f1Years: 10, minFame: 4,
     description: "Aporte económico y acceso técnico con bastante libertad para buscar equipo. Menos presión anual, pero más responsabilidad propia.",
     annualTargets: { wins: 0, podiums: 2, rating: 57 }, careerRating: 84
   },
   campos: {
-    name: "Campos Racing · Ruta Formativa", type: "CONTROL BAJO", fundingRate: 0.42, seasonGrant: 24000, f1Years: 10, minFame: 3,
+    name: "Campos Racing · Ruta Formativa", type: "CONTROL BAJO", fundingRate: 0.42, seasonGrant: 24000, performanceGrant: 7000, sponsorReach: 7, f1Years: 10, minFame: 3,
     description: "Apoyo práctico para construir una ruta por España y las fórmulas de promoción. Financia una parte y deja la negociación en tus manos.",
     annualTargets: { wins: 0, podiums: 2, rating: 56 }, careerRating: 82
   }
@@ -959,10 +996,49 @@ const storeItems = [
   { id: "yacht", category: "lifestyle", icon: "YAT", name: "Yate", description: "Una recompensa reservada para campeones que altera por completo tu perfil público.", duration: "FORMA +5 · FAMA +18", cost: 18000000, fameBonus: 18, formBonus: 5 }
 ];
 
+const storeArt = {
+  engineer: { sprite: "staff", position: "0% 0%" },
+  physio: { sprite: "staff", position: "50% 0%" },
+  psychologist: { sprite: "staff", position: "100% 0%" },
+  trainer: { sprite: "staff", position: "0% 100%" },
+  manager: { sprite: "staff", position: "50% 100%" },
+  simulator: { sprite: "consumables", position: "0% 0%" },
+  telemetry: { sprite: "consumables", position: "50% 0%" },
+  nutrition: { sprite: "consumables", position: "100% 0%" },
+  tyres: { sprite: "consumables", position: "0% 100%" },
+  media: { sprite: "consumables", position: "50% 100%" },
+  reset: { sprite: "consumables", position: "100% 100%" },
+  watch: { sprite: "lifestyle", position: "0% 0%" },
+  setup: { sprite: "lifestyle", position: "50% 0%" },
+  car: { sprite: "lifestyle", position: "100% 0%" },
+  apartment: { sprite: "lifestyle", position: "0% 100%" },
+  jet: { sprite: "lifestyle", position: "50% 100%" },
+  yacht: { sprite: "lifestyle", position: "100% 100%" }
+};
+
+const uiTourSteps = [
+  { selector: "#open-career-profile-button", title: "Tu perfil", copy: "Tocá tu nombre para abrir contratos, objetivos, rivales e historial." },
+  { selector: ".career-results", title: "Resultados", copy: "Victorias, carreras y títulos de toda tu trayectoria." },
+  { selector: ".career-attributes", title: "Habilidades", copy: "Tus cinco estadísticas. Las flechas muestran sus cambios." },
+  { selector: ".career-economy", title: "Economía", copy: "Valor de mercado, ingresos y capital disponible." },
+  { selector: ".career-fame", title: "Fama y forma", copy: "La fama abre puertas. La forma modifica tu rendimiento actual." },
+  { selector: ".season-progress", title: "Temporada", copy: "Te indica en qué momento del año estás." },
+  { selector: "#open-sponsors-button", title: "Sponsors", copy: "Revisá acuerdos y nuevas propuestas comerciales." },
+  { selector: "#open-store-button", title: "Tienda", copy: "Contratá staff y comprá mejoras para la temporada." },
+  { selector: "#open-training-button", title: "Entrenamiento", copy: "Repartí puntos de mejora una vez por temporada." },
+  { selector: "#open-championship-button", title: "Campeonatos", copy: "Consultá tu tabla y las demás categorías." },
+  { selector: ".career-event", title: "La temporada", copy: "Acá aparecen cartas, decisiones y minijuegos." }
+];
+
+let uiTourIndex = 0;
+let uiTourActive = false;
+
 const gameState = {
   selectedTeam: null,
   teammateName: null,
   rivalName: null,
+  matchupScores: { teammate: { player: 0, other: 0 }, rival: { player: 0, other: 0 } },
+  lastMatchupResult: null,
   offeredTeams: [],
   offerCountry: null,
   stats: null,
@@ -991,6 +1067,14 @@ const gameState = {
   seasonPerformance: null,
   contractSettledSeason: null,
   lastContractPayout: 0,
+  lastContractSettlement: null,
+  sponsorOffers: [],
+  activeSponsors: [],
+  sponsorHistory: [],
+  selectedSponsorOfferId: null,
+  sponsorNegotiation: null,
+  sponsorSettledSeason: null,
+  lastSponsorSettlement: null,
   pendingPressConference: false,
   pressConference: null,
   pressPromise: null,
@@ -1002,14 +1086,17 @@ const gameState = {
   seasonStartStats: null,
   lastNaturalDevelopment: null,
   reinforcementPoints: 7,
-  trainingDraft: { speed: 0, pace: 0, fitness: 0, aggression: 0, consistency: 0 },
+  trainingPlan: { ...DEFAULT_TRAINING_PLAN },
+  trainingDraft: { ...DEFAULT_TRAINING_PLAN },
+  trainingAppliedSeason: null,
   decisionMade: false,
+  cardSelectionSeason: null,
   decisionChoice: null,
   decisionOutcome: null,
   storyDecisionId: null,
+  usedStoryDecisionIds: new Set(),
   storyDecisionChoice: null,
   storyDecisionOutcome: null,
-  characterTraits: { professionalism: 0, loyalty: 0, ambition: 0, connection: 0 },
   currentEventCards: [],
   currentEventRisks: {},
   usedCardIds: new Set(),
@@ -1037,7 +1124,6 @@ const gameState = {
   superLicenceHistory: [],
   lastSuperLicenceAward: null,
   brakingState: null,
-  enduroState: null,
   simonState: null,
   memoryState: null,
   challengeState: null,
@@ -1047,8 +1133,407 @@ const gameState = {
   physioSeasons: 0,
   firstPhysioAge: null,
   physioActiveSeason: null,
+  uiTourCompleted: false,
   ownedItems: new Set()
 };
+
+const MAX_ACTIVE_SPONSORS = 2;
+
+function sponsorById(sponsorId) {
+  return SPONSOR_CATALOGUE.find((sponsor) => sponsor.id === sponsorId);
+}
+
+function sponsorRaceEstimate() {
+  const discipline = gameState.selectedTeam ? teamDiscipline(gameState.selectedTeam) : "karting";
+  return { karting: 8, formula: 10, touring: 12, rally: 9, endurance: 7, rallyraid: 8 }[discipline] ?? 8;
+}
+
+function sponsorEffectiveStat(stat) {
+  return clampValue((gameState.stats?.[stat] ?? 50) + gameState.form, 1, 99);
+}
+
+function randomSponsorAmount([minimum, maximum], random = Math.random) {
+  return minimum + (maximum - minimum) * random();
+}
+
+function roundedSponsorMoney(value, step = 100) {
+  return Math.max(step, Math.round(value / step) * step);
+}
+
+function sponsorProgramReach() {
+  return gameState.programId ? developmentPrograms[gameState.programId]?.sponsorReach ?? 0 : 0;
+}
+
+function sponsorAccessScore() {
+  return gameState.fame + sponsorProgramReach();
+}
+
+function sponsorNegotiationScore() {
+  const managerBonus = gameState.ownedItems.has("manager") ? 12 : 0;
+  const programBacking = sponsorProgramReach() * 0.65;
+  return clampValue(Math.round(gameState.fame * 0.72 + careerAverage() * 0.2 + managerBonus + programBacking), 0, 100);
+}
+
+function sponsorNegotiationPowerLabel() {
+  const score = sponsorNegotiationScore();
+  if (score >= 75) return "MUY ALTO";
+  if (score >= 52) return "ALTO";
+  if (score >= 28) return "MEDIO";
+  return "BAJO";
+}
+
+function sponsorObjectiveProbability(objectiveId) {
+  const average = careerAverage();
+  const speed = sponsorEffectiveStat("speed");
+  const pace = sponsorEffectiveStat("pace");
+  const consistency = sponsorEffectiveStat("consistency");
+  const teamPace = teams[gameState.selectedTeam]?.pace ?? 55;
+  const combined = average * 0.62 + teamPace * 0.38;
+  const probabilities = {
+    finish: 0.68 + consistency / 330,
+    top10: (combined - 43) / 50,
+    clean: (consistency - 28) / 68,
+    tirecare: ((pace + consistency) / 2 - 30) / 66,
+    q3: (speed * 0.65 + teamPace * 0.35 - 53) / 45,
+    fastlap: (speed * 0.55 + pace * 0.45 - 58) / 42,
+    podium: (combined - 60) / 40,
+    victory: (combined - 70) / 34
+  };
+  return clampValue(probabilities[objectiveId] ?? 0.35, 0.08, 0.94);
+}
+
+function sponsorCareerScale() {
+  const discipline = gameState.selectedTeam ? teamDiscipline(gameState.selectedTeam) : "karting";
+  const disciplineFactor = { karting: 0.72, formula: 1.12, touring: 1, rally: 1.04, endurance: 1.08, rallyraid: 1.02 }[discipline] ?? 1;
+  return disciplineFactor * (0.78 + gameState.fame / 105 + Math.max(0, gameState.age - 10) * 0.018);
+}
+
+function sponsorDefaultSecurity(archetypeId) {
+  return { local: 55, bank: 70, energy: 35, technology: 50, mobility: 50, luxury: 45, hospitality: 60, speculative: 55 }[archetypeId] ?? 50;
+}
+
+function sponsorMaximumDuration(security) {
+  return security >= 70 ? 2 : security >= 55 ? 3 : 4;
+}
+
+function sponsorTermsFor(offer, security = offer.originalSecurity, duration = offer.originalDuration) {
+  const sponsor = sponsorById(offer.sponsorId);
+  const archetype = SPONSOR_ARCHETYPES[sponsor.archetype];
+  const safeSecurity = clampValue(Number(security), 30, 80);
+  const safeDuration = clampValue(Number(duration), 1, sponsorMaximumDuration(safeSecurity));
+  const demandIndex = safeSecurity >= 68 || safeDuration >= 3 ? 2 : safeSecurity >= 48 ? 1 : 0;
+  const objectiveId = archetype.objectiveSet[demandIndex];
+  const baseMultiplier = 0.62 + safeSecurity / 100 * 0.72;
+  const bonusMultiplier = (1.52 - safeSecurity / 100 * 0.78) * (1 + demandIndex * 0.18);
+  const basePerRace = roundedSponsorMoney(offer.rawBase * baseMultiplier, sponsor.tier === "local" ? 50 : 100);
+  const bonus = roundedSponsorMoney(offer.rawBonus * bonusMultiplier, sponsor.tier === "local" ? 250 : 1000);
+  const retentionRate = clampValue(archetype.retention + (safeSecurity >= 70 ? 0.08 : 0) + (safeDuration >= 3 ? 0.04 : 0), 0.05, 0.48);
+  const successProbability = sponsorObjectiveProbability(objectiveId);
+  const expectedValue = Math.round(basePerRace * sponsorRaceEstimate() + bonus * successProbability);
+  return { security: safeSecurity, duration: safeDuration, objectiveId, basePerRace, bonus, retentionRate, successProbability, expectedValue };
+}
+
+function buildSponsorOffer(sponsor, random = Math.random) {
+  const tier = SPONSOR_TIER_ECONOMY[sponsor.tier];
+  const archetype = SPONSOR_ARCHETYPES[sponsor.archetype];
+  const scale = sponsorCareerScale();
+  const rawBase = randomSponsorAmount(tier.base, random) * scale * archetype.baseFactor;
+  const rawBonus = randomSponsorAmount(tier.bonus, random) * scale * archetype.bonusFactor;
+  const originalSecurity = sponsorDefaultSecurity(sponsor.archetype);
+  const durationMinimum = tier.duration[0];
+  const durationMaximum = Math.min(tier.duration[1], sponsorMaximumDuration(originalSecurity));
+  const originalDuration = durationMinimum + Math.floor(random() * (durationMaximum - durationMinimum + 1));
+  const offer = {
+    id: `${sponsor.id}-${gameState.season}-${Math.floor(random() * 1000000)}`,
+    sponsorId: sponsor.id,
+    rawBase,
+    rawBonus,
+    originalSecurity,
+    originalDuration,
+    attempts: 0,
+    patience: 100,
+    status: "available"
+  };
+  offer.originalTerms = sponsorTermsFor(offer, originalSecurity, originalDuration);
+  const reputationRoom = 1.04 + sponsorNegotiationScore() / 460;
+  offer.hiddenBudget = Math.round(offer.originalTerms.expectedValue * (reputationRoom + random() * 0.08));
+  return offer;
+}
+
+function eligibleSponsorPool() {
+  const excluded = new Set([
+    ...gameState.activeSponsors.map((contract) => contract.sponsorId),
+    ...gameState.sponsorOffers.map((offer) => offer.sponsorId),
+    ...gameState.sponsorHistory.slice(-4).map((entry) => entry.sponsorId)
+  ]);
+  const accessScore = sponsorAccessScore();
+  return SPONSOR_CATALOGUE.filter((sponsor) => gameState.age >= sponsor.minAge
+    && accessScore >= sponsor.minFame
+    && gameState.fame <= sponsor.maxFame
+    && !excluded.has(sponsor.id));
+}
+
+function refreshSponsorOffers(random = Math.random, forceContact = false) {
+  gameState.sponsorOffers = [];
+  gameState.selectedSponsorOfferId = null;
+  gameState.sponsorNegotiation = null;
+  if (gameState.age < 10 || gameState.activeSponsors.length >= MAX_ACTIVE_SPONSORS) {
+    updateSponsorHud();
+    return [];
+  }
+  const managerBonus = gameState.ownedItems.has("manager") ? 0.18 : 0;
+  const programBonus = sponsorProgramReach() * 0.009;
+  const contactChance = clampValue(0.34 + (gameState.age <= 11 ? 0.1 : 0) + gameState.fame * 0.004 + managerBonus + programBonus, 0.34, 0.9);
+  if (!forceContact && random() > contactChance) {
+    updateSponsorHud();
+    return [];
+  }
+  const availableSlots = MAX_ACTIVE_SPONSORS - gameState.activeSponsors.length;
+  const desiredCount = Math.min(availableSlots, gameState.fame >= 40 && random() < 0.45 ? 2 : 1);
+  let pool = eligibleSponsorPool();
+  for (let index = 0; index < desiredCount && pool.length; index += 1) {
+    const shadowPool = pool.filter((sponsor) => sponsor.tier === "shadow");
+    const regularPool = pool.filter((sponsor) => sponsor.tier !== "shadow");
+    const useShadow = shadowPool.length && random() < 0.085;
+    const candidates = useShadow ? shadowPool : regularPool.length ? regularPool : shadowPool;
+    const sponsor = candidates[Math.floor(random() * candidates.length)];
+    gameState.sponsorOffers.push(buildSponsorOffer(sponsor, random));
+    pool = pool.filter((candidate) => candidate.id !== sponsor.id);
+  }
+  updateSponsorHud();
+  return gameState.sponsorOffers;
+}
+
+function sponsorObjectiveMet(objectiveId, performance) {
+  const incident = Boolean(performance.incident);
+  const outcomes = {
+    finish: !incident,
+    top10: performance.championshipPosition <= 10,
+    clean: !incident && sponsorEffectiveStat("consistency") >= 62,
+    tirecare: !incident && (sponsorEffectiveStat("pace") + sponsorEffectiveStat("consistency")) / 2 >= 64,
+    q3: sponsorEffectiveStat("speed") >= 72 && performance.score >= 6.8,
+    fastlap: sponsorEffectiveStat("speed") >= 78 && performance.score >= 7.4,
+    podium: performance.podiums > 0,
+    victory: performance.wins > 0
+  };
+  return Boolean(outcomes[objectiveId]);
+}
+
+function settleSponsors(performance, random = Math.random) {
+  if (gameState.sponsorSettledSeason === gameState.season) return gameState.lastSponsorSettlement?.total ?? 0;
+  const settlements = [];
+  let total = 0;
+  const continuing = [];
+  gameState.activeSponsors.forEach((contract) => {
+    const sponsor = sponsorById(contract.sponsorId);
+    const objectiveMet = sponsorObjectiveMet(contract.objectiveId, performance);
+    const baseGross = contract.basePerRace * performance.races;
+    const bonusPaid = objectiveMet ? contract.bonus : 0;
+    const gross = baseGross + bonusPaid;
+    const imagePenalty = performance.incident ? Math.round(gross * contract.retentionRate) : 0;
+    const failedPayment = Boolean(sponsor.fraudChance && random() < sponsor.fraudChance);
+    const paid = failedPayment
+      ? roundedSponsorMoney(gross * (0.04 + random() * 0.1), 100)
+      : Math.max(0, gross - imagePenalty);
+    contract.remaining -= 1;
+    const reachedContractEnd = contract.remaining <= 0;
+    const stillFitsSponsor = gameState.fame <= sponsor.maxFame;
+    const renewed = reachedContractEnd && (contract.autoRenew ?? true) && objectiveMet && !performance.incident && !failedPayment && stillFitsSponsor;
+    if (renewed) {
+      contract.remaining = 1;
+      contract.renewals = (contract.renewals ?? 0) + 1;
+    }
+    total += paid;
+    const settlement = {
+      sponsorId: sponsor.id,
+      name: sponsor.name,
+      objectiveId: contract.objectiveId,
+      objectiveMet,
+      baseGross,
+      bonusPaid,
+      imagePenalty,
+      paid,
+      failedPayment,
+      renewed,
+      remaining: contract.remaining,
+      expired: failedPayment || (reachedContractEnd && !renewed)
+    };
+    settlements.push(settlement);
+    gameState.sponsorHistory.push({ ...settlement, season: gameState.season, year: gameState.currentYear });
+    if (!settlement.expired) continuing.push(contract);
+  });
+  gameState.activeSponsors = continuing;
+  gameState.budget += total;
+  gameState.earned += total;
+  gameState.sponsorSettledSeason = gameState.season;
+  gameState.lastSponsorSettlement = { season: gameState.season, total, settlements };
+  updateSponsorHud();
+  return total;
+}
+
+function sponsorSettlementMarkup() {
+  const settlement = gameState.lastSponsorSettlement;
+  if (!settlement?.settlements.length) return "";
+  return settlement.settlements.map((item) => {
+    const objective = SPONSOR_OBJECTIVES[item.objectiveId];
+    const headline = item.failedPayment
+      ? "EL PAGO NO LLEGÓ"
+      : item.renewed
+        ? `CONTRATO RENOVADO · +${formatMoney(item.bonusPaid)}`
+      : item.objectiveMet
+        ? `OBJETIVO CUMPLIDO · +${formatMoney(item.bonusPaid)}`
+        : "OBJETIVO NO CUMPLIDO";
+    const detail = item.failedPayment
+      ? `${item.name} dejó de responder y solamente se pudo cobrar ${formatMoney(item.paid)}.`
+      : `${objective.label}. Base ${formatMoney(item.baseGross)}${item.imagePenalty ? ` y retención de ${formatMoney(item.imagePenalty)} por daños de imagen` : ""}.${item.renewed ? " El acuerdo continúa automáticamente una temporada más." : ""}`;
+    return `<article class="season-sponsor-fact${item.failedPayment ? " is-failed" : ""}"><span>SPONSOR · ${item.name.toUpperCase()}</span><strong>${headline}</strong><p>${detail}</p></article>`;
+  }).join("");
+}
+
+function updateSponsorHud() {
+  if (!sponsorOfferBadge) return;
+  const availableOffers = gameState.sponsorOffers.filter((offer) => offer.status === "available").length;
+  sponsorOfferBadge.hidden = availableOffers === 0;
+  sponsorOfferBadge.textContent = availableOffers;
+  openSponsorsButton.classList.toggle("has-notification", availableOffers > 0);
+}
+
+function sponsorContractCard(contract) {
+  const sponsor = sponsorById(contract.sponsorId);
+  const objective = SPONSOR_OBJECTIVES[contract.objectiveId];
+  return `<article class="sponsor-active-card"><span class="sponsor-monogram">${sponsor.monogram}</span><div><span>${sponsor.market}</span><h4>${sponsor.name.toUpperCase()}</h4><p>${sponsor.description}</p></div><dl><div><dt>FIJO</dt><dd>${formatMoney(contract.basePerRace)} / FECHA</dd></div><div><dt>BONO</dt><dd>${formatMoney(contract.bonus)}</dd></div><div><dt>OBJETIVO</dt><dd>${objective.short}</dd></div><div><dt>RESTANTE</dt><dd>${contract.remaining} ${contract.remaining === 1 ? "TEMPORADA" : "TEMPORADAS"} · RENOVABLE</dd></div></dl></article>`;
+}
+
+function sponsorOfferCard(offer) {
+  const sponsor = sponsorById(offer.sponsorId);
+  const tier = SPONSOR_TIER_ECONOMY[sponsor.tier];
+  const objective = SPONSOR_OBJECTIVES[offer.originalTerms.objectiveId];
+  return `<article class="sponsor-offer-card"><div class="sponsor-offer-card__brand"><span class="sponsor-monogram">${sponsor.monogram}</span><div><span>${tier.label} · ${sponsor.market}</span><h4>${sponsor.name.toUpperCase()}</h4></div></div><p>${sponsor.description}</p><div class="sponsor-offer-card__terms"><span><small>FIJO POR FECHA</small><b>${formatMoney(offer.originalTerms.basePerRace)}</b></span><span><small>BONO</small><b>${formatMoney(offer.originalTerms.bonus)}</b></span><span><small>OBJETIVO</small><b>${objective.short}</b></span><span><small>RETENCIÓN</small><b>${Math.round(offer.originalTerms.retentionRate * 100)}%</b></span></div><button type="button" data-sponsor-offer="${offer.id}">REVISAR Y NEGOCIAR</button></article>`;
+}
+
+function renderSponsorHub() {
+  sponsorBalance.textContent = formatMoney(gameState.budget);
+  sponsorActiveCount.textContent = `${gameState.activeSponsors.length}/${MAX_ACTIVE_SPONSORS}`;
+  sponsorLastIncome.textContent = formatMoney(gameState.lastSponsorSettlement?.total ?? 0);
+  sponsorNegotiationPower.textContent = sponsorNegotiationPowerLabel();
+  sponsorActiveList.innerHTML = gameState.activeSponsors.length
+    ? gameState.activeSponsors.map(sponsorContractCard).join("")
+    : `<p class="sponsor-empty">Todavía no firmaste acuerdos comerciales.</p>`;
+  const availableOffers = gameState.sponsorOffers.filter((offer) => offer.status === "available");
+  sponsorOfferList.innerHTML = availableOffers.length
+    ? availableOffers.map(sponsorOfferCard).join("")
+    : `<p class="sponsor-empty">No tenés propuestas comerciales abiertas.</p>`;
+  sponsorOffersSection.hidden = false;
+  sponsorNegotiation.hidden = true;
+  updateSponsorHud();
+}
+
+function currentSponsorOffer() {
+  return gameState.sponsorOffers.find((offer) => offer.id === gameState.selectedSponsorOfferId) ?? null;
+}
+
+function openSponsorNegotiation(offerId) {
+  const offer = gameState.sponsorOffers.find((candidate) => candidate.id === offerId && candidate.status === "available");
+  if (!offer) return;
+  const sponsor = sponsorById(offer.sponsorId);
+  gameState.selectedSponsorOfferId = offer.id;
+  gameState.sponsorNegotiation = { security: offer.originalSecurity, duration: offer.originalDuration };
+  sponsorNegotiationMonogram.textContent = sponsor.monogram;
+  sponsorNegotiationMarket.textContent = `${SPONSOR_TIER_ECONOMY[sponsor.tier].label} · ${sponsor.market}`;
+  sponsorNegotiationTitle.textContent = sponsor.name;
+  sponsorNegotiationDescription.textContent = sponsor.description;
+  sponsorBaseSlider.value = offer.originalSecurity;
+  sponsorDurationSlider.value = offer.originalDuration;
+  sponsorNegotiationStatus.textContent = "Podés aceptar la oferta original o enviar una contraoferta.";
+  sponsorOffersSection.hidden = true;
+  sponsorNegotiation.hidden = false;
+  renderSponsorNegotiationPreview();
+}
+
+function renderSponsorNegotiationPreview() {
+  const offer = currentSponsorOffer();
+  if (!offer) return;
+  const security = Number(sponsorBaseSlider.value);
+  const maximumDuration = sponsorMaximumDuration(security);
+  sponsorDurationSlider.max = maximumDuration;
+  if (Number(sponsorDurationSlider.value) > maximumDuration) sponsorDurationSlider.value = maximumDuration;
+  const duration = Number(sponsorDurationSlider.value);
+  gameState.sponsorNegotiation = { security, duration };
+  const terms = sponsorTermsFor(offer, security, duration);
+  sponsorBaseOutput.textContent = `${security}% DEL VALOR EN FIJO`;
+  sponsorDurationOutput.textContent = `${duration} ${duration === 1 ? "TEMPORADA" : "TEMPORADAS"}`;
+  sponsorPreviewBase.textContent = formatMoney(terms.basePerRace);
+  sponsorPreviewBonus.textContent = formatMoney(terms.bonus);
+  sponsorPreviewObjective.textContent = SPONSOR_OBJECTIVES[terms.objectiveId].short;
+  sponsorPreviewPenalty.textContent = `${Math.round(terms.retentionRate * 100)}%`;
+  sponsorPreviewExpected.textContent = formatMoney(terms.expectedValue);
+  sponsorAttempts.textContent = `${offer.attempts}/3 INTENTOS`;
+  sponsorPatienceFill.style.width = `${offer.patience}%`;
+  acceptOriginalSponsor.disabled = gameState.activeSponsors.length >= MAX_ACTIVE_SPONSORS;
+  submitSponsorCounter.disabled = offer.attempts >= 3 || offer.patience <= 0 || gameState.activeSponsors.length >= MAX_ACTIVE_SPONSORS;
+}
+
+function signSponsorContract(offer, terms, source) {
+  if (!offer || gameState.activeSponsors.length >= MAX_ACTIVE_SPONSORS) return false;
+  const sponsor = sponsorById(offer.sponsorId);
+  gameState.activeSponsors.push({
+    id: `${offer.id}-signed`,
+    sponsorId: offer.sponsorId,
+    startSeason: gameState.season,
+    startYear: gameState.currentYear,
+    remaining: terms.duration,
+    duration: terms.duration,
+    basePerRace: terms.basePerRace,
+    bonus: terms.bonus,
+    objectiveId: terms.objectiveId,
+    retentionRate: terms.retentionRate,
+    autoRenew: true,
+    renewals: 0,
+    source
+  });
+  offer.status = "signed";
+  gameState.selectedSponsorOfferId = null;
+  gameState.sponsorNegotiation = null;
+  sponsorNegotiationStatus.textContent = `${sponsor.name} aceptó el acuerdo. El contrato empieza esta temporada.`;
+  renderSponsorHub();
+  updateCareerStats();
+  return true;
+}
+
+function acceptOriginalSponsorOffer() {
+  const offer = currentSponsorOffer();
+  if (!offer) return;
+  signSponsorContract(offer, offer.originalTerms, "original");
+}
+
+function submitSponsorCounteroffer(random = Math.random) {
+  const offer = currentSponsorOffer();
+  if (!offer || offer.attempts >= 3 || offer.patience <= 0) return false;
+  const terms = sponsorTermsFor(offer, gameState.sponsorNegotiation.security, gameState.sponsorNegotiation.duration);
+  const budgetRatio = terms.expectedValue / Math.max(1, offer.hiddenBudget);
+  const excess = Math.max(0, budgetRatio - 1);
+  const rejectionRisk = clampValue(0.06 + (1 - Math.exp(-4.2 * excess)), 0.06, 0.94);
+  const accepted = random() > rejectionRisk;
+  if (accepted) {
+    signSponsorContract(offer, terms, "counteroffer");
+    return true;
+  }
+  offer.attempts += 1;
+  const originalRatio = terms.expectedValue / Math.max(1, offer.originalTerms.expectedValue);
+  const patienceCost = clampValue(Math.round(14 + Math.max(0, originalRatio - 1) * 115 + (terms.duration - 1) * 5), 14, 52);
+  offer.patience = Math.max(0, offer.patience - patienceCost);
+  if (offer.attempts >= 3 || offer.patience <= 0) {
+    offer.status = "withdrawn";
+    sponsorNegotiationStatus.textContent = "La empresa retiró la oferta. Ya no se puede recuperar este acuerdo.";
+    acceptOriginalSponsor.disabled = true;
+    submitSponsorCounter.disabled = true;
+    updateSponsorHud();
+    return false;
+  }
+  sponsorNegotiationStatus.textContent = `La contraoferta fue rechazada. Quedan ${3 - offer.attempts} ${3 - offer.attempts === 1 ? "intento" : "intentos"}.`;
+  renderSponsorNegotiationPreview();
+  return false;
+}
 
 let reactionTimers = [];
 
@@ -1095,7 +1580,7 @@ function buildTeamOffers(country) {
 function resetStartingTeamSelection() {
   gameState.selectedTeam = null;
   confirmTeamButton.disabled = true;
-  teamSelectionSummary.innerHTML = "<span>SELECCIONÁ UN EQUIPO PARA COMPARAR EL IMPACTO EN TU CARRERA</span>";
+  teamSelectionSummary.innerHTML = "<span>SELECCIONÁ UNA OFERTA PARA CONTINUAR</span>";
 }
 
 function clearReactionSequence() {
@@ -1105,6 +1590,7 @@ function clearReactionSequence() {
 
 function resetCareerEventFlow() {
   clearReactionSequence();
+  CrucialGames.stop();
   cardEventStage.hidden = false;
   storyDecisionStage.hidden = true;
   skillEventStage.hidden = true;
@@ -1133,17 +1619,17 @@ function resetCareerEventFlow() {
   reactionStatus.textContent = "ELEGÍ UNA ESTRATEGIA PARA INICIAR";
   reactionResult.hidden = true;
   brakingResult.hidden = true;
-  enduroResult.hidden = true;
   simonResult.hidden = true;
   memoryResult.hidden = true;
   challengeResult.hidden = true;
+  crucialGameResult.hidden = true;
+  crucialGameResult.innerHTML = "";
+  crucialGameRoot.innerHTML = "";
   challengeStartButton.hidden = false;
   challengeStartButton.disabled = false;
   challengeStartButton.className = "reaction-button challenge-start";
   challengeStartButton.textContent = "INICIAR PRUEBA";
   challengeArena.innerHTML = "";
-  enduroStartButton.disabled = false;
-  enduroStartButton.textContent = "INICIAR ENDURANCE";
   simonStartButton.disabled = false;
   simonStartButton.textContent = "MOSTRAR SECUENCIA";
   memoryStartButton.disabled = false;
@@ -1163,8 +1649,10 @@ function selectStartingTeam(teamId) {
   const regionalRoster = buildRegionalRoster(teamId);
   gameState.teammateName = regionalRoster.teammate;
   gameState.rivalName = regionalRoster.rival;
+  gameState.matchupScores = { teammate: { player: 0, other: 0 }, rival: { player: 0, other: 0 } };
+  gameState.lastMatchupResult = null;
   gameState.stats = null;
-  gameState.budget = gameState.startingCapital - teams[teamId].cost;
+  gameState.budget = gameState.startingCapital;
   gameState.value = 0;
   gameState.earned = 0;
   gameState.fame = 2;
@@ -1187,6 +1675,14 @@ function selectStartingTeam(teamId) {
   gameState.seasonPerformance = null;
   gameState.contractSettledSeason = null;
   gameState.lastContractPayout = 0;
+  gameState.lastContractSettlement = null;
+  gameState.sponsorOffers = [];
+  gameState.activeSponsors = [];
+  gameState.sponsorHistory = [];
+  gameState.selectedSponsorOfferId = null;
+  gameState.sponsorNegotiation = null;
+  gameState.sponsorSettledSeason = null;
+  gameState.lastSponsorSettlement = null;
   gameState.pendingPressConference = false;
   gameState.pressConference = null;
   gameState.pressPromise = null;
@@ -1198,14 +1694,17 @@ function selectStartingTeam(teamId) {
   gameState.seasonStartStats = null;
   gameState.lastNaturalDevelopment = null;
   gameState.reinforcementPoints = 7;
-  gameState.trainingDraft = { speed: 0, pace: 0, fitness: 0, aggression: 0, consistency: 0 };
+  gameState.trainingPlan = { ...DEFAULT_TRAINING_PLAN };
+  gameState.trainingDraft = { ...DEFAULT_TRAINING_PLAN };
+  gameState.trainingAppliedSeason = null;
   gameState.decisionMade = false;
+  gameState.cardSelectionSeason = null;
   gameState.decisionChoice = null;
   gameState.decisionOutcome = null;
   gameState.storyDecisionId = null;
+  gameState.usedStoryDecisionIds.clear();
   gameState.storyDecisionChoice = null;
   gameState.storyDecisionOutcome = null;
-  gameState.characterTraits = { professionalism: 0, loyalty: 0, ambition: 0, connection: 0 };
   gameState.currentEventCards = [];
   gameState.currentEventRisks = {};
   gameState.usedCardIds.clear();
@@ -1233,7 +1732,6 @@ function selectStartingTeam(teamId) {
   gameState.superLicenceHistory = [];
   gameState.lastSuperLicenceAward = null;
   gameState.brakingState = null;
-  gameState.enduroState = null;
   gameState.simonState = null;
   gameState.memoryState = null;
   gameState.challengeState = null;
@@ -1243,6 +1741,7 @@ function selectStartingTeam(teamId) {
   gameState.physioSeasons = 0;
   gameState.firstPhysioAge = null;
   gameState.physioActiveSeason = null;
+  gameState.uiTourCompleted = false;
   gameState.ownedItems.clear();
   styleOptions.forEach((styleOption) => { styleOption.checked = false; });
   confirmCardButton.disabled = true;
@@ -1252,7 +1751,7 @@ function selectStartingTeam(teamId) {
   resetCareerEventFlow();
   confirmTeamButton.disabled = false;
   const team = teams[teamId];
-  teamSelectionSummary.innerHTML = `<strong>${team.name.toUpperCase()}</strong>&nbsp; · &nbsp;Contrato por ${gameState.contract.years} ${gameState.contract.years === 1 ? "temporada" : "temporadas"}. ${team.summary}&nbsp; Capital restante: ${formatMoney(gameState.budget)} de ${formatMoney(gameState.startingCapital)}.`;
+  teamSelectionSummary.innerHTML = `<strong>${team.name.toUpperCase()}</strong>&nbsp; · &nbsp;Contrato por ${gameState.contract.years} ${gameState.contract.years === 1 ? "temporada" : "temporadas"}. ${team.summary}`;
 }
 
 function renderTeamCards(teamIds = gameState.offeredTeams) {
@@ -1279,7 +1778,6 @@ function renderTeamCards(teamIds = gameState.offeredTeams) {
           <span class="team-card__offer"><small>COSTO POR TEMPORADA</small><b>${formatMoney(team.cost)}</b></span>
           <span class="team-card__contract"><small>CONTRATO</small><b>${startingContractYears[team.offerTier]} ${startingContractYears[team.offerTier] === 1 ? "AÑO" : "AÑOS"}</b></span>
           <span class="team-card__perk">${team.perk}</span>
-          <span class="team-card__source">${team.real ? "MARCA O EQUIPO REAL" : "EQUIPO FICTICIO"}</span>
           <i class="team-card__check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8 2.5 2.5L12 5" /></svg></i>
         </span>
       </label>
@@ -1377,6 +1875,73 @@ function goTo(hash) {
   else window.location.hash = hash;
 }
 
+function positionUiTour() {
+  if (!uiTourActive) return;
+  const target = document.querySelector(uiTourSteps[uiTourIndex].selector);
+  if (!target) return;
+
+  const rect = target.getBoundingClientRect();
+  const viewportWidth = window.innerWidth;
+  const viewportHeight = window.innerHeight;
+  const safeMargin = 16;
+  const spotlightGap = 7;
+
+  uiTourSpotlight.style.left = `${Math.max(safeMargin, rect.left - spotlightGap)}px`;
+  uiTourSpotlight.style.top = `${Math.max(safeMargin, rect.top - spotlightGap)}px`;
+  uiTourSpotlight.style.width = `${Math.min(viewportWidth - safeMargin * 2, rect.width + spotlightGap * 2)}px`;
+  uiTourSpotlight.style.height = `${Math.min(viewportHeight - safeMargin * 2, rect.height + spotlightGap * 2)}px`;
+
+  const panelWidth = Math.min(350, viewportWidth - safeMargin * 2);
+  uiTourPanel.style.width = `${panelWidth}px`;
+  const panelHeight = uiTourPanel.offsetHeight || 190;
+  const below = rect.bottom + 18;
+  const above = rect.top - panelHeight - 18;
+  const panelTop = below + panelHeight <= viewportHeight - safeMargin ? below : Math.max(safeMargin, above);
+  const centeredLeft = rect.left + rect.width / 2 - panelWidth / 2;
+
+  uiTourPanel.style.left = `${Math.min(viewportWidth - panelWidth - safeMargin, Math.max(safeMargin, centeredLeft))}px`;
+  uiTourPanel.style.top = `${panelTop}px`;
+}
+
+function showUiTourStep(index) {
+  uiTourIndex = Math.max(0, Math.min(uiTourSteps.length - 1, index));
+  const step = uiTourSteps[uiTourIndex];
+  const target = document.querySelector(step.selector);
+  uiTourCount.textContent = `${uiTourIndex + 1} / ${uiTourSteps.length}`;
+  uiTourTitle.textContent = step.title;
+  uiTourCopy.textContent = step.copy;
+  uiTourBack.disabled = uiTourIndex === 0;
+  uiTourNext.textContent = uiTourIndex === uiTourSteps.length - 1 ? "EMPEZAR" : "SIGUIENTE";
+
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+  positionUiTour();
+  window.setTimeout(positionUiTour, 280);
+  uiTourNext.focus({ preventScroll: true });
+}
+
+function startUiTour() {
+  if (gameState.uiTourCompleted || uiTourActive || careerScreen.hidden) return;
+  uiTourActive = true;
+  uiTour.hidden = false;
+  uiTour.setAttribute("aria-hidden", "false");
+  document.body.classList.add("is-touring");
+  showUiTourStep(0);
+}
+
+function finishUiTour() {
+  if (!uiTourActive) return;
+  uiTourActive = false;
+  gameState.uiTourCompleted = true;
+  uiTour.hidden = true;
+  uiTour.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("is-touring");
+}
+
+function advanceUiTour() {
+  if (uiTourIndex >= uiTourSteps.length - 1) finishUiTour();
+  else showUiTourStep(uiTourIndex + 1);
+}
+
 function identityIsComplete() {
   const number = Number(numberInput.value);
   return Boolean(nameInput.value.trim() && codeInput.value.length === 3 && countrySelect.value && number >= 1 && number <= 99);
@@ -1394,12 +1959,12 @@ function showTeamSelection() {
   renderTeamCards();
   teamDriverName.textContent = nameInput.value.trim().toUpperCase();
   teamDriverOrigin.textContent = `${codeInput.value} · ${countrySelect.value.toUpperCase()} · #${numberInput.value} · ${formatMoney(gameState.startingCapital)}`;
-  teamMarketNote.textContent = `MERCADO PARA ${countrySelect.value.toUpperCase()} · UNA OFERTA DE ALTO RENDIMIENTO, UNA EQUILIBRADA Y UNA DE BAJO COSTO`;
+  teamMarketNote.textContent = "TENÉS TRES OFERTAS. LEÉ CADA PROPUESTA Y ELEGÍ DÓNDE EMPEZAR.";
   if (gameState.selectedTeam) {
-    gameState.budget = gameState.startingCapital - teams[gameState.selectedTeam].cost;
+    gameState.budget = gameState.startingCapital;
     const team = teams[gameState.selectedTeam];
     const contractYears = startingContractYears[team.offerTier];
-    teamSelectionSummary.innerHTML = `<strong>${team.name.toUpperCase()}</strong>&nbsp; · &nbsp;Contrato por ${contractYears} ${contractYears === 1 ? "temporada" : "temporadas"}. ${team.summary}&nbsp; Capital restante: ${formatMoney(gameState.budget)} de ${formatMoney(gameState.startingCapital)}.`;
+    teamSelectionSummary.innerHTML = `<strong>${team.name.toUpperCase()}</strong>&nbsp; · &nbsp;Contrato por ${contractYears} ${contractYears === 1 ? "temporada" : "temporadas"}. ${team.summary}`;
   }
   showOnly(teamScreen);
 }
@@ -1438,6 +2003,7 @@ function route() {
     if (identityIsComplete() && gameState.selectedTeam && styleSelected) {
       populateCareerScreen();
       showOnly(careerScreen);
+      if (!gameState.uiTourCompleted) window.setTimeout(startUiTour, 320);
     } else if (identityIsComplete() && gameState.selectedTeam) {
       goTo("cartas");
     } else if (identityIsComplete()) {
@@ -1489,7 +2055,9 @@ function buildRegionalRoster(teamId) {
 }
 
 function formatMoney(amount) {
-  return `USD ${new Intl.NumberFormat("es-AR").format(amount)}`;
+  const safeAmount = Number.isFinite(Number(amount)) ? Math.round(Number(amount)) : 0;
+  const absolute = new Intl.NumberFormat("es-AR").format(Math.abs(safeAmount));
+  return safeAmount < 0 ? `−USD ${absolute}` : `USD ${absolute}`;
 }
 
 function formatSingleDecimal(value) {
@@ -1512,12 +2080,13 @@ function renderStore() {
   Object.values(storeLists).forEach((list) => { list.innerHTML = ""; });
 
   storeItems.forEach((item) => {
+    const art = storeArt[item.id];
     const card = document.createElement("article");
     card.className = "store-item";
     card.dataset.category = item.category;
     card.dataset.item = item.id;
     card.innerHTML = `
-      <span class="store-item__icon" aria-hidden="true">${item.icon}</span>
+      <span class="store-item__image store-item__image--${art.sprite}" role="img" aria-label="Imagen de ${item.name}" style="--store-position: ${art.position}"></span>
       <div class="store-item__copy">
         <strong>${item.name}</strong>
         <p>${item.description}</p>
@@ -1585,14 +2154,15 @@ function trainingDraftSpent() {
 }
 
 function resetTrainingDraft() {
-  gameState.trainingDraft = { speed: 0, pace: 0, fitness: 0, aggression: 0, consistency: 0 };
+  gameState.trainingDraft = { ...gameState.trainingPlan };
   renderTraining();
 }
 
 function renderTraining() {
   const spent = trainingDraftSpent();
-  const remaining = gameState.reinforcementPoints - spent;
-  trainingPoints.textContent = `${remaining} ${remaining === 1 ? "PUNTO" : "PUNTOS"}`;
+  const alreadyApplied = gameState.trainingAppliedSeason === gameState.season;
+  const remaining = Math.max(0, 7 - spent);
+  trainingPoints.textContent = alreadyApplied ? "APLICADO" : `${remaining} ${remaining === 1 ? "PUNTO" : "PUNTOS"}`;
 
   Object.entries(gameState.trainingDraft).forEach(([stat, allocated]) => {
     const projectedValue = gameState.stats[stat] + allocated * TRAINING_POINT_VALUE;
@@ -1600,20 +2170,23 @@ function renderTraining() {
     const row = trainingList.querySelector(`[data-training-stat="${stat}"]`);
     row.classList.toggle("has-points", allocated > 0);
     row.dataset.allocated = allocated;
-    row.querySelector('[data-training-action="minus"]').disabled = allocated === 0;
-    row.querySelector('[data-training-action="plus"]').disabled = remaining === 0 || projectedValue >= 99;
+    row.querySelector('[data-training-action="minus"]').disabled = alreadyApplied || allocated === 0;
+    row.querySelector('[data-training-action="plus"]').disabled = alreadyApplied || remaining === 0 || projectedValue >= 99;
   });
 
-  applyTrainingButton.disabled = spent === 0;
-  trainingStatus.textContent = spent
+  applyTrainingButton.disabled = alreadyApplied || spent === 0;
+  trainingStatus.textContent = alreadyApplied
+    ? "Este plan ya se aplicó. Se repetirá la próxima temporada salvo que lo cambies."
+    : spent
     ? `Asignaste ${spent} ${spent === 1 ? "punto" : "puntos"} · mejora interna total +${formatSingleDecimal(spent * TRAINING_POINT_VALUE)}. Te quedan ${remaining}.`
-    : "Todavía no asignaste puntos.";
+    : "Si no elegís otro plan, se aplicará un punto a cada habilidad.";
 }
 
 function adjustTrainingDraft(stat, direction) {
+  if (gameState.trainingAppliedSeason === gameState.season) return;
   const spent = trainingDraftSpent();
   const projectedValue = gameState.stats[stat] + gameState.trainingDraft[stat] * TRAINING_POINT_VALUE;
-  if (direction === "plus" && spent < gameState.reinforcementPoints && projectedValue < 99) {
+  if (direction === "plus" && spent < 7 && projectedValue < 99) {
     gameState.trainingDraft[stat] += 1;
   }
   if (direction === "minus" && gameState.trainingDraft[stat] > 0) {
@@ -1622,20 +2195,35 @@ function adjustTrainingDraft(stat, direction) {
   renderTraining();
 }
 
-function applyTraining() {
-  const spent = trainingDraftSpent();
-  if (!spent) return;
+function applyTrainingPlan(plan, { closeDialog = false } = {}) {
+  if (gameState.trainingAppliedSeason === gameState.season) return false;
+  const spent = Object.values(plan).reduce((total, value) => total + value, 0);
+  if (!spent || spent > 7) return false;
 
-  Object.entries(gameState.trainingDraft).forEach(([stat, allocated]) => {
+  Object.entries(plan).forEach(([stat, allocated]) => {
     gameState.stats[stat] = normalizeInternalStat(clampValue(gameState.stats[stat] + allocated * TRAINING_POINT_VALUE, 1, 99));
   });
-  gameState.reinforcementPoints -= spent;
+  gameState.trainingPlan = { ...plan };
+  gameState.trainingDraft = { ...plan };
+  gameState.trainingAppliedSeason = gameState.season;
+  gameState.reinforcementPoints = 0;
   updateCareerStats();
   if (!gameState.decisionMade) {
     gameState.currentEventRisks = {};
     renderDecisionCards();
   }
-  trainingDialog.close();
+  if (closeDialog) trainingDialog.close();
+  return true;
+}
+
+function ensureSeasonTrainingApplied() {
+  return gameState.trainingAppliedSeason === gameState.season
+    ? false
+    : applyTrainingPlan(gameState.trainingPlan);
+}
+
+function applyTraining() {
+  applyTrainingPlan(gameState.trainingDraft, { closeDialog: true });
 }
 
 function populateHistoryDialog() {
@@ -1802,14 +2390,8 @@ function applyNaturalDevelopment(age, options = {}) {
   return actualChanges;
 }
 
-function naturalDevelopmentCopy(changes) {
-  const changedStats = Object.entries(changes)
-    .filter(([, delta]) => delta !== 0)
-    .map(([stat, delta]) => `${delta > 0 ? "+" : ""}${delta} ${statLabels[stat].toLowerCase()}`);
-  return changedStats.length ? changedStats.join(" · ") : "sin cambios de media";
-}
-
-const worldSeriesOrder = ["player", "f1", "f2", "f3"];
+const worldSeriesOrder = ["player", "f1", "f2", "f3", "wec", "indycar", "wrc", "formulae"];
+const simulatedWorldSeriesIds = worldSeriesOrder.filter((seriesId) => seriesId !== "player");
 const worldTeamColors = ["#e10600", "#00a19c", "#ff8700", "#3671c6", "#b6babd", "#2293d1", "#52e252", "#6692ff", "#c92d4b", "#f9e547", "#9b6cff"];
 
 function slugify(value) {
@@ -1823,14 +2405,14 @@ function initialTeamTrend(index) {
 }
 
 function initializeSeedSeries(seriesId, seed) {
-  const teamsList = seed.teams.map(([id, name, strength], index) => ({
+  const teamsList = seed.teams.map(([id, name, strength, color], index) => ({
     id,
     name,
     strength,
     previousRank: index + 1,
     rank: index + 1,
     points: 0,
-    color: worldTeamColors[index % worldTeamColors.length],
+    color: color ?? worldTeamColors[index % worldTeamColors.length],
     trend: initialTeamTrend(index)
   }));
   const driversList = seed.drivers.map(([name, age, rating, teamId], index) => ({
@@ -1867,8 +2449,8 @@ function existingWorldNames(world = gameState.motorsportWorld) {
 function createFutureDriver(series, team, world, source = "NUEVA GENERACIÓN") {
   const regions = Object.keys(regionalNamePools);
   const name = randomRegionalName(randomItem(regions), existingWorldNames(world));
-  const ageBase = series.id === "f1" ? 21 : series.id === "f2" ? 19 : series.id === "f3" ? 17 : Math.max(8, gameState.age);
-  const age = ageBase + Math.floor(Math.random() * (series.id === "f1" ? 4 : 2));
+  const ageBase = series.id === "f1" ? 21 : series.id === "f2" ? 19 : series.id === "f3" ? 17 : ["wec", "indycar", "wrc", "formulae"].includes(series.id) ? 23 : Math.max(8, gameState.age);
+  const age = ageBase + Math.floor(Math.random() * (["f1", "wec", "indycar", "wrc", "formulae"].includes(series.id) ? 6 : 2));
   return {
     id: `future-${series.id}-${slugify(name)}-${gameState.currentYear}-${Math.floor(Math.random() * 100000)}`,
     name,
@@ -1884,6 +2466,36 @@ function createFutureDriver(series, team, world, source = "NUEVA GENERACIÓN") {
     poorSeasons: 0,
     retirementAge: series.id === "f1" ? 38 + Math.floor(Math.random() * 3) : series.maxDriverAge
   };
+}
+
+const PLAYER_CHAMPIONSHIP_FORMAT_VERSION = 2;
+
+function playerChampionshipFormat(teamId = gameState.selectedTeam) {
+  const discipline = teamDiscipline(teamId);
+  return {
+    formatVersion: PLAYER_CHAMPIONSHIP_FORMAT_VERSION,
+    raceCount: { karting: 8, formula: 10, touring: 12, rally: 9, endurance: 7, rallyraid: 8 }[discipline] ?? 8,
+    pointsTable: discipline === "karting"
+      ? [20, 16, 13, 11, 10, 8, 6, 4, 2, 1]
+      : [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
+  };
+}
+
+function playerChampionshipNeedsMigration(series) {
+  if (!series) return false;
+  const format = playerChampionshipFormat(series.playerTeamId ?? gameState.selectedTeam);
+  const driverPointsCap = format.raceCount * format.pointsTable[0];
+  return series.formatVersion !== format.formatVersion
+    || series.raceCount !== format.raceCount
+    || JSON.stringify(series.pointsTable) !== JSON.stringify(format.pointsTable)
+    || series.drivers.some((driver) => driver.points > driverPointsCap);
+}
+
+function migratePlayerChampionship(series) {
+  if (!playerChampionshipNeedsMigration(series)) return false;
+  Object.assign(series, playerChampionshipFormat(series.playerTeamId ?? gameState.selectedTeam));
+  simulatePlayerSeriesStandings(series, false);
+  return true;
 }
 
 function createPlayerChampionship() {
@@ -1908,7 +2520,16 @@ function createPlayerChampionship() {
     color: worldTeamColors[index % worldTeamColors.length],
     trend: initialTeamTrend(index)
   }));
+  const playerRating = careerAverage();
+  const playerTeamStrength = seriesTeams.find((team) => team.id === gameState.selectedTeam)?.strength ?? 60;
+  const sameAgeGrid = teamDiscipline(gameState.selectedTeam) === "karting";
+  const peerRating = (team, randomOffset = Math.random() * 5 - 2) => clampValue(
+    Math.round(playerRating + (team.strength - playerTeamStrength) * 0.35 + randomOffset),
+    42,
+    88
+  );
   const drivers = [];
+  let rivalInserted = false;
   seriesTeams.forEach((team, teamIndex) => {
     if (team.id === gameState.selectedTeam) {
       drivers.push({
@@ -1927,19 +2548,23 @@ function createPlayerChampionship() {
       });
       const teammate = gameState.teammateName || randomRegionalName(teamNameRegions[team.id], existingNames);
       existingNames.push(teammate);
-      drivers.push({ id: `local-${slugify(teammate)}`, name: teammate, age: gameState.age, rating: clampValue(team.strength - 10 + Math.round(Math.random() * 8), 45, 88), teamId: team.id, points: 0, rank: 99, generated: true, joinedYear: gameState.currentYear, poorSeasons: 0, retirementAge: 22 });
+      drivers.push({ id: `local-${slugify(teammate)}`, name: teammate, age: gameState.age, rating: peerRating(team, Math.random() * 4 - 2), teamId: team.id, points: 0, rank: 99, generated: true, joinedYear: gameState.currentYear, poorSeasons: 0, retirementAge: 22 });
       return;
     }
     for (let seat = 0; seat < 2; seat += 1) {
-      const name = randomRegionalName(teamNameRegions[team.id] ?? countryNameRegions[countrySelect.value], existingNames);
+      const name = !rivalInserted && gameState.rivalName
+        ? gameState.rivalName
+        : randomRegionalName(teamNameRegions[team.id] ?? countryNameRegions[countrySelect.value], existingNames);
+      if (name === gameState.rivalName) rivalInserted = true;
       existingNames.push(name);
-      drivers.push({ id: `local-${team.id}-${seat}-${slugify(name)}`, name, age: gameState.age + Math.floor(Math.random() * 3), rating: clampValue(team.strength - 12 + Math.round(Math.random() * 9), 44, 88), teamId: team.id, points: 0, rank: 99, generated: true, joinedYear: gameState.currentYear, poorSeasons: 0, retirementAge: 22 });
+      drivers.push({ id: `local-${team.id}-${seat}-${slugify(name)}`, name, age: sameAgeGrid ? gameState.age : gameState.age + Math.floor(Math.random() * 3), rating: peerRating(team), teamId: team.id, points: 0, rank: 99, generated: true, joinedYear: gameState.currentYear, poorSeasons: 0, retirementAge: 22 });
     }
   });
   return {
     id: "player",
     name: selectedChampionship,
     shortName: "MI CAMPEONATO",
+    ...playerChampionshipFormat(gameState.selectedTeam),
     seatsPerTeam: 2,
     maxDriverAge: teams[gameState.selectedTeam].veteranOnly ? MOTORSPORT_RETIREMENT_AGE : 22,
     playerTeamId: gameState.selectedTeam,
@@ -1947,6 +2572,49 @@ function createPlayerChampionship() {
     drivers,
     season: gameState.currentYear
   };
+}
+
+function simulatePlayerSeriesStandings(series, evolveTeams = false) {
+  if (evolveTeams) series.teams.forEach(evolveTeamStrength);
+  constrainedTeamOrder(series);
+  const raceCount = series.raceCount ?? 8;
+  const pointsTable = series.pointsTable ?? [20, 16, 13, 11, 10, 8, 6, 4, 2, 1];
+  const teamMap = new Map(series.teams.map((team) => [team.id, team]));
+  series.drivers.forEach((driver) => {
+    driver.points = 0;
+    driver.wins = 0;
+  });
+
+  for (let race = 0; race < raceCount; race += 1) {
+    const raceOrder = series.drivers
+      .map((driver) => {
+        const team = teamMap.get(driver.teamId);
+        const performance = driver.rating * 0.58 + (team?.strength ?? 55) * 0.42;
+        return { driver, score: performance + (Math.random() - 0.5) * 18 };
+      })
+      .sort((first, second) => second.score - first.score);
+    raceOrder.forEach(({ driver }, index) => {
+      driver.points += pointsTable[index] ?? 0;
+      if (index === 0) driver.wins += 1;
+    });
+  }
+
+  series.teams.forEach((team) => {
+    team.points = series.drivers
+      .filter((driver) => driver.teamId === team.id)
+      .reduce((total, driver) => total + driver.points, 0);
+    team.previousRank = team.rank;
+  });
+  [...series.teams]
+    .sort((first, second) => second.points - first.points || second.strength - first.strength)
+    .forEach((team, index) => { team.rank = index + 1; });
+  [...series.drivers]
+    .sort((first, second) => second.points - first.points || second.rating - first.rating)
+    .forEach((driver, index) => {
+      driver.rank = index + 1;
+      const bottomQuarter = index >= Math.floor(series.drivers.length * 0.75);
+      driver.poorSeasons = bottomQuarter ? (driver.poorSeasons ?? 0) + 1 : Math.max(0, (driver.poorSeasons ?? 0) - 1);
+    });
 }
 
 function startNewTeamCycle(team) {
@@ -1991,6 +2659,10 @@ function constrainedTeamOrder(series) {
 }
 
 function simulateSeriesStandings(series, evolveTeams = false) {
+  if (series.id === "player") {
+    simulatePlayerSeriesStandings(series, evolveTeams);
+    return;
+  }
   if (evolveTeams) series.teams.forEach(evolveTeamStrength);
   const orderedTeams = constrainedTeamOrder(series);
   const totalTeams = orderedTeams.length;
@@ -2007,6 +2679,7 @@ function simulateSeriesStandings(series, evolveTeams = false) {
   const orderedDrivers = [...series.drivers].sort((first, second) => second.points - first.points || second.rating - first.rating);
   orderedDrivers.forEach((driver, index) => {
     driver.rank = index + 1;
+    driver.wins = index === 0 ? 3 + Math.floor(Math.random() * 3) : index < Math.max(3, Math.ceil(orderedDrivers.length * 0.18)) ? 1 + Math.floor(Math.random() * 2) : Math.random() < 0.12 ? 1 : 0;
     const bottomQuarter = index >= Math.floor(orderedDrivers.length * 0.75);
     driver.poorSeasons = bottomQuarter ? (driver.poorSeasons ?? 0) + 1 : Math.max(0, (driver.poorSeasons ?? 0) - 1);
   });
@@ -2027,6 +2700,28 @@ function driverMustLeave(series, driver) {
     return driver.age >= driver.retirementAge || driver.age > 40 || (driver.poorSeasons >= 2 && driver.age >= 28);
   }
   return driver.age > series.maxDriverAge;
+}
+
+function simulateDriverMarket(series, requestedMoves = Math.floor(Math.random() * 5)) {
+  const movable = shuffled(series.drivers.filter((driver) => !driver.isPlayer));
+  const moveCount = Math.min(requestedMoves, movable.length, 4);
+  if (moveCount < 2) return [];
+  const movers = movable.slice(0, moveCount);
+  const oldTeams = movers.map((driver) => driver.teamId);
+  const shiftedTeams = [...oldTeams.slice(1), oldTeams[0]];
+  const changes = [];
+  movers.forEach((driver, index) => {
+    const nextTeamId = shiftedTeams[index];
+    if (nextTeamId === driver.teamId) return;
+    driver.teamId = nextTeamId;
+    driver.joinedYear = gameState.currentYear;
+    driver.source = "MERCADO";
+    const nextTeam = series.teams.find((team) => team.id === nextTeamId);
+    const copy = `${driver.name} cambió de equipo y firmó con ${nextTeam?.name ?? "una nueva estructura"}.`;
+    changes.push(copy);
+    gameState.worldNews.push({ year: gameState.currentYear, seriesId: series.id, copy });
+  });
+  return changes;
 }
 
 function removeDepartingDrivers(world, series, initial = false) {
@@ -2081,20 +2776,14 @@ function fillSeriesSeats(world, seriesId) {
 }
 
 function rebalanceWorldDrivers(world, initial = false) {
-  ["f1", "f2", "f3"].forEach((seriesId) => removeDepartingDrivers(world, world[seriesId], initial));
-  fillSeriesSeats(world, "f1");
-  fillSeriesSeats(world, "f2");
-  fillSeriesSeats(world, "f3");
+  simulatedWorldSeriesIds.forEach((seriesId) => removeDepartingDrivers(world, world[seriesId], initial));
+  simulatedWorldSeriesIds.forEach((seriesId) => fillSeriesSeats(world, seriesId));
 }
 
 function initializeMotorsportWorld() {
   if (gameState.motorsportWorld) return;
-  const world = {
-    player: createPlayerChampionship(),
-    f1: initializeSeedSeries("f1", MOTORSPORT_SERIES_SEEDS.f1),
-    f2: initializeSeedSeries("f2", MOTORSPORT_SERIES_SEEDS.f2),
-    f3: initializeSeedSeries("f3", MOTORSPORT_SERIES_SEEDS.f3)
-  };
+  const world = { player: createPlayerChampionship() };
+  simulatedWorldSeriesIds.forEach((seriesId) => { world[seriesId] = initializeSeedSeries(seriesId, MOTORSPORT_SERIES_SEEDS[seriesId]); });
   gameState.motorsportWorld = world;
   rebalanceWorldDrivers(world, true);
   Object.values(world).forEach((series) => simulateSeriesStandings(series, false));
@@ -2109,6 +2798,7 @@ function syncPlayerChampionship() {
     gameState.motorsportWorld.player = series;
     simulateSeriesStandings(series, false);
   }
+  migratePlayerChampionship(series);
   const player = series.drivers.find((driver) => driver.isPlayer);
   if (!player) return;
   player.name = nameInput.value.trim();
@@ -2116,24 +2806,40 @@ function syncPlayerChampionship() {
   player.rating = careerAverage();
   player.teamId = gameState.selectedTeam;
   if (gameState.seasonPerformance) {
-    player.points = gameState.seasonPerformance.points;
+    const performance = gameState.seasonPerformance;
+    const pointsCap = (series.raceCount ?? 8) * (series.pointsTable?.[0] ?? 20);
+    const highestRivalPoints = Math.max(0, ...series.drivers.filter((driver) => !driver.isPlayer).map((driver) => driver.points));
+    player.points = performance.titles
+      ? Math.min(pointsCap, highestRivalPoints + 1)
+      : Math.min(clampValue(performance.points, 0, pointsCap), Math.max(0, highestRivalPoints - 1));
+    player.wins = performance.wins;
     const playerTeam = series.teams.find((team) => team.id === player.teamId);
     if (playerTeam) {
       const teammatePoints = series.drivers.filter((driver) => driver.teamId === player.teamId && !driver.isPlayer).reduce((total, driver) => total + driver.points, 0);
       playerTeam.points = player.points + teammatePoints;
     }
   }
-  [...series.drivers].sort((first, second) => second.points - first.points).forEach((driver, index) => { driver.rank = index + 1; });
+  [...series.drivers].sort((first, second) => (
+    second.points - first.points
+    || Number(Boolean(second.isPlayer && gameState.seasonPerformance?.titles)) - Number(Boolean(first.isPlayer && gameState.seasonPerformance?.titles))
+    || second.rating - first.rating
+  )).forEach((driver, index) => { driver.rank = index + 1; });
   [...series.teams].sort((first, second) => second.points - first.points).forEach((team, index) => { team.rank = index + 1; });
+  if (gameState.seasonPerformance) {
+    gameState.seasonPerformance.points = player.points;
+    gameState.seasonPerformance.championshipPosition = player.rank;
+    gameState.seasonPerformance.titles = player.rank === 1 ? 1 : 0;
+  }
 }
 
 function advanceMotorsportWorld() {
   initializeMotorsportWorld();
   if (gameState.worldSimulatedSeason === gameState.currentYear) return;
   const world = gameState.motorsportWorld;
-  ["f1", "f2", "f3"].forEach((seriesId) => ageAndDevelopWorldDrivers(world[seriesId]));
+  simulatedWorldSeriesIds.forEach((seriesId) => ageAndDevelopWorldDrivers(world[seriesId]));
   rebalanceWorldDrivers(world);
-  ["f1", "f2", "f3"].forEach((seriesId) => {
+  simulatedWorldSeriesIds.forEach((seriesId) => {
+    simulateDriverMarket(world[seriesId]);
     world[seriesId].season = gameState.currentYear;
     simulateSeriesStandings(world[seriesId], true);
   });
@@ -2155,11 +2861,21 @@ function teamTrendMarkup(team) {
   return `<span class="team-trend team-trend--stable">— ESTABLE</span>`;
 }
 
+function officialSeriesTeamColor(seriesId, team) {
+  const seedTeam = MOTORSPORT_SERIES_SEEDS[seriesId]?.teams.find(([id, name]) => id === team.id || name === team.name);
+  return seedTeam?.[3] ?? team.color ?? "#A0A4AA";
+}
+
+function syncSeriesTeamColors(series) {
+  series.teams.forEach((team) => { team.color = officialSeriesTeamColor(series.id, team); });
+}
+
 function renderChampionshipWorld() {
   syncPlayerChampionship();
   const world = gameState.motorsportWorld;
   if (!world[gameState.selectedChampionshipId]) gameState.selectedChampionshipId = "player";
   const series = world[gameState.selectedChampionshipId];
+  syncSeriesTeamColors(series);
   worldSeasonLabel.textContent = gameState.currentYear;
   championshipSelect.innerHTML = worldSeriesOrder.map((seriesId) => (
     `<option value="${seriesId}"${seriesId === gameState.selectedChampionshipId ? " selected" : ""}>${seriesId === "player" ? `TU CATEGORÍA · ${world[seriesId].shortName}` : world[seriesId].name}</option>`
@@ -2183,13 +2899,13 @@ function renderChampionshipWorld() {
 }
 
 function updateSeasonEventCopy() {
-  cardEventKicker.textContent = `${gameState.currentYear} · PRETEMPORADA · SEMANA 1 DE 4`;
+  cardEventKicker.textContent = `${gameState.currentYear} · PRETEMPORADA`;
   careerEventTitle.textContent = gameState.season === 1
     ? "Tu primera jornada de pruebas"
     : `Pretemporada ${gameState.currentYear}`;
   cardEventDescription.textContent = gameState.season === 1
     ? "El equipo te entrega el kart por primera vez. Elegí una preparación para orientar tu desarrollo."
-    : `Cumpliste ${gameState.age} años. Tu evolución natural fue ${naturalDevelopmentCopy(gameState.lastNaturalDevelopment)}. Ahora elegí una mejora para el nuevo año.`;
+    : `Cumpliste ${gameState.age} años. Ahora elegí una mejora para el nuevo año.`;
 }
 
 function careerAverage() {
@@ -2263,7 +2979,7 @@ function renderProgramDialog() {
   programOverview.innerHTML = `
     <div class="program-overview__top">
       <div><span>${program.type} · DESDE ${gameState.programJoinedYear}</span><h3>${program.name.toUpperCase()}</h3><p>${program.description}</p></div>
-      <div class="program-overview__support"><span>APOYO ANUAL</span><strong>${Math.round(program.fundingRate * 100)}% + ${formatMoney(program.seasonGrant)}</strong><small>RUTA F1 CONDICIONADA: ${program.f1Years} AÑOS</small></div>
+      <div class="program-overview__support"><span>APOYO ANUAL</span><strong>${Math.round(program.fundingRate * 100)}% + ${formatMoney(program.seasonGrant)}</strong><small>BONO ${formatMoney(program.performanceGrant)} · RED COMERCIAL +${program.sponsorReach}</small></div>
     </div>`;
   programSeasonStatus.textContent = `${annualComplete}/${objectives.annual.length} CUMPLIDOS`;
   programSeasonObjectives.innerHTML = objectives.annual.map((objective) => objectiveMarkup(objective)).join("");
@@ -2271,31 +2987,105 @@ function renderProgramDialog() {
   programCareerObjectives.innerHTML = objectives.career.map((objective) => objectiveMarkup(objective, true)).join("");
 }
 
+function pointsFromSeasonResults({ races, wins, podiums, averageFinish, incident }, discipline) {
+  const pointsTable = discipline === "karting"
+    ? [20, 16, 13, 11, 10, 8, 6, 4, 2, 1]
+    : [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
+  const finishVariation = [-1, 1, 0, 2, -2, 1, 0, -1, 2, 0, 1, -2];
+  const results = [];
+  for (let index = 0; index < Math.min(wins, races); index += 1) results.push(1);
+  for (let index = wins; index < Math.min(podiums, races); index += 1) results.push(index % 2 === 0 ? 2 : 3);
+  while (results.length < races) {
+    const index = results.length;
+    const minimumFinish = index < podiums ? 2 : 4;
+    results.push(Math.max(minimumFinish, Math.round(averageFinish + finishVariation[index % finishVariation.length])));
+  }
+  if (incident && results.length) results[results.length - 1] = pointsTable.length + 2;
+  return results.reduce((total, finish) => total + (pointsTable[finish - 1] ?? 0), 0);
+}
+
 function simulateSeasonPerformance(summary) {
   if (gameState.seasonPerformance) return gameState.seasonPerformance;
-  const races = { karting: 8, formula: 10, touring: 12, rally: 9, endurance: 7, rallyraid: 8 }[teamDiscipline(gameState.selectedTeam)] ?? 8;
+  const discipline = teamDiscipline(gameState.selectedTeam);
+  const races = { karting: 8, formula: 10, touring: 12, rally: 9, endurance: 7, rallyraid: 8 }[discipline] ?? 8;
   const scoreStrength = Math.max(0, summary.score - 5);
-  const wins = summary.victory ? Math.max(1, Math.min(3, Math.round(scoreStrength / 1.5))) : summary.score >= 8.2 ? 1 : 0;
+  const developmentWin = gameState.season >= 3 && summary.score >= 5.8 && !summary.incident;
+  const wins = summary.victory ? Math.max(1, Math.min(3, Math.round(scoreStrength / 1.5))) : summary.score >= 8.2 || developmentWin ? 1 : 0;
   const podiums = Math.max(wins, Math.min(6, Math.round(scoreStrength + (summary.finishPosition <= 3 ? 1 : 0))));
-  const points = Math.max(0, Math.round((13 - summary.finishPosition) * 3 + summary.score * 2 - (summary.incident ? 7 : 0)));
-  const titles = wins >= 3 && podiums >= 5 && summary.score >= 8.5 ? 1 : 0;
+  const rookieTitle = gameState.season === 1
+    && summary.victory
+    && !summary.incident
+    && summary.score >= 9.4
+    && podiums >= 5;
+  const secondYearTitle = gameState.season === 2
+    && !summary.incident
+    && summary.score >= 8
+    && wins >= 1
+    && podiums >= 3;
+  const establishedTitle = gameState.season >= 3
+    && !summary.incident
+    && wins >= 3
+    && podiums >= 5
+    && summary.score >= 8.5;
+  const titles = rookieTitle || secondYearTitle || establishedTitle ? 1 : 0;
   const averageFinish = clampValue(Number((summary.finishPosition * 0.4 + (12 - summary.score) * 0.6 + (summary.incident ? 1.2 : 0)).toFixed(1)), 1, 20);
+  const points = pointsFromSeasonResults({ races, wins, podiums, averageFinish, incident: summary.incident }, discipline);
   const championshipPosition = titles
     ? 1
     : clampValue(Math.max(2, Math.round(averageFinish - wins * 0.25 + (races - podiums) * 0.08)), 2, 20);
-  gameState.seasonPerformance = { races, wins, podiums, points, titles, score: summary.score, averageFinish, championshipPosition };
+  gameState.seasonPerformance = { races, wins, podiums, points, titles, score: summary.score, averageFinish, championshipPosition, incident: Boolean(summary.incident) };
   return gameState.seasonPerformance;
+}
+
+function resolveSeasonMatchups(performance) {
+  syncPlayerChampionship();
+  const series = gameState.motorsportWorld.player;
+  const player = series.drivers.find((driver) => driver.isPlayer);
+  const teammate = series.drivers.find((driver) => driver.teamId === gameState.selectedTeam && !driver.isPlayer);
+  const rival = series.drivers.find((driver) => driver.name === gameState.rivalName);
+  if (player) player.wins = performance.wins;
+  const compare = (other, key) => {
+    if (!other) return null;
+    const playerAhead = performance.championshipPosition < other.rank;
+    const tied = performance.championshipPosition === other.rank;
+    if (!tied) gameState.matchupScores[key][playerAhead ? "player" : "other"] += 1;
+    return { name: other.name, position: other.rank, wins: other.wins ?? 0, playerAhead, tied };
+  };
+  gameState.lastMatchupResult = {
+    teammate: compare(teammate, "teammate"),
+    rival: compare(rival, "rival")
+  };
+  return gameState.lastMatchupResult;
+}
+
+function evaluateDevelopmentProgramObjectives(performance) {
+  if (!gameState.programId || !gameState.programObjectives) return null;
+  const passed = gameState.programObjectives.annual.filter((objective) => {
+    const value = objective.metric === "rating" ? careerAverage() : performance[objective.metric] ?? 0;
+    return value >= objective.target;
+  }).length;
+  const total = gameState.programObjectives.annual.length;
+  return { passed, total, successful: passed >= Math.ceil(total * 0.67) };
 }
 
 function settleSeasonContract(performance) {
   if (gameState.contractSettledSeason === gameState.season) return 0;
   const contract = gameState.contract;
-  const payout = contract.salary
-    + performance.wins * contract.winBonus
-    + performance.podiums * contract.podiumBonus
-    + performance.points * contract.pointBonus;
-  gameState.budget += payout;
-  gameState.earned += payout;
+  const salary = contract.salary;
+  const winBonuses = performance.wins * contract.winBonus;
+  const podiumBonuses = performance.podiums * contract.podiumBonus;
+  const pointBonuses = performance.points * contract.pointBonus;
+  const performanceBonuses = winBonuses + podiumBonuses + pointBonuses;
+  const program = gameState.programId ? developmentPrograms[gameState.programId] : null;
+  const programReview = evaluateDevelopmentProgramObjectives(performance);
+  const grant = program?.seasonGrant ?? 0;
+  const programPerformanceGrant = programReview?.successful ? program?.performanceGrant ?? 0 : 0;
+  const fundingRate = program?.fundingRate ?? 0;
+  const seatCost = Math.round(contract.annualCost * (1 - fundingRate) / 1000) * 1000;
+  const grossIncome = salary + performanceBonuses + grant + programPerformanceGrant;
+  const payout = grossIncome - seatCost;
+  gameState.budget = Math.max(0, gameState.budget + payout);
+  gameState.earned += grossIncome;
   gameState.careerResults.wins += performance.wins;
   gameState.careerResults.races += performance.races;
   gameState.careerResults.podiums += performance.podiums;
@@ -2303,6 +3093,19 @@ function settleSeasonContract(performance) {
   gameState.careerResults.titles += performance.titles;
   gameState.contractSettledSeason = gameState.season;
   gameState.lastContractPayout = payout;
+  gameState.lastContractSettlement = {
+    salary,
+    winBonuses,
+    podiumBonuses,
+    pointBonuses,
+    performanceBonuses,
+    grant,
+    programPerformanceGrant,
+    fundingRate,
+    seatCost,
+    grossIncome,
+    net: payout
+  };
   return payout;
 }
 
@@ -2324,23 +3127,29 @@ function recordCompletedSeason(performance) {
     points: performance.points,
     titles: performance.titles,
     rating: careerAverage(),
-    earned: gameState.lastContractPayout,
+    earned: (gameState.lastContractSettlement?.grossIncome ?? 0) + (gameState.lastSponsorSettlement?.total ?? 0),
+    balance: gameState.lastContractPayout + (gameState.lastSponsorSettlement?.total ?? 0),
     prestige: gameState.seasonPrestigeResult ? { ...gameState.seasonPrestigeResult } : null,
     crownMilestones: gameState.lastCrownMilestones.map((milestone) => ({ ...milestone })),
+    matchups: gameState.lastMatchupResult ? JSON.parse(JSON.stringify(gameState.lastMatchupResult)) : null,
     superLicencePoints: gameState.lastSuperLicenceAward?.points ?? 0
   });
 }
 
 function reviewDevelopmentProgram(performance) {
-  if (!gameState.programId || !gameState.programObjectives) return;
-  const passed = gameState.programObjectives.annual.filter((objective) => {
-    const value = objective.metric === "rating" ? careerAverage() : performance[objective.metric] ?? 0;
-    return value >= objective.target;
-  }).length;
-  const total = gameState.programObjectives.annual.length;
-  const successful = passed >= Math.ceil(total * 0.67);
+  const review = evaluateDevelopmentProgramObjectives(performance);
+  if (!review) return;
+  const { passed, total, successful } = review;
+  const program = developmentPrograms[gameState.programId];
   gameState.programFailedYears = successful ? Math.max(0, gameState.programFailedYears - 1) : gameState.programFailedYears + 1;
-  gameState.lastProgramReview = { programId: gameState.programId, passed, total, successful };
+  gameState.lastProgramReview = {
+    programId: gameState.programId,
+    passed,
+    total,
+    successful,
+    performanceGrant: successful ? program.performanceGrant : 0,
+    sponsorReach: program.sponsorReach
+  };
   if (gameState.programFailedYears >= 2) {
     gameState.programId = null;
     gameState.programJoinedYear = null;
@@ -2356,7 +3165,13 @@ function buildMarketContractOffer(teamId, index) {
   const professional = marketAge >= 15 || average >= 68;
   const profiles = ["FIJO", "PRIMAS ALTAS", "EQUILIBRADO"];
   const profile = profiles[index % profiles.length];
-  const baseYears = profile === "FIJO" ? 3 : profile === "PRIMAS ALTAS" ? 1 : 2;
+  const feederFormulaContract = formulaCareerLevel(teamId) >= 1 && formulaCareerLevel(teamId) <= 4 && marketAge <= 24;
+  const formationContract = feederFormulaContract || (teamDiscipline(teamId) === "karting" && marketAge < 14);
+  const baseYears = feederFormulaContract && teamId === gameState.selectedTeam
+    ? 1
+    : formationContract
+    ? profile === "PRIMAS ALTAS" ? 1 : 2
+    : profile === "FIJO" ? 3 : profile === "PRIMAS ALTAS" ? 1 : 2;
   const years = marketAge >= 45 ? 1 : marketAge >= SECOND_CAREER_AGE ? Math.min(2, baseYears) : baseYears;
   const agePenalty = marketAge < VETERAN_MARKET_AGE
     ? 0
@@ -2383,24 +3198,13 @@ function buildMarketContractOffer(teamId, index) {
     pointBonus: Math.max(40, Math.round((profile === "PRIMAS ALTAS" ? 350 : profile === "FIJO" ? 100 : 220) * veteranValueFactor / 10) * 10),
     agePenalty,
     route: team.route ?? null,
-    profile: team.veteranOnly
-      ? `SEGUNDA CARRERA · ${team.route}`
-      : team.discipline
-        ? `RUTA ${disciplineLabels[team.discipline]} · ${team.route}`
+    profile: team.discipline
+      ? (team.route ?? team.tier)
       : professional
         ? `${marketAge >= VETERAN_MARKET_AGE ? "MERCADO VETERANO · " : ""}${profile} · CONTRATO PROFESIONAL`
         : `${profile} · CONTRATO DE KARTING`
   };
 }
-
-const disciplineLabels = {
-  karting: "KARTING",
-  formula: "MONOPLAZAS",
-  touring: "TURISMOS",
-  rally: "RALLY",
-  endurance: "RESISTENCIA",
-  rallyraid: "RALLY-RAID"
-};
 
 const SUPER_LICENCE_TARGET = 40;
 const superLicencePointsTables = {
@@ -2480,19 +3284,76 @@ function teamDiscipline(teamOrId) {
   return team?.discipline ?? "karting";
 }
 
+const formulaCareerLevels = Object.freeze({
+  auroraFormula: 1,
+  pampaFormula: 1,
+  novaRegional: 2,
+  apexF3: 3,
+  grandPrixF2: 4,
+  vertexGrandPrix: 5
+});
+
+function formulaCareerLevel(teamId = gameState.selectedTeam) {
+  return formulaCareerLevels[teamId] ?? 0;
+}
+
+function completedSeasonsAtFormulaLevel(level) {
+  return gameState.careerHistory.filter((season) => formulaCareerLevel(season.teamId) === level).length;
+}
+
+function formulaPromotionReady() {
+  const performance = gameState.seasonPerformance;
+  if (!performance || performance.incident) return false;
+  const currentLevel = formulaCareerLevel();
+  const strongSeason = performance.championshipPosition <= 3 || performance.score >= 8.2;
+  const steadySeason = performance.championshipPosition <= 7 && performance.score >= 6.2;
+  return strongSeason || (steadySeason && completedSeasonsAtFormulaLevel(currentLevel) >= 2);
+}
+
+function maximumFormulaOfferLevel() {
+  const currentLevel = formulaCareerLevel();
+  return Math.min(5, currentLevel + (formulaPromotionReady() ? 1 : 0));
+}
+
 function teamAvailableAtAge(team, age) {
   const f1Eligible = team.route !== "FÓRMULA 1" || formulaOneEligibility(age).eligible;
   return f1Eligible
     && age >= (team.minAge ?? 8)
     && age <= (team.maxAge ?? MOTORSPORT_RETIREMENT_AGE)
     && careerAverage() >= (team.minRating ?? 0)
-    && gameState.fame >= (team.minFame ?? 0);
+      && gameState.fame >= (team.minFame ?? 0);
 }
 
-function buildMarketTeamIds() {
+function withCheapestMarketOption(teamIds, candidateIds) {
+  const result = [...new Set(teamIds)].slice(0, 3);
+  const candidates = [...new Set(candidateIds)].filter((teamId) => teams[teamId]);
+  if (!candidates.length) return result;
+  const priced = candidates
+    .map((teamId) => ({ teamId, annualCost: buildMarketContractOffer(teamId, 0).annualCost, baseCost: teams[teamId].cost }))
+    .sort((a, b) => a.annualCost - b.annualCost || a.baseCost - b.baseCost);
+  const cheapest = priced[0];
+  if (!cheapest || cheapest.annualCost <= 0 || result.includes(cheapest.teamId)) return result;
+  if (result.length < 3) result.push(cheapest.teamId);
+  else {
+    const sameDisciplineIndex = result.findIndex((teamId) => teamDiscipline(teamId) === teamDiscipline(cheapest.teamId));
+    result[sameDisciplineIndex >= 0 ? sameDisciplineIndex : result.length - 1] = cheapest.teamId;
+  }
+  return [...new Set(result)].slice(0, 3);
+}
+
+function buildMarketTeamIds(random = Math.random) {
   const country = countrySelect.value;
   const marketAge = gameState.age + 1;
-  let standardCandidates = Object.entries(teams).filter(([teamId, team]) => team.eligibleCountries.includes(country) && !team.veteranOnly && teamAvailableAtAge(team, marketAge) && teamId !== gameState.selectedTeam);
+  const maxFormulaLevel = maximumFormulaOfferLevel();
+  let standardCandidates = Object.entries(teams).filter(([teamId, team]) => {
+    const formulaLevel = formulaCareerLevel(teamId);
+    const followsFormulaLadder = !formulaLevel || formulaLevel <= maxFormulaLevel;
+    return team.eligibleCountries.includes(country)
+      && !team.veteranOnly
+      && teamAvailableAtAge(team, marketAge)
+      && teamId !== gameState.selectedTeam
+      && followsFormulaLadder;
+  });
   const veteranCandidates = Object.entries(teams).filter(([teamId, team]) => team.eligibleCountries.includes(country) && team.veteranOnly && teamId !== gameState.selectedTeam);
   if (gameState.programId && developmentPrograms[gameState.programId].type === "CONTROL ALTO") {
     const directed = standardCandidates.filter(([, team]) => team.offerTier !== "budget");
@@ -2503,45 +3364,56 @@ function buildMarketTeamIds() {
     const ageLimited = standardCandidates.filter(([, team]) => team.pace <= paceCeiling);
     if (ageLimited.length >= 2) standardCandidates = ageLimited;
   }
-  const standardIds = shuffled(standardCandidates).map(([teamId]) => teamId);
+  const standardIds = shuffled(standardCandidates, random).map(([teamId]) => teamId);
   const currentIsVeteran = teams[gameState.selectedTeam].veteranOnly;
   const disciplines = ["touring", "endurance", "rallyraid"];
   const disciplineOrder = currentIsVeteran
-    ? [...shuffled(disciplines.filter((discipline) => discipline !== teams[gameState.selectedTeam].discipline)), teams[gameState.selectedTeam].discipline]
-    : shuffled(disciplines);
+    ? [...shuffled(disciplines.filter((discipline) => discipline !== teams[gameState.selectedTeam].discipline), random), teams[gameState.selectedTeam].discipline]
+    : shuffled(disciplines, random);
   const veteranIds = disciplineOrder.flatMap((discipline) => {
     const disciplineCandidates = veteranCandidates.filter(([, team]) => team.discipline === discipline);
-    return shuffled(disciplineCandidates).slice(0, 1).map(([teamId]) => teamId);
+    return shuffled(disciplineCandidates, random).slice(0, 1).map(([teamId]) => teamId);
   });
+  const allVeteranIds = veteranCandidates.map(([teamId]) => teamId);
   if (marketAge >= ELITE_EXIT_AGE) {
-    return [...new Set([...(currentIsVeteran ? [gameState.selectedTeam] : []), ...veteranIds])].slice(0, 3);
+    const offers = [...new Set([...(currentIsVeteran ? [gameState.selectedTeam] : []), ...veteranIds])].slice(0, 3);
+    return withCheapestMarketOption(offers, [...(currentIsVeteran ? [gameState.selectedTeam] : []), ...allVeteranIds]);
   }
   if (marketAge >= 45) {
-    return [...new Set([gameState.selectedTeam, ...veteranIds])].slice(0, 3);
+    const offers = [...new Set([gameState.selectedTeam, ...veteranIds])].slice(0, 3);
+    return withCheapestMarketOption(offers, [gameState.selectedTeam, ...allVeteranIds]);
   }
   if (marketAge >= SECOND_CAREER_AGE) {
-    return [...new Set([gameState.selectedTeam, ...standardIds.slice(0, 1), ...veteranIds.slice(0, 1)])].slice(0, 3);
+    const offers = [...new Set([gameState.selectedTeam, ...standardIds.slice(0, 1), ...veteranIds.slice(0, 1)])].slice(0, 3);
+    return withCheapestMarketOption(offers, [gameState.selectedTeam, ...standardIds, ...allVeteranIds]);
   }
   if (marketAge >= 12) {
     const currentDiscipline = teamDiscipline(gameState.selectedTeam);
     const formulaIds = standardIds.filter((teamId) => teamDiscipline(teamId) === "formula");
+    const currentFormulaLevel = formulaCareerLevel();
+    const promotionIds = formulaIds.filter((teamId) => formulaCareerLevel(teamId) === currentFormulaLevel + 1);
+    const currentLevelFormulaIds = formulaIds.filter((teamId) => formulaCareerLevel(teamId) === currentFormulaLevel);
     const alternativeIds = standardIds.filter((teamId) => !["karting", "formula", currentDiscipline].includes(teamDiscipline(teamId)));
     const samePathIds = standardIds.filter((teamId) => teamDiscipline(teamId) === currentDiscipline);
-    const feederUnderperformance = ["novaRegional", "apexF3", "grandPrixF2"].includes(gameState.selectedTeam)
-      && (gameState.seasonPerformance?.championshipPosition >= 8 || gameState.seasonPerformance?.score < 6.3);
-    if (feederUnderperformance && alternativeIds.length >= 2) {
+    const currentTeam = teams[gameState.selectedTeam];
+    const careerUnderperformance = currentTeam.minAge
+      && (gameState.seasonPerformance?.championshipPosition >= 9 || gameState.seasonPerformance?.score < 6.1);
+    if (careerUnderperformance && alternativeIds.length >= 2) {
       const variedAlternatives = alternativeIds.filter((teamId, index, list) => list.findIndex((otherId) => teamDiscipline(otherId) === teamDiscipline(teamId)) === index);
-      return [...new Set([gameState.selectedTeam, ...variedAlternatives, ...alternativeIds])].slice(0, 3);
+      const offers = [...new Set([gameState.selectedTeam, ...variedAlternatives, ...alternativeIds])].slice(0, 3);
+      return withCheapestMarketOption(offers, [gameState.selectedTeam, ...standardIds]);
     }
     const mixed = [
       gameState.selectedTeam,
-      ...(currentDiscipline === "formula" ? samePathIds : formulaIds).slice(0, 1),
+      ...(promotionIds.length ? promotionIds : currentDiscipline === "formula" ? currentLevelFormulaIds : formulaIds).slice(0, 1),
       ...alternativeIds.slice(0, 1),
+      ...samePathIds,
       ...standardIds
     ];
-    return [...new Set(mixed)].slice(0, 3);
+    return withCheapestMarketOption([...new Set(mixed)].slice(0, 3), [gameState.selectedTeam, ...standardIds]);
   }
-  return [gameState.selectedTeam, ...standardIds.filter((teamId) => teamDiscipline(teamId) === "karting").slice(0, 2)];
+  const kartingIds = standardIds.filter((teamId) => teamDiscipline(teamId) === "karting");
+  return withCheapestMarketOption([gameState.selectedTeam, ...kartingIds.slice(0, 2)], [gameState.selectedTeam, ...kartingIds]);
 }
 
 function buildMarketProgramIds() {
@@ -2560,6 +3432,33 @@ function buildMarketProgramIds() {
 
 function contractPrimaryAmount(contract) {
   return contract.salary > 0 ? contract.salary : contract.annualCost;
+}
+
+function marketFinancingQuote(contract, programId = "independent") {
+  const program = programId === "independent" ? null : developmentPrograms[programId];
+  const netCost = contract.salary > 0
+    ? 0
+    : Math.round(contract.annualCost * (1 - (program?.fundingRate ?? 0)) / 1000) * 1000;
+  const available = gameState.budget + (program?.seasonGrant ?? 0);
+  return {
+    programId,
+    programName: program?.name ?? "financiación propia",
+    netCost,
+    available,
+    affordable: contract.salary > 0 || netCost <= available
+  };
+}
+
+function bestMarketFinancingQuote(contract, programIds = ["independent"]) {
+  return [...new Set(programIds)].map((programId) => marketFinancingQuote(contract, programId)).sort((a, b) => (
+    Number(b.affordable) - Number(a.affordable)
+    || (a.netCost - a.available) - (b.netCost - b.available)
+    || a.netCost - b.netCost
+  ))[0];
+}
+
+function marketHasAffordableOffer(offers, programIds) {
+  return offers.some((offer) => bestMarketFinancingQuote(offer, programIds).affordable);
 }
 
 function renderMarketOffers() {
@@ -2591,7 +3490,7 @@ function renderMarketOffers() {
       return `<label class="program-offer"><input type="radio" name="marketProgram" value="independent"${gameState.programId ? "" : " checked"} /><span class="program-offer__card"><span>RUTA PROPIA</span><h4>SEGUIR INDEPENDIENTE</h4><p>Sin objetivos impuestos ni control externo. Todo el asiento sale de tu capital.</p><span class="program-offer__terms"><span><small>FINANCIACIÓN</small><b>0%</b></span><span><small>CONTROL</small><b>NINGUNO</b></span></span></span></label>`;
     }
     const program = developmentPrograms[programId];
-    return `<label class="program-offer"><input type="radio" name="marketProgram" value="${programId}"${programId === gameState.programId ? " checked" : ""} /><span class="program-offer__card"><span>${programId === gameState.programId ? "PROGRAMA ACTUAL" : "OFERTA DE DESARROLLO"}</span><h4>${program.name.toUpperCase()}</h4><p>${program.description}</p><span class="program-offer__terms"><span><small>FINANCIACIÓN</small><b>${Math.round(program.fundingRate * 100)}% + ${formatMoney(program.seasonGrant)}</b></span><span><small>CONTROL</small><b>${program.type.replace("CONTROL ", "")}</b></span></span></span></label>`;
+    return `<label class="program-offer"><input type="radio" name="marketProgram" value="${programId}"${programId === gameState.programId ? " checked" : ""} /><span class="program-offer__card"><span>${programId === gameState.programId ? "PROGRAMA ACTUAL" : "OFERTA DE DESARROLLO"}</span><h4>${program.name.toUpperCase()}</h4><p>${program.description}</p><span class="program-offer__terms"><span><small>FINANCIACIÓN</small><b>${Math.round(program.fundingRate * 100)}% + ${formatMoney(program.seasonGrant)}</b></span><span><small>CONTROL · RED</small><b>${program.type.replace("CONTROL ", "")} · +${program.sponsorReach}</b></span></span></span></label>`;
   }).join("");
 }
 
@@ -2614,9 +3513,10 @@ function updateMarketSelection() {
     return;
   }
   const program = programId ? developmentPrograms[programId] : null;
-  const fundedCost = Math.round(contract.annualCost * (1 - (program?.fundingRate ?? 0)) / 1000) * 1000;
-  const available = gameState.budget + (program?.seasonGrant ?? 0);
-  const affordable = contract.salary > 0 || fundedCost <= available;
+  const quote = marketFinancingQuote(contract, programId ?? "independent");
+  const fundedCost = quote.netCost;
+  const available = quote.available;
+  const affordable = quote.affordable;
   confirmMarketButton.disabled = !affordable;
   const financialCopy = contract.salary > 0
     ? `Sueldo ${formatMoney(contract.salary)} más primas.`
@@ -2632,10 +3532,17 @@ function showTransferMarket() {
   gameState.marketProgramOffers = buildMarketProgramIds();
   gameState.selectedMarketOffer = null;
   gameState.selectedMarketProgram = null;
+  if (!marketHasAffordableOffer(gameState.marketOffers, gameState.marketProgramOffers)) {
+    const cheapestOffer = [...gameState.marketOffers].sort((a, b) => (
+      bestMarketFinancingQuote(a, gameState.marketProgramOffers).netCost - bestMarketFinancingQuote(b, gameState.marketProgramOffers).netCost
+    ))[0];
+    showFinancialGameOver(cheapestOffer);
+    return;
+  }
   marketYear.textContent = gameState.currentYear + 1;
   expiredContractTeam.textContent = teams[gameState.selectedTeam].name.toUpperCase();
   const performance = gameState.seasonPerformance;
-  expiredContractCopy.textContent = `${gameState.contract.years} ${gameState.contract.years === 1 ? "temporada" : "temporadas"} · ${performance.wins} victorias · ${performance.podiums} podios · ${performance.points} puntos · ${formatMoney(gameState.lastContractPayout)} cobrados`;
+  expiredContractCopy.textContent = `${gameState.contract.years} ${gameState.contract.years === 1 ? "temporada" : "temporadas"} · ${performance.wins} victorias · ${performance.podiums} podios · ${performance.points} puntos · balance contractual ${formatMoney(gameState.lastContractPayout)}`;
   marketProgramsSection.hidden = marketAge >= VETERAN_MARKET_AGE;
   if (marketAge >= ELITE_EXIT_AGE) {
     marketIntroCopy.textContent = "La etapa de monoplazas de élite terminó. Ya no quedan renovaciones: elegí una segunda carrera en turismos, resistencia o rally-raid.";
@@ -2656,13 +3563,6 @@ function showTransferMarket() {
   renderMarketOffers();
   updateMarketSelection();
   transferDialog.showModal();
-}
-
-function applyUpcomingSeasonFinances(contract, programId) {
-  const program = programId ? developmentPrograms[programId] : null;
-  const grant = program?.seasonGrant ?? 0;
-  const netCost = Math.round(contract.annualCost * (1 - (program?.fundingRate ?? 0)) / 1000) * 1000;
-  gameState.budget = Math.max(0, gameState.budget + grant - netCost);
 }
 
 function signMarketContract() {
@@ -2687,18 +3587,34 @@ function signMarketContract() {
     const regionalRoster = buildRegionalRoster(contract.teamId);
     gameState.teammateName = regionalRoster.teammate;
   }
-  applyUpcomingSeasonFinances(contract, programId);
   transferDialog.close();
   populateCareerScreen();
   prepareNextSeason();
 }
 
-function showPlayerRetirement() {
+function populateCareerEndSummary() {
   retirementSeasons.textContent = gameState.season;
   retirementRaces.textContent = gameState.careerResults.races;
   retirementWins.textContent = gameState.careerResults.wins;
   retirementTitles.textContent = gameState.careerResults.titles;
   retirementCapital.textContent = formatMoney(gameState.budget);
+}
+
+function showFinancialGameOver(cheapestOffer) {
+  const quote = cheapestOffer ? bestMarketFinancingQuote(cheapestOffer, gameState.marketProgramOffers) : null;
+  populateCareerEndSummary();
+  careerEndKicker.textContent = "GAME OVER · FIN DE LA CARRERA";
+  careerEndTitle.textContent = "Te quedaste sin plata";
+  retirementCopy.textContent = cheapestOffer && quote
+    ? `La opción más barata era ${teams[cheapestOffer.teamId].name}, con un costo neto de ${formatMoney(quote.netCost)}. Incluso con ${quote.programName}, sólo disponías de ${formatMoney(quote.available)}. Sin fondos para asegurar un asiento, tu carrera termina acá.`
+    : "No apareció ninguna estructura capaz de financiar la próxima temporada. Sin fondos para asegurar un asiento, tu carrera termina acá.";
+  retirementDialog.showModal();
+}
+
+function showPlayerRetirement() {
+  populateCareerEndSummary();
+  careerEndKicker.textContent = "FINAL DE LA CARRERA PROFESIONAL";
+  careerEndTitle.textContent = "La última vuelta";
   retirementCopy.textContent = `Con ${gameState.age} años llegó el retiro definitivo del automovilismo. Ya no aparecen nuevos contratos, pero tu trayectoria queda cerrada con todos sus resultados.`;
   retirementDialog.showModal();
 }
@@ -2733,8 +3649,13 @@ function pressSeasonMood(performance) {
 }
 
 function shouldSchedulePressConference(performance, roll = Math.random()) {
-  if (performance.championshipPosition === 1) return true;
+  if (gameState.age < 14 || (gameState.age < 16 && gameState.fame < 8)) return false;
   const mood = pressSeasonMood(performance);
+  if (gameState.age < 16) {
+    const juniorChance = performance.championshipPosition === 1 ? 0.42 : mood === "strong" || mood === "poor" ? 0.24 : 0.04;
+    return roll < juniorChance;
+  }
+  if (performance.championshipPosition === 1) return true;
   const chance = mood === "strong" ? 0.76 : mood === "poor" ? 0.72 : 0.16;
   return roll < chance;
 }
@@ -2778,7 +3699,7 @@ function pressAnswerChance(tone, profile, performance) {
   if (mood === "strong" && tone === "swagger") chance += 0.1;
   if (mood === "poor" && tone === "humble") chance += 0.12;
   if (mood === "poor" && tone === "swagger") chance -= 0.12;
-  if (tone === "personality") chance += Math.min(0.08, Math.max(0, gameState.characterTraits.connection) * 0.01);
+  if (tone === "personality") chance += Math.min(0.08, Math.max(0, gameState.fame) * 0.0008);
   return clampValue(chance, 0.18, 0.92);
 }
 
@@ -2862,11 +3783,15 @@ function showPressConference(performance) {
 }
 
 function finalizeSeasonAndContinue() {
+  ensureSeasonTrainingApplied();
   const performance = simulateSeasonPerformance(buildEventSummary());
+  syncPlayerChampionship();
   resolvePressPromise(performance);
   settleSeasonContract(performance);
+  settleSponsors(performance);
   recordSuperLicenceSeason(performance);
   evaluateChampionshipCrown(performance);
+  resolveSeasonMatchups(performance);
   recordCompletedSeason(performance);
   reviewDevelopmentProgram(performance);
   gameState.contract.remaining -= 1;
@@ -2930,11 +3855,30 @@ function buildSeasonNarrative(performance) {
   };
 }
 
+function seasonOverallRating(performance) {
+  const championshipComponent = clampValue(9.5 - (performance.championshipPosition - 1) * 0.35, 2.5, 9.5);
+  return clampValue(Number((championshipComponent * 0.65 + performance.score * 0.35 + performance.wins * 0.12 + performance.podiums * 0.04).toFixed(1)), 1, 10);
+}
+
+function seasonFinanceBreakdownCopy() {
+  const contract = gameState.lastContractSettlement;
+  const sponsorIncome = gameState.lastSponsorSettlement?.total ?? 0;
+  if (!contract) return sponsorIncome ? `Sponsors +${formatMoney(sponsorIncome)}` : "Sin movimientos económicos esta temporada.";
+  const incomeParts = [];
+  if (contract.salary) incomeParts.push(`sueldo +${formatMoney(contract.salary)}`);
+  if (contract.performanceBonuses) incomeParts.push(`primas +${formatMoney(contract.performanceBonuses)}`);
+  if (sponsorIncome) incomeParts.push(`sponsors +${formatMoney(sponsorIncome)}`);
+  if (contract.grant) incomeParts.push(`apoyo +${formatMoney(contract.grant)}`);
+  if (contract.programPerformanceGrant) incomeParts.push(`bono programa +${formatMoney(contract.programPerformanceGrant)}`);
+  if (contract.seatCost) incomeParts.push(`asiento −${formatMoney(contract.seatCost)}`);
+  return incomeParts.length ? incomeParts.join(" · ") : "Sin movimientos económicos esta temporada.";
+}
+
 function showSeasonResults(performance) {
   const team = teams[gameState.selectedTeam];
   const champion = performance.championshipPosition === 1;
   const narrative = buildSeasonNarrative(performance);
-  const rating = clampValue(Number((performance.score + (champion ? 0.4 : performance.wins ? 0.2 : 0)).toFixed(1)), 1, 10);
+  const rating = seasonOverallRating(performance);
   seasonResultsMeta.textContent = `${gameState.currentYear} · TEMPORADA ${gameState.season}`;
   const prestigeResult = gameState.seasonPrestigeResult;
   const crownMilestones = gameState.lastCrownMilestones;
@@ -2950,10 +3894,14 @@ function showSeasonResults(performance) {
   seasonResultsWins.textContent = performance.wins;
   seasonResultsPodiums.textContent = performance.podiums;
   seasonResultsPoints.textContent = performance.points;
-  seasonResultsPayout.textContent = gameState.lastContractPayout > 0 ? `+${formatMoney(gameState.lastContractPayout)}` : formatMoney(0);
+  const seasonIncome = gameState.lastContractPayout + (gameState.lastSponsorSettlement?.total ?? 0);
+  const balanceContainer = seasonResultsPayout.parentElement;
+  seasonResultsPayout.textContent = seasonIncome > 0 ? `+${formatMoney(seasonIncome)}` : formatMoney(seasonIncome);
+  balanceContainer?.classList.toggle("is-negative", seasonIncome < 0);
+  seasonResultsFinanceBreakdown.textContent = seasonFinanceBreakdownCopy();
   const programReview = gameState.lastProgramReview;
   const programCopy = programReview
-    ? `${programReview.successful ? "Cumpliste" : "No alcanzaste"} ${programReview.passed} de ${programReview.total} objetivos del programa.`
+    ? `${programReview.successful ? "Cumpliste" : "No alcanzaste"} ${programReview.passed} de ${programReview.total} objetivos del programa.${programReview.successful ? ` Cobraste ${formatMoney(programReview.performanceGrant)} y la estructura te abre una red comercial de +${programReview.sponsorReach}.` : " Esta temporada no hubo bono de rendimiento."}`
     : "Corriste como piloto independiente, sin objetivos impuestos por una estructura.";
   const promiseResolution = gameState.lastPressPromiseResolution;
   const prestigeFact = prestigeResult
@@ -2969,13 +3917,20 @@ function showSeasonResults(performance) {
   const promiseFact = promiseResolution
     ? `<article><span>PROMESA PÚBLICA</span><strong>${promiseResolution.successful ? "PALABRA CUMPLIDA" : "LA FRASE VOLVIÓ EN TU CONTRA"}</strong><p>Habías prometido ${promiseResolution.label.toLowerCase()}. ${promiseResolution.successful ? `La cumpliste y ganaste ${promiseResolution.fameDelta} de fama.` : `No la cumpliste y perdiste ${Math.abs(promiseResolution.fameDelta)} de fama.`}</p></article>`
     : "";
+  const teammateResult = gameState.lastMatchupResult?.teammate;
+  const rivalResult = gameState.lastMatchupResult?.rival;
+  const matchupFacts = `
+    ${teammateResult ? `<article><span>COMPAÑERO DE EQUIPO</span><strong>${teammateResult.name.toUpperCase()} · P${teammateResult.position}</strong><p>${teammateResult.wins} ${teammateResult.wins === 1 ? "victoria" : "victorias"}. ${teammateResult.tied ? "Terminaron igualados en el campeonato." : teammateResult.playerAhead ? "Terminaste por delante." : "Terminó por delante tuyo."}</p></article>` : ""}
+    ${rivalResult ? `<article><span>ARCHIRRIVAL</span><strong>${rivalResult.name.toUpperCase()} · P${rivalResult.position}</strong><p>${rivalResult.wins} ${rivalResult.wins === 1 ? "victoria" : "victorias"}. ${rivalResult.tied ? "El duelo anual terminó empatado." : rivalResult.playerAhead ? "Le ganaste el duelo de la temporada." : "Te ganó el duelo de la temporada."}</p></article>` : ""}`;
   seasonResultsStory.innerHTML = `
     ${crownFacts}
     ${prestigeFact}
     ${superLicenceFact}
     <article><span>CAMPEONATO</span><strong>${champion ? "CAMPEÓN" : `P${performance.championshipPosition} DE LA TEMPORADA`}</strong><p>Posición media ${formatSingleDecimal(performance.averageFinish)} en ${performance.races} carreras.</p></article>
     <article><span>RESULTADO DEPORTIVO</span><strong>${performance.wins ? `${performance.wins} ${performance.wins === 1 ? "VICTORIA" : "VICTORIAS"}` : "SIN VICTORIAS"}</strong><p>${performance.podiums ? `${performance.podiums} ${performance.podiums === 1 ? "podio" : "podios"} y ${performance.points} puntos.` : `No hubo podios; cerraste el año con ${performance.points} puntos.`}</p></article>
+    ${matchupFacts}
     ${promiseFact}
+    ${sponsorSettlementMarkup()}
     <article><span>PROGRAMA DE DESARROLLO</span><strong>${programReview?.successful ? "OBJETIVOS CUMPLIDOS" : programReview ? "REVISIÓN PENDIENTE" : "RUTA INDEPENDIENTE"}</strong><p>${programCopy}</p></article>`;
   const actionCopy = {
     retire: "No habrá otra pretemporada: llegó el momento de cerrar la carrera profesional.",
@@ -3013,7 +3968,6 @@ function continuePostSeasonAction() {
     showTransferMarket();
     return;
   }
-  applyUpcomingSeasonFinances(gameState.contract, gameState.programId);
   prepareNextSeason();
 }
 
@@ -3034,6 +3988,7 @@ function prepareNextSeason() {
   applyNaturalDevelopment(gameState.age, { form: completedSeasonForm, physioActive: physioWasActive });
   gameState.ownedItems.delete("physio");
   gameState.physioActiveSeason = null;
+  gameState.seasonPerformance = null;
   advanceMotorsportWorld();
   gameState.decisionMade = false;
   gameState.decisionChoice = null;
@@ -3058,17 +4013,18 @@ function prepareNextSeason() {
   gameState.lastCrownMilestones = [];
   gameState.lastSuperLicenceAward = null;
   gameState.brakingState = null;
-  gameState.enduroState = null;
   gameState.simonState = null;
   gameState.memoryState = null;
   gameState.challengeState = null;
   gameState.eventSummary = null;
-  gameState.seasonPerformance = null;
   gameState.contractSettledSeason = null;
+  gameState.lastContractSettlement = null;
+  gameState.sponsorSettledSeason = null;
   gameState.pendingSeasonEndAction = null;
   gameState.pendingPressConference = false;
   gameState.pressConference = null;
-  gameState.trainingDraft = blankStatChanges();
+  gameState.trainingDraft = { ...gameState.trainingPlan };
+  refreshSponsorOffers();
   decisionGrid.innerHTML = "";
   decisionButtons = [];
   resetCareerEventFlow();
@@ -3128,70 +4084,109 @@ function riskLabel(probability) {
   return "RIESGO EXTREMO";
 }
 
-function shuffled(items) {
+function shuffled(items, random = Math.random) {
   const result = [...items];
   for (let index = result.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1));
+    const swapIndex = Math.floor(random() * (index + 1));
     [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
   }
   return result;
 }
 
-function drawCareerCards(count = 3) {
-  let availableCards = shuffled(careerCards.filter((card) => (
+function cardAvailableForCareer(card) {
+  return gameState.age >= (card.minAge ?? 8);
+}
+
+function legendaryCardChance() {
+  if (gameState.legendaryCardSeen || gameState.age < 12) return 0;
+  const earnedMoment = gameState.careerResults.wins >= 1 || gameState.fame >= 8 || careerAverage() >= 62;
+  if (!earnedMoment) return 0;
+  if (gameState.age >= 20 && careerAverage() >= 78 && gameState.fame >= 35) return 0.003;
+  if (gameState.age >= 18) return 0.002;
+  return 0.001;
+}
+
+function rareCardChance() {
+  if (gameState.age < 12) return 0.12;
+  if (gameState.age < 16) return 0.16;
+  return 0.2;
+}
+
+function drawCareerCards(count = 3, random = Math.random) {
+  const eligibleCards = careerCards.filter(cardAvailableForCareer);
+  let availableCards = eligibleCards.filter((card) => (
     !gameState.usedCardIds.has(card.id)
     && (card.rarity !== "legendary" || !gameState.legendaryCardSeen)
-  )));
+  ));
 
-  if (availableCards.length < count) {
+  const availableStandardCards = availableCards.filter((card) => card.rarity !== "legendary");
+  if (availableStandardCards.length < count) {
     gameState.usedCardIds = new Set(
       [...gameState.usedCardIds].filter((cardId) => getCareerCard(cardId)?.rarity === "legendary")
     );
-    availableCards = shuffled(careerCards.filter((card) => card.rarity !== "legendary" || !gameState.legendaryCardSeen));
+    availableCards = eligibleCards.filter((card) => card.rarity !== "legendary" || !gameState.legendaryCardSeen);
   }
 
   const drawnCards = [];
+  const pools = {
+    normal: availableCards.filter((card) => card.rarity === "normal"),
+    rare: availableCards.filter((card) => card.rarity === "rare"),
+    legendary: availableCards.filter((card) => card.rarity === "legendary")
+  };
+  const takeCard = (rarity) => {
+    const pool = pools[rarity];
+    if (!pool.length) return null;
+    const index = Math.floor(random() * pool.length);
+    return pool.splice(index, 1)[0];
+  };
 
-  for (const card of availableCards) {
-    if (drawnCards.length === count) break;
-    if (card.rarity === "legendary" && drawnCards.some((drawn) => drawn.rarity === "legendary")) continue;
-    drawnCards.push(card);
-    gameState.usedCardIds.add(card.id);
-    if (card.rarity === "legendary") gameState.legendaryCardSeen = true;
+  if (pools.legendary.length && random() < legendaryCardChance()) {
+    const legendary = takeCard("legendary");
+    if (legendary) {
+      drawnCards.push(legendary);
+      gameState.legendaryCardSeen = true;
+    }
   }
 
-  return drawnCards;
+  let rareCount = 0;
+  while (drawnCards.length < count) {
+    const wantsRare = rareCount < 2 && pools.rare.length && random() < rareCardChance();
+    let card = takeCard(wantsRare ? "rare" : "normal");
+    if (!card) card = takeCard(wantsRare ? "normal" : "rare");
+    if (!card) break;
+    if (card.rarity === "rare") rareCount += 1;
+    drawnCards.push(card);
+  }
+  drawnCards.forEach((card) => gameState.usedCardIds.add(card.id));
+  return shuffled(drawnCards, random);
 }
 
 function renderDecisionCards() {
   if (!gameState.currentEventCards.length) gameState.currentEventCards = drawCareerCards(3);
-  const effectiveConsistency = clampValue(gameState.stats.consistency + gameState.form, 1, 99);
-  const baseCrashRisk = clampValue((100 - effectiveConsistency) * 0.25, 0.5, 30);
-  decisionRiskRule.textContent = `CONSISTENCIA EFECTIVA ${effectiveConsistency}: ${Math.round(baseCrashRisk)}% DE RIESGO BASE`;
+  const seasonCardLocked = gameState.decisionMade || gameState.cardSelectionSeason === gameState.season;
 
   decisionGrid.innerHTML = gameState.currentEventCards.map((card, index) => {
     const probability = gameState.currentEventRisks[card.id] ?? crashProbability(card);
     gameState.currentEventRisks[card.id] = probability;
     const temporaryPenalty = Object.keys(card.temporaryEffects).length
-      ? `<span class="decision-card__impact decision-card__impact--temporary"><small>ESTA TEMPORADA</small><b>${formatCardEffects(card.temporaryEffects)}</b></span>`
+      ? `<span class="decision-card__impact decision-card__impact--temporary"><small>POR 1 TEMPORADA</small><b>${formatCardEffects(card.temporaryEffects)}</b></span>`
       : "";
     const permanentPenalty = Object.keys(card.permanentPenalties ?? {}).length
-      ? `<span class="decision-card__impact decision-card__impact--permanent"><small>COSTO PERMANENTE</small><b>${formatCardEffects(card.permanentPenalties)}</b></span>`
+      ? `<span class="decision-card__impact decision-card__impact--permanent"><small>PENALIZACIÓN FIJA</small><b>${formatCardEffects(card.permanentPenalties)}</b></span>`
       : "";
     const riskChange = card.seasonRiskBonus > 0
-      ? `<em class="is-higher">+${card.seasonRiskBonus}% DE ACCIDENTE · ESTA TEMPORADA</em>`
+      ? `<em class="is-higher">+${card.seasonRiskBonus}% RIESGO ESTA TEMPORADA</em>`
       : card.seasonRiskBonus < 0
-        ? `<em class="is-lower">${card.seasonRiskBonus}% DE ACCIDENTE · ESTA TEMPORADA</em>`
-        : `<em>SIN MODIFICADOR TEMPORAL</em>`;
+        ? `<em class="is-lower">${card.seasonRiskBonus}% RIESGO ESTA TEMPORADA</em>`
+        : `<em>SIN CAMBIO TEMPORAL</em>`;
     const selected = gameState.decisionChoice === card.id;
 
     return `
-      <button class="decision-card decision-card--${card.rarity}${selected ? " is-selected" : ""}" type="button" data-card-id="${card.id}"${gameState.decisionMade ? " disabled" : ""}>
+      <button class="decision-card decision-card--${card.rarity}${selected ? " is-selected" : ""}" type="button" data-card-id="${card.id}"${seasonCardLocked ? " disabled" : ""}>
         <span class="decision-card__number">${String(index + 1).padStart(2, "0")}</span>
         <span class="decision-card__rarity">${CARD_RARITIES[card.rarity].label}</span>
         <strong>${card.title.toUpperCase()}</strong>
-        <p>${card.copy}</p>
-        <span class="decision-card__impact decision-card__impact--gain"><small>MEJORA PERMANENTE</small><b>${formatCardEffects(card.effects)}</b></span>
+        <span class="decision-card__impact decision-card__impact--gain"><small>MEJORA</small><b>${formatCardEffects(card.effects)}</b></span>
         <span class="decision-card__costs">${permanentPenalty}${temporaryPenalty}</span>
         <span class="decision-card__risk"><span><small>${riskLabel(probability)}</small><b>${Math.round(probability)}%</b></span>${riskChange}</span>
         <span class="decision-card__watermark" aria-hidden="true">${cardPrimaryStat(card)}</span>
@@ -3239,7 +4234,7 @@ function expireSeasonalCardPenalties(completedSeason = gameState.season) {
 }
 
 function selectDecisionCard(cardId, selectedButton) {
-  if (gameState.decisionMade) return;
+  if (gameState.decisionMade || gameState.cardSelectionSeason === gameState.season) return;
   const card = getCareerCard(cardId);
   gameState.decisionChoice = cardId;
   decisionButtons.forEach((button) => {
@@ -3249,42 +4244,41 @@ function selectDecisionCard(cardId, selectedButton) {
   decisionSelectionStatus.textContent = `${card.title.toUpperCase()} · LISTA PARA CONFIRMAR`;
 }
 
-const traitLabels = {
-  professionalism: "PROFESIONALISMO",
-  loyalty: "LEALTAD",
-  ambition: "AMBICIÓN",
-  connection: "CONEXIÓN CON LA GENTE"
-};
-
 const storyDecisions = [
   {
     id: "fan-zone",
+    minAge: 16,
+    minFame: 15,
     title: "Los chicos siguen esperando",
     copy: "Terminó la actividad de pista y todavía queda una fila de familias junto al box. El equipo ya quiere cerrar.",
     options: [
-      { id: "stay", title: "QUEDARTE CON ELLOS", copy: "Firmás, escuchás y llegás más cansado al análisis.", effects: { fame: 3, form: -1, traits: { connection: 2 } } },
-      { id: "brief", title: "HACER UNA FILA RÁPIDA", copy: "Acordás diez minutos y después volvés con el ingeniero.", effects: { fame: 1, traits: { professionalism: 1, connection: 1 } } },
-      { id: "leave", title: "PRIORIZAR EL DEBRIEF", copy: "Te vas directo a trabajar los datos de la próxima fecha.", effects: { pace: 1, fame: -1, traits: { professionalism: 2 } } }
+      { id: "stay", title: "QUEDARTE CON ELLOS", copy: "Firmás, escuchás y llegás más cansado al análisis.", effects: { fame: 2, form: -1 } },
+      { id: "brief", title: "HACER UNA FILA RÁPIDA", copy: "Acordás diez minutos y después volvés con el ingeniero.", effects: { fame: 1 } },
+      { id: "leave", title: "PRIORIZAR EL DEBRIEF", copy: "Te vas directo a trabajar los datos de la próxima fecha.", effects: { pace: 1, fame: -1 } }
     ]
   },
   {
     id: "sponsor-appearance",
+    minAge: 14,
+    requiresSponsor: true,
     title: "El patrocinador pide una aparición",
     copy: "La marca que ayuda con el asiento organizó una actividad antes de la carrera. El horario invade tu descanso.",
     options: [
-      { id: "full", title: "CUMPLIR TODO EL EVENTO", copy: "La relación comercial queda fortalecida, aunque perdés energía.", effects: { budget: 12000, fame: 2, form: -1, traits: { professionalism: 1 } } },
-      { id: "short", title: "NEGOCIAR MEDIA HORA", copy: "Dás la cara y protegés parte de tu preparación.", effects: { budget: 6000, fame: 1, traits: { professionalism: 1, ambition: 1 } } },
-      { id: "skip", title: "CANCELAR Y ENTRENAR", copy: "Llegás fresco, pero la marca no olvida el desplante.", effects: { fitness: 1, fame: -2, traits: { ambition: 1 } } }
+      { id: "full", title: "CUMPLIR CON LA MARCA", copy: "Te quedás hasta el final. El patrocinador responde, pero llegás agotado al fin de semana.", effects: { budget: 12000, fame: 2, form: -2 } },
+      { id: "short", title: "PACTAR UNA APARICIÓN BREVE", copy: "Cumplís una parte del compromiso y todavía reservás tiempo para descansar.", effects: { budget: 6000, fame: 1, form: 1 } },
+      { id: "skip", title: "CANCELAR Y ENTRENAR", copy: "Usás toda la tarde para preparar la carrera. Llegás más fuerte y afinás tu ritmo, aunque la marca queda molesta.", effects: { pace: 1, fitness: 1, form: 2, fame: -2 } }
     ]
   },
   {
     id: "repair-fund",
+    maxAge: 20,
+    requiresPaidSeat: true,
     title: "Faltan piezas para la próxima fecha",
     copy: "El equipo propone que aportes capital para asegurar repuestos. Si no entran, el kart correrá con material usado.",
     options: [
-      { id: "pay", title: "APORTAR USD 12.000", copy: "Compran el material y el box valora el compromiso.", effects: { budget: -12000, consistency: 1, traits: { loyalty: 2 } } },
-      { id: "split", title: "PAGAR LA MITAD", copy: "El equipo completa el resto y ajusta el plan técnico.", effects: { budget: -6000, form: 1, traits: { loyalty: 1, ambition: 1 } } },
-      { id: "refuse", title: "NO PONER MÁS DINERO", copy: "Protegés tu carrera financiera, pero el vínculo se enfría.", effects: { fame: -1, traits: { ambition: 2, loyalty: -1 } } }
+      { id: "pay", title: "APORTAR USD 12.000", copy: "Compran el material y el box valora el compromiso.", effects: { budget: -12000, consistency: 1 } },
+      { id: "split", title: "PAGAR LA MITAD", copy: "El equipo completa el resto y ajusta el plan técnico.", effects: { budget: -6000, form: 1 } },
+      { id: "refuse", title: "NO PONER MÁS DINERO", copy: "Protegés tu carrera financiera, pero el vínculo se enfría.", effects: { fame: -1 } }
     ]
   },
   {
@@ -3292,9 +4286,9 @@ const storyDecisions = [
     title: "Tu compañero pide la telemetría",
     copy: "Encontraste una línea muy rápida. Compartirla puede mejorar al equipo, pero también darle una ventaja directa.",
     options: [
-      { id: "share", title: "COMPARTIR TODO", copy: "El equipo progresa y tu compañero te devuelve información.", effects: { pace: 1, traits: { loyalty: 2 } } },
-      { id: "exchange", title: "INTERCAMBIAR DATOS", copy: "Negociás como un profesional y ambos ganan algo.", effects: { consistency: 1, traits: { professionalism: 1, ambition: 1 } } },
-      { id: "keep", title: "GUARDAR TU VENTAJA", copy: "Tu vuelta sigue siendo tuya, pero el box toma nota.", effects: { speed: 1, traits: { ambition: 2, loyalty: -1 } } }
+      { id: "share", title: "COMPARTIR TODO", copy: "El equipo progresa y tu compañero te devuelve información.", effects: { pace: 1 } },
+      { id: "exchange", title: "INTERCAMBIAR DATOS", copy: "Comparan las dos vueltas y encuentran una referencia más estable.", effects: { consistency: 1 } },
+      { id: "keep", title: "GUARDAR TU VENTAJA", copy: "Tu vuelta sigue siendo tuya, pero el box toma nota.", effects: { speed: 1 } }
     ]
   },
   {
@@ -3302,62 +4296,144 @@ const storyDecisions = [
     title: "No confiás en el ajuste del kart",
     copy: "El mecánico cree que el tren delantero va a funcionar. Vos sentís que puede volverse inestable en carrera.",
     options: [
-      { id: "insist", title: "PEDIR QUE LO CAMBIEN", copy: "Defendés tu lectura aunque retrase el trabajo del box.", effects: { consistency: 1, form: 1, traits: { professionalism: 1 } } },
-      { id: "trust", title: "CONFIAR EN EL EQUIPO", copy: "Aceptás el plan y fortalecés la relación técnica.", effects: { pace: 1, traits: { loyalty: 2 } } },
-      { id: "limit", title: "PROBARLO SIN FORZAR", copy: "Juntás evidencia antes de decidir y reducís el riesgo.", effects: { aggression: -1, consistency: 2, traits: { professionalism: 2 } } }
+      { id: "insist", title: "PEDIR QUE LO CAMBIEN", copy: "Defendés tu lectura aunque retrase el trabajo del box.", effects: { consistency: 1, form: 1 } },
+      { id: "trust", title: "CONFIAR EN EL EQUIPO", copy: "Aceptás el plan y trabajás para adaptarte al ajuste.", effects: { pace: 1 } },
+      { id: "limit", title: "PROBARLO SIN FORZAR", copy: "Juntás evidencia antes de decidir y reducís el riesgo.", effects: { aggression: -1, consistency: 2 } }
     ]
   },
   {
     id: "local-media",
+    minAge: 14,
+    minFame: 8,
     title: "La radio local quiere una frase fuerte",
     copy: "Te piden que prometas una victoria. Puede atraer atención o convertir una mala carrera en presión pública.",
     options: [
-      { id: "promise", title: "PROMETER QUE VAS A GANAR", copy: "La nota explota y todos miran tu próxima carrera.", effects: { fame: 3, form: -1, traits: { ambition: 2 } } },
-      { id: "measured", title: "HABLAR DE PROGRESO", copy: "No generás un titular enorme, pero sonás sólido.", effects: { fame: 1, traits: { professionalism: 2 } } },
-      { id: "team", title: "DESTACAR AL EQUIPO", copy: "Compartís el mérito antes de que llegue el resultado.", effects: { fame: 1, traits: { loyalty: 2, connection: 1 } } }
+      { id: "promise", title: "PROMETER QUE VAS A GANAR", copy: "La nota explota y todos miran tu próxima carrera.", effects: { fame: 3, form: -1 } },
+      { id: "measured", title: "HABLAR DE PROGRESO", copy: "No generás un titular enorme, pero sonás sólido.", effects: { fame: 1 } },
+      { id: "team", title: "DESTACAR AL EQUIPO", copy: "Compartís el mérito antes de que llegue el resultado.", effects: { fame: 1 } }
     ]
   },
   {
     id: "team-call",
+    minAge: 14,
+    excludedDisciplines: ["karting"],
     title: "El box te pide conservar la posición",
     copy: "Tu compañero está delante y el equipo teme que una pelea deje a los dos afuera. Todavía ves un hueco.",
     options: [
-      { id: "obey", title: "MANTENER POSICIÓN", copy: "Asegurás el resultado colectivo y evitás daños.", effects: { consistency: 1, traits: { loyalty: 2, professionalism: 1 } } },
-      { id: "ask", title: "PEDIR UNA VUELTA PARA ATACAR", copy: "Negociás libertad con un límite claro.", effects: { aggression: 1, traits: { professionalism: 1, ambition: 1 } } },
-      { id: "attack", title: "ATACAR SIN PERMISO", copy: "Buscás el resultado propio y asumís toda la consecuencia.", effects: { speed: 2, consistency: -1, traits: { ambition: 2, loyalty: -2 } } }
+      { id: "obey", title: "MANTENER POSICIÓN", copy: "Asegurás el resultado colectivo y evitás daños.", effects: { consistency: 1 } },
+      { id: "ask", title: "PEDIR UNA VUELTA PARA ATACAR", copy: "El box te da una oportunidad antes de congelar posiciones.", effects: { aggression: 1 } },
+      { id: "attack", title: "ATACAR SIN PERMISO", copy: "Buscás el resultado propio y asumís toda la consecuencia.", effects: { speed: 2, consistency: -1 } }
     ]
   },
   {
     id: "community-kart",
+    minAge: 16,
+    minFame: 12,
     title: "El club necesita reparar un kart escuela",
     copy: "La comisión te pide ayuda para que otros chicos puedan probar. Tu presupuesto sigue siendo limitado.",
     options: [
-      { id: "fund", title: "APORTAR USD 8.000", copy: "El kart vuelve a pista y tu nombre empieza a circular.", effects: { budget: -8000, fame: 3, traits: { connection: 2 } } },
-      { id: "clinic", title: "DAR UNA CLÍNICA GRATUITA", copy: "Aportás tiempo y conocimiento sin tocar tanto el capital.", effects: { form: -1, fame: 2, traits: { connection: 2, professionalism: 1 } } },
-      { id: "decline", title: "CONCENTRARTE EN TU CARRERA", copy: "No desviás recursos, pero perdés una oportunidad de vínculo.", effects: { fitness: 1, traits: { ambition: 2 } } }
+      { id: "fund", title: "APORTAR USD 8.000", copy: "El kart vuelve a pista y tu nombre empieza a circular.", effects: { budget: -8000, fame: 2 } },
+      { id: "clinic", title: "DAR UNA CLÍNICA GRATUITA", copy: "Aportás tiempo y conocimiento sin tocar tanto el capital.", effects: { form: -1, fame: 2 } },
+      { id: "decline", title: "CONCENTRARTE EN TU CARRERA", copy: "No desviás recursos y aprovechás la tarde para entrenar.", effects: { fitness: 1 } }
     ]
   },
   {
     id: "engineer-board",
-    title: "La pizarra con el ingeniero",
-    copy: "Detectaste en los datos que el rival deja libre la salida de la curva lenta. El ingeniero ya tiene otro plan preparado.",
+    minAge: 10,
+    title: "Cómo atacar la curva lenta",
+    copy: "El ingeniero te muestra dos líneas posibles, pero la práctica alcanza para trabajar una sola. Tenés que elegir qué priorizar.",
     options: [
-      { id: "propose", title: "PROPONER TU VARIANTE", copy: "Defendés lo que viste y pedís probarlo antes de descartarlo.", effects: { pace: 1, traits: { ambition: 1, professionalism: 1 } } },
-      { id: "test", title: "PEDIR UNA VUELTA DE PRUEBA", copy: "Convertís la discusión en datos y dejás que el cronómetro decida.", effects: { consistency: 1, traits: { professionalism: 2 } } },
-      { id: "execute", title: "ESCUCHAR Y EJECUTAR", copy: "Aceptás la lectura del box y concentrás toda la energía en conducir.", effects: { form: 1, traits: { loyalty: 2 } } }
+      { id: "propose", title: "TRABAJAR LA SALIDA", copy: "Buscás acelerar antes para ganar tiempo durante toda la recta.", effects: { pace: 1 } },
+      { id: "test", title: "COMPARAR LAS DOS LÍNEAS", copy: "Usás la sesión para medir ambas opciones y reducir errores.", effects: { consistency: 1 } },
+      { id: "execute", title: "PULIR LA FRENADA", copy: "Seguís el plan del box y salís de la práctica con más confianza.", effects: { form: 1 } }
     ]
   },
   {
     id: "home-kart-club",
+    minAge: 16,
+    minFame: 15,
+    excludedDisciplines: ["karting"],
+    requiresHistory: true,
     title: "La visita al kartódromo donde empezaste",
     copy: "El club organiza una jornada para chicos y quiere que vuelvas. Coincide con una sesión importante de preparación.",
     options: [
-      { id: "attend", title: "IR Y QUEDARTE CON TODOS", copy: "Volvés al origen y dedicás la tarde completa a la comunidad.", effects: { fame: 3, form: -1, traits: { connection: 2 } } },
-      { id: "short-visit", title: "HACER UNA VISITA CORTA", copy: "Saludás, das unas vueltas y llegás a tiempo al simulador.", effects: { fame: 1, traits: { connection: 1, professionalism: 1 } } },
-      { id: "video", title: "MANDAR UN MENSAJE EN VIDEO", copy: "Protegés la preparación, aunque la distancia se nota.", effects: { pace: 1, traits: { ambition: 1 } } }
+      { id: "attend", title: "IR Y QUEDARTE CON TODOS", copy: "Volvés al origen y dedicás la tarde completa a la comunidad.", effects: { fame: 2, form: -1 } },
+      { id: "short-visit", title: "HACER UNA VISITA CORTA", copy: "Saludás, das unas vueltas y llegás a tiempo al simulador.", effects: { fame: 1 } },
+      { id: "video", title: "MANDAR UN MENSAJE EN VIDEO", copy: "Protegés la preparación, aunque la distancia se nota.", effects: { pace: 1 } }
+    ]
+  },
+  {
+    id: "school-week",
+    maxAge: 15,
+    title: "La prueba coincide con una semana de exámenes",
+    copy: "Tu familia, la escuela y el equipo tienen calendarios distintos. Hay que proteger la carrera sin abandonar el estudio.",
+    options: [
+      { id: "reschedule", title: "REPROGRAMAR EL SIMULADOR", copy: "Cambiás el horario, rendís y llegás con un plan más ordenado.", effects: { consistency: 1 } },
+      { id: "short", title: "HACER UNA SESIÓN MÁS CORTA", copy: "Trabajás sólo las curvas importantes y reservás tiempo para estudiar.", effects: { pace: 1, form: -1 } },
+      { id: "rest", title: "DESCANSAR DESPUÉS DEL EXAMEN", copy: "No sumás vueltas, pero llegás a la fecha con la cabeza despejada.", effects: { form: 1 } }
+    ]
+  },
+  {
+    id: "family-extra-race",
+    maxAge: 13,
+    requiresPaidSeat: true,
+    title: "Apareció una fecha extra",
+    copy: "El campeonato ofrece una carrera adicional. Tu familia puede estirar el presupuesto, pero cada viaje reduce el margen para reparaciones.",
+    options: [
+      { id: "travel", title: "CORRER Y PAGAR USD 9.000", copy: "Sumás experiencia real, aunque el capital queda más ajustado.", effects: { budget: -9000, pace: 1 } },
+      { id: "test", title: "HACER UNA PRUEBA LOCAL", copy: "Gastás menos y trabajás con calma sobre el mismo material.", effects: { budget: -4000, consistency: 1 } },
+      { id: "save", title: "GUARDAR EL PRESUPUESTO", copy: "No agregás kilómetros, pero asegurás repuestos para las fechas oficiales.", effects: { form: 1 } }
+    ]
+  },
+  {
+    id: "rain-practice",
+    maxAge: 15,
+    title: "La pista se mojó durante la práctica",
+    copy: "El entrenador ofrece seguir con una sesión supervisada. Es una oportunidad para aprender, pero el margen de error es menor.",
+    options: [
+      { id: "learn", title: "SEGUIR CON SUPERVISIÓN", copy: "Trabajás referencias de lluvia a baja velocidad y entendés mejor el agarre.", effects: { pace: 1, form: -1 } },
+      { id: "observe", title: "MIRAR DESDE EL BOX", copy: "Estudiás las líneas de los mayores sin arriesgar el material.", effects: { consistency: 1 } },
+      { id: "stop", title: "GUARDAR EL KART", copy: "Priorizás el material y llegás descansado a la próxima sesión.", effects: { form: 1 } }
     ]
   }
 ];
+
+function storyDecisionEligible(decision) {
+  const discipline = teamDiscipline(gameState.selectedTeam);
+  if (gameState.age < (decision.minAge ?? 8) || gameState.age > (decision.maxAge ?? MOTORSPORT_RETIREMENT_AGE)) return false;
+  if (gameState.fame < (decision.minFame ?? 0)) return false;
+  if (decision.disciplines && !decision.disciplines.includes(discipline)) return false;
+  if (decision.excludedDisciplines?.includes(discipline)) return false;
+  if (decision.requiresSponsor && !gameState.activeSponsors.length) return false;
+  if (decision.requiresPaidSeat && !(gameState.contract?.annualCost > 0)) return false;
+  if (decision.requiresHistory && !gameState.careerHistory.length) return false;
+  return true;
+}
+
+function eligibleStoryDecisions() {
+  return storyDecisions.filter(storyDecisionEligible);
+}
+
+function pickStoryDecision(random = Math.random) {
+  const eligible = eligibleStoryDecisions();
+  let candidates = eligible.filter((decision) => decision.id !== gameState.storyDecisionId && !gameState.usedStoryDecisionIds.has(decision.id));
+  if (!candidates.length) {
+    gameState.usedStoryDecisionIds.clear();
+    candidates = eligible.filter((decision) => decision.id !== gameState.storyDecisionId);
+  }
+  if (!candidates.length) candidates = eligible;
+  const decision = candidates[Math.floor(random() * candidates.length)] ?? storyDecisions.find((item) => item.id === "teammate-data");
+  gameState.usedStoryDecisionIds.add(decision.id);
+  return decision;
+}
+
+const STORY_EFFECT_KEYS = new Set(["speed", "pace", "fitness", "aggression", "consistency", "budget", "fame", "form"]);
+
+function invalidStoryDecisionEffectKeys() {
+  return storyDecisions.flatMap((decision) => decision.options.flatMap((option) => (
+    Object.keys(option.effects).filter((key) => !STORY_EFFECT_KEYS.has(key)).map((key) => `${decision.id}:${option.id}:${key}`)
+  )));
+}
 
 function storyEffectSummary(effects) {
   const items = [];
@@ -3367,14 +4443,11 @@ function storyEffectSummary(effects) {
   if (effects.budget) items.push(`${effects.budget > 0 ? "+" : "−"}${formatMoney(Math.abs(effects.budget))}`);
   if (effects.fame) items.push(`${effects.fame > 0 ? "+" : ""}${effects.fame} FAMA`);
   if (effects.form) items.push(`${effects.form > 0 ? "+" : ""}${effects.form} FORMA`);
-  Object.entries(effects.traits ?? {}).forEach(([trait, value]) => items.push(`${value > 0 ? "+" : ""}${value} ${traitLabels[trait]}`));
   return items.join(" · ");
 }
 
 function renderStoryDecision() {
-  const previousId = gameState.storyDecisionId;
-  const candidates = storyDecisions.filter((decision) => decision.id !== previousId);
-  const decision = randomItem(candidates.length ? candidates : storyDecisions);
+  const decision = pickStoryDecision();
   gameState.storyDecisionId = decision.id;
   gameState.storyDecisionChoice = null;
   gameState.storyDecisionOutcome = null;
@@ -3382,7 +4455,7 @@ function renderStoryDecision() {
   storyDecisionCopy.textContent = decision.copy;
   storyDecisionOptions.innerHTML = decision.options.map((option, index) => {
     const cannotAfford = (option.effects.budget ?? 0) < 0 && gameState.budget < Math.abs(option.effects.budget);
-    return `<label class="story-option${cannotAfford ? " is-unavailable" : ""}"><input type="radio" name="storyDecision" value="${option.id}"${cannotAfford ? " disabled" : ""}><span><small>OPCIÓN ${index + 1}</small><strong>${option.title}</strong><p>${option.copy}</p><b>${cannotAfford ? "CAPITAL INSUFICIENTE" : storyEffectSummary(option.effects)}</b></span></label>`;
+    return `<label class="story-option${cannotAfford ? " is-unavailable" : ""}"><input type="radio" name="storyDecision" value="${option.id}"${cannotAfford ? " disabled" : ""}><span><small>OPCIÓN ${index + 1}</small><strong>${option.title}</strong><p>${option.copy}</p>${cannotAfford ? "<b>CAPITAL INSUFICIENTE</b>" : ""}</span></label>`;
   }).join("");
   confirmStoryDecisionButton.disabled = true;
   storyDecisionStatus.textContent = "ELEGÍ CÓMO RESPONDER";
@@ -3404,9 +4477,6 @@ function applyStoryEffects(effects) {
   if (effects.budget) gameState.budget = Math.max(0, gameState.budget + effects.budget);
   if (effects.fame) gameState.fame = clampValue(gameState.fame + effects.fame, 0, 100);
   if (effects.form) gameState.form = clampValue(gameState.form + effects.form, -5, 5);
-  Object.entries(effects.traits ?? {}).forEach(([trait, value]) => {
-    gameState.characterTraits[trait] = (gameState.characterTraits[trait] ?? 0) + value;
-  });
 }
 
 function confirmStoryDecision() {
@@ -3418,14 +4488,14 @@ function confirmStoryDecision() {
   storyDecisionOptions.querySelectorAll("input").forEach((input) => { input.disabled = true; });
   confirmStoryDecisionButton.disabled = true;
   storyDecisionResultTitle.textContent = option.title;
-  storyDecisionResultCopy.textContent = `${option.copy} ${storyEffectSummary(option.effects)}.`;
+  storyDecisionResultCopy.textContent = option.copy;
   storyDecisionResult.hidden = false;
   updateCareerStats();
   storyDecisionResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 function confirmDecisionCard() {
-  if (!gameState.decisionChoice || gameState.decisionMade) return;
+  if (!gameState.decisionChoice || gameState.decisionMade || gameState.cardSelectionSeason === gameState.season) return;
   const card = getCareerCard(gameState.decisionChoice);
   const probability = gameState.currentEventRisks[card.id] ?? crashProbability(card);
   applyCardEffects(card);
@@ -3449,16 +4519,16 @@ function confirmDecisionCard() {
     damageCost = Math.round((9000 + probability * 450) / 1000) * 1000;
     gameState.budget = Math.max(0, gameState.budget - damageCost);
     gameState.form = clampValue(gameState.form - 2, -5, 5);
-    resultCopy += ` La prueba terminó con un accidente, tu forma bajó 2 puntos y reparar el kart costó ${formatMoney(damageCost)}.`;
+    resultCopy += ` La prueba terminó con un accidente, tu forma bajó 2 puntos y reparar el vehículo costó ${formatMoney(damageCost)}.`;
   } else {
     gameState.form = clampValue(gameState.form + 1, -5, 5);
     resultCopy += " Terminaste la prueba sin daños y tu forma subió 1 punto.";
   }
 
   gameState.decisionMade = true;
+  gameState.cardSelectionSeason = gameState.season;
   gameState.decisionOutcome = { crashed, damageCost, probability, resultCopy };
   gameState.value += card.rarity === "legendary" ? 75000 : card.rarity === "rare" ? 40000 : 25000;
-  gameState.fame = Math.min(100, gameState.fame + (card.rarity === "legendary" ? 4 : card.rarity === "rare" ? 2 : 1));
   decisionButtons.forEach((button) => {
     button.disabled = true;
     button.classList.toggle("is-selected", button.dataset.cardId === card.id);
@@ -3494,26 +4564,23 @@ function beginEventTransition() {
 const skillGameDefinitions = {
   reaction: { title: "Clavá la largada", lead: "Elegí cuánto arriesgar y reaccioná cuando se apaguen las cinco luces." },
   braking: { title: "Clavá la frenada", lead: "Detené el marcador dentro de la zona óptima. Cuanto más cerca del centro, más limpia será la maniobra." },
-  enduro: { title: "Tráfico en pista", lead: "Pasá doce karts antes de que se termine el tiempo. Elegí el carril libre y evitá los golpes." },
   simon: { title: "Las señales del ingeniero", lead: "Memorizá y repetí la secuencia de cuatro señales. Cada ronda agrega una orden nueva." },
   memory: { title: "Memoria de box", lead: "Encontrá las parejas de piezas y referencias antes de llegar a doce intentos." },
   shifting: { title: "Cambios al corte", lead: "Encadená tres cambios dentro de la ventana verde sin castigar el motor.", panel: "challenge" },
-  pitstop: { title: "Parada bajo presión", lead: "Seguí el orden de las cuatro ruedas y completá la parada sin equivocarte.", panel: "challenge" },
   racingline: { title: "La trazada ideal", lead: "Leé cada curva y elegí la línea que conserva más velocidad.", panel: "challenge" },
   tires: { title: "Cuidar para atacar", lead: "Gestioná cinco vueltas y mantené los neumáticos dentro de su temperatura de trabajo.", panel: "challenge" },
   slipstream: { title: "Salir del rebufo", lead: "Cargá el ataque y soltalo dentro de la ventana útil antes de tocar al rival.", panel: "challenge" },
-  balance: { title: "Salvar el kart", lead: "Corregí el volante hacia el lado indicado antes de que el kart termine de cruzarse.", panel: "challenge" },
   telemetry: { title: "La anomalía en los datos", lead: "Encontrá la lectura distinta antes de que el ingeniero cierre el diagnóstico.", panel: "challenge" }
 };
 
 const prestigeEventTemplates = {
-  monaco: { id: "monaco", name: "Gran Premio de Mónaco", kind: "TRIPLE CORONA", disciplines: ["formula"], minRating: 78, minFame: 32, games: ["braking", "racingline"], copy: "Muros cerca, margen mínimo y una carrera que cambia la reputación de cualquier piloto." },
-  british: { id: "british", name: "Gran Premio de Inglaterra", kind: "GRAN PREMIO HISTÓRICO", disciplines: ["formula"], minRating: 72, minFame: 22, games: ["reaction", "tires"], copy: "Silverstone premia la velocidad sostenida y castiga cualquier error de ritmo." },
-  montecarlo: { id: "montecarlo", name: "Rallye Monte-Carlo", kind: "CLÁSICO DEL RALLY", disciplines: ["rally"], minRating: 72, minFame: 20, games: ["balance", "telemetry"], copy: "Asfalto, hielo y decisiones de neumáticos convierten cada tramo en una prueba distinta." },
-  lemans: { id: "lemans", name: "24 Horas de Le Mans", kind: "TRIPLE CORONA", disciplines: ["endurance"], minRating: 75, minFame: 28, games: ["enduro", "tires"], copy: "Tráfico, relevos y una noche completa separan una buena carrera de una victoria histórica." },
-  macau: { id: "macau", name: "Guia Race de Macao", kind: "CLÁSICO DE TURISMOS", disciplines: ["touring"], minRating: 73, minFame: 24, games: ["braking", "enduro"], copy: "Un circuito urbano estrecho donde adelantar exige precisión y paciencia." },
-  dakar: { id: "dakar", name: "Rally Dakar", kind: "RALLY-RAID MAYOR", disciplines: ["rallyraid"], minRating: 74, minFame: 26, games: ["telemetry", "memory"], copy: "La navegación y la resistencia importan tanto como la velocidad pura." },
-  indy500: { id: "indy500", name: "500 Millas de Indianápolis", kind: "INVITACIÓN · TRIPLE CORONA", disciplines: ["formula", "touring", "endurance", "rally", "rallyraid"], minRating: 82, minFame: 60, games: ["reaction", "slipstream"], invitation: true, copy: "Tu trayectoria abrió una invitación excepcional. La participación se decide obligatoriamente en pista." }
+  monaco: { id: "monaco", name: "Gran Premio de Mónaco", kind: "TRIPLE CORONA", disciplines: ["formula"], minRating: 78, minFame: 32, games: ["crucial-enduro"], copy: "Muros cerca, margen mínimo y una carrera que cambia la reputación de cualquier piloto." },
+  british: { id: "british", name: "Gran Premio de Inglaterra", kind: "GRAN PREMIO HISTÓRICO", disciplines: ["formula"], minRating: 72, minFame: 22, games: ["crucial-aim"], copy: "Silverstone premia la velocidad sostenida y castiga cualquier error de ritmo." },
+  montecarlo: { id: "montecarlo", name: "Rallye Monte-Carlo", kind: "CLÁSICO DEL RALLY", disciplines: ["rally"], minRating: 72, minFame: 20, games: ["crucial-stroop"], copy: "Asfalto, hielo y decisiones de neumáticos convierten cada tramo en una prueba distinta." },
+  lemans: { id: "lemans", name: "24 Horas de Le Mans", kind: "TRIPLE CORONA", disciplines: ["endurance"], minRating: 75, minFame: 28, games: ["crucial-enduro", "crucial-falling"], copy: "Tráfico, relevos y una noche completa separan una buena carrera de una victoria histórica." },
+  macau: { id: "macau", name: "Guia Race de Macao", kind: "CLÁSICO DE TURISMOS", disciplines: ["touring"], minRating: 73, minFame: 24, games: ["crucial-dodge"], copy: "Un circuito urbano estrecho donde adelantar exige precisión y paciencia." },
+  dakar: { id: "dakar", name: "Rally Dakar", kind: "RALLY-RAID MAYOR", disciplines: ["rallyraid"], minRating: 74, minFame: 26, games: ["crucial-grid"], copy: "La navegación y la resistencia importan tanto como la velocidad pura." },
+  indy500: { id: "indy500", name: "500 Millas de Indianápolis", kind: "INVITACIÓN · TRIPLE CORONA", disciplines: ["formula", "touring", "endurance", "rally", "rallyraid"], minRating: 82, minFame: 60, games: ["crucial-enduro"], invitation: true, copy: "Tu trayectoria abrió una invitación excepcional. La participación se decide obligatoriamente en pista." }
 };
 
 const crownSystems = {
@@ -3673,7 +4740,7 @@ function prestigeEventCandidates() {
       id: `home-${countrySelect.value}`,
       name: homeRaceNames[countrySelect.value] ?? "Carrera de casa",
       kind: "CARRERA DE CASA",
-      games: discipline === "rally" ? ["balance", "telemetry"] : discipline === "endurance" ? ["enduro", "tires"] : ["reaction", "braking"],
+      games: discipline === "rally" ? ["crucial-stroop", "telemetry"] : discipline === "endurance" ? ["crucial-aim", "tires"] : ["reaction", "braking"],
       copy: "Tu público y tu entorno convierten esta fecha en algo más importante que una carrera normal.",
       home: true
     });
@@ -3693,6 +4760,32 @@ function prestigeEventCandidates() {
 }
 
 function selectPrestigeEventForSeason(roll = Math.random()) {
+  const firstFormulaOneSeason = gameState.selectedTeam === "vertexGrandPrix"
+    && !gameState.careerHistory.some((season) => season.teamId === "vertexGrandPrix");
+  if (firstFormulaOneSeason) {
+    return {
+      id: "f1-debut",
+      name: "Tu debut en Fórmula 1",
+      kind: "PRIMER GRAN PREMIO",
+      games: ["crucial-enduro"],
+      copy: "Llegaste a la máxima categoría. El tráfico, el ritmo y cada metro de pista importan como nunca antes."
+    };
+  }
+
+  const previousSeason = gameState.careerHistory.at(-1);
+  const championshipContender = previousSeason?.teamId === gameState.selectedTeam
+    && previousSeason.position <= 3
+    && teamDiscipline(gameState.selectedTeam) !== "karting";
+  if (championshipContender && roll < 0.18) {
+    return {
+      id: `title-decider-${gameState.currentYear}`,
+      name: "La carrera que decide el campeonato",
+      kind: "DEFINICIÓN DEL TÍTULO",
+      games: [roll < 0.03 ? "crucial-enduro" : "crucial-fourline"],
+      copy: "Todo el año desemboca en esta fecha. Una decisión limpia puede cambiar el destino del campeonato."
+    };
+  }
+
   const candidates = prestigeEventCandidates();
   if (!candidates.length || roll > 0.62) return null;
   const indy = candidates.find((event) => event.id === "indy500");
@@ -3713,7 +4806,7 @@ function addPrestigeInteraction(plan, event) {
 }
 
 function interactionCountForSeason(season, roll = Math.random()) {
-  if (season <= 2) return 1;
+  if (season === 1) return 1;
   if (season <= 5) return 2;
   return roll < 0.5 ? 2 : 3;
 }
@@ -3738,7 +4831,7 @@ function nextInteractionLabel() {
 }
 
 function chooseSkillGame(preferredGameIds = null) {
-  const allGameIds = Object.keys(skillGameDefinitions);
+  const allGameIds = [...Object.keys(skillGameDefinitions), "crucial-aim", "crucial-grid", "crucial-stroop"];
   let gameIds = allGameIds.filter((gameId) => !gameState.usedSkillGameIds.has(gameId) && gameId !== gameState.lastSkillGame);
   if (!gameIds.length) {
     gameState.usedSkillGameIds.clear();
@@ -3752,9 +4845,27 @@ function chooseSkillGame(preferredGameIds = null) {
   return gameState.currentSkillGame;
 }
 
+function isCrucialGameId(gameId) {
+  return Boolean(CRUCIAL_GAME_DEFINITIONS[gameId]);
+}
+
+function crucialGameContext(prestigeEvent) {
+  const team = teams[gameState.selectedTeam];
+  return {
+    eventId: prestigeEvent?.id ?? "",
+    discipline: teamDiscipline(gameState.selectedTeam),
+    route: team?.route ?? "",
+    teamId: gameState.selectedTeam,
+    season: gameState.season,
+    rating: careerAverage()
+  };
+}
+
 function activateSkillGame(preferredGameIds = null, prestigeEvent = null) {
-  const gameId = chooseSkillGame(preferredGameIds);
-  const definition = skillGameDefinitions[gameId];
+  const crucialCandidates = preferredGameIds?.filter(isCrucialGameId) ?? [];
+  const gameId = crucialCandidates.length ? randomItem(crucialCandidates) : chooseSkillGame(preferredGameIds);
+  if (crucialCandidates.length) gameState.currentSkillGame = gameId;
+  const definition = CRUCIAL_GAME_DEFINITIONS[gameId] ?? skillGameDefinitions[gameId];
   skillEventTitle.textContent = prestigeEvent ? prestigeEvent.name : definition.title;
   skillEventLead.textContent = prestigeEvent ? `${prestigeEvent.copy} Desafío: ${definition.lead}` : definition.lead;
   prestigeEventBanner.hidden = !prestigeEvent;
@@ -3762,11 +4873,22 @@ function activateSkillGame(preferredGameIds = null, prestigeEvent = null) {
     prestigeEventName.textContent = prestigeEvent.name;
     prestigeEventCopy.textContent = `${prestigeEvent.kind}. Ganar esta prueba quedará destacado en tu historial.`;
   }
-  const activePanel = definition.panel === "challenge" ? challengeGamePanel : document.querySelector(`#${gameId}-game-panel`);
+  const activePanel = isCrucialGameId(gameId)
+    ? crucialGamePanel
+    : definition.panel === "challenge" ? challengeGamePanel : document.querySelector(`#${gameId}-game-panel`);
   skillGamePanels.forEach((panel) => { panel.hidden = panel !== activePanel; });
   gameState.skillResult = null;
+  if (isCrucialGameId(gameId)) {
+    crucialGameResult.hidden = true;
+    crucialGameResult.innerHTML = "";
+    CrucialGames.mount(
+      crucialGameRoot,
+      gameId,
+      crucialGameContext(prestigeEvent),
+      (result) => finishSkillGame(result, crucialGameResult)
+    );
+  }
   if (gameId === "braking") resetBrakingGame();
-  if (gameId === "enduro") resetEnduroGame();
   if (gameId === "simon") resetSimonGame();
   if (gameId === "memory") resetMemoryGame();
   if (definition.panel === "challenge") resetChallengeGame(gameId);
@@ -3803,7 +4925,7 @@ function advanceSeasonInteraction() {
       activateSkillGame(prestigeEvent?.games ?? null, prestigeEvent);
       skillEventStage.hidden = false;
       gameState.eventStage = "skill";
-      skillEventKicker.textContent = `${interactionStepCopy()} · ${prestigeEvent ? "EVENTO ESPECIAL" : "PRUEBA DE HABILIDAD"}`;
+      skillEventKicker.textContent = `${interactionStepCopy()} · ${isCrucialGameId(gameState.currentSkillGame) ? "MOMENTO CRUCIAL" : prestigeEvent ? "EVENTO ESPECIAL" : "PRUEBA DE HABILIDAD"}`;
       skillEventStage.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
@@ -3864,11 +4986,12 @@ function startReactionSequence() {
 }
 
 function reactionPerformanceLabel(milliseconds) {
+  if (milliseconds <= 150) return "LARGADA PERFECTA";
   if (milliseconds <= 200) return "REFLEJO EXCEPCIONAL";
-  if (milliseconds <= 300) return "MUY BUENA LARGADA";
-  if (milliseconds <= 450) return "REACCIÓN COMPETITIVA";
-  if (milliseconds <= 650) return "SALIDA LENTA";
-  return "PERDISTE TIEMPO EN LA LARGADA";
+  if (milliseconds <= 300) return "LARGADA NEUTRA";
+  if (milliseconds <= 500) return "PERDISTE POSICIONES";
+  if (milliseconds <= 1000) return "SALIDA MUY LENTA";
+  return "QUEDASTE AL FONDO";
 }
 
 function currentSeasonInteraction() {
@@ -3930,7 +5053,7 @@ function finishReactionTest(falseStart = false) {
   }
 
   const positions = falseStart ? -3 : reactionPositionsGained();
-  const score = falseStart ? 2.5 : clampValue(10 - gameState.reactionTimeMs / 95 + (gameState.startStrategy === "attack" ? 0.4 : 0), 3, 10);
+  const score = falseStart ? 2.5 : clampValue(10.5 - gameState.reactionTimeMs / 85 + (gameState.startStrategy === "attack" ? 0.35 : 0), 1, 10);
   gameState.skillResult = decorateSkillResult({
     type: "reaction",
     score,
@@ -4075,76 +5198,6 @@ function handleBrakingButton() {
   else finishBrakingGame();
 }
 
-function positionEnduroVehicles() {
-  const state = gameState.enduroState;
-  enduroPlayer.style.left = `${state.playerLane * 33.333 + 16.667}%`;
-  enduroRival.style.left = `${state.rivalLane * 33.333 + 16.667}%`;
-}
-
-function resetEnduroGame() {
-  gameState.enduroState = { running: false, time: 20, overtakes: 0, collisions: 0, playerLane: 1, rivalLane: Math.floor(Math.random() * 3) };
-  enduroTime.textContent = "20";
-  enduroScore.textContent = "0/12";
-  enduroStatus.textContent = "Cambiá de carril para pasar el kart que aparece adelante.";
-  enduroResult.hidden = true;
-  enduroStartButton.disabled = false;
-  enduroStartButton.textContent = "INICIAR ENDURANCE";
-  enduroControls.forEach((button) => { button.disabled = true; });
-  positionEnduroVehicles();
-}
-
-function finishEnduroGame() {
-  const state = gameState.enduroState;
-  if (!state?.running) return;
-  state.running = false;
-  enduroControls.forEach((button) => { button.disabled = true; });
-  enduroStartButton.disabled = true;
-  const successRatio = state.overtakes / 12;
-  const score = clampValue(3.5 + successRatio * 6 - state.collisions * 0.75, 2, 10);
-  const positions = clampValue(Math.round(state.overtakes / 3) - state.collisions, -2, 4);
-  const label = state.overtakes >= 12 ? "Tráfico superado" : state.overtakes >= 8 ? "Buen avance" : "Faltó ritmo en tráfico";
-  finishSkillGame({ type: "enduro", score, positions, incident: state.collisions > 1, label, copy: `Completaste ${state.overtakes} adelantamientos y tuviste ${state.collisions} ${state.collisions === 1 ? "contacto" : "contactos"}.` }, enduroResult);
-}
-
-function startEnduroGame() {
-  const state = gameState.enduroState;
-  if (!state || state.running) return;
-  state.running = true;
-  enduroStartButton.disabled = true;
-  enduroStartButton.textContent = "PRUEBA EN CURSO";
-  enduroControls.forEach((button) => { button.disabled = false; });
-  const timerId = window.setInterval(() => {
-    state.time -= 1;
-    enduroTime.textContent = state.time;
-    if (state.time <= 0 || state.overtakes >= 12) {
-      window.clearInterval(timerId);
-      finishEnduroGame();
-    }
-  }, 1000);
-  reactionTimers.push(timerId);
-}
-
-function chooseEnduroLane(lane) {
-  const state = gameState.enduroState;
-  if (!state?.running) return;
-  state.playerLane = lane;
-  if (lane === state.rivalLane) {
-    state.collisions += 1;
-    state.time = Math.max(0, state.time - 2);
-    enduroRoad.classList.add("is-collision");
-    enduroStatus.textContent = "TOQUE: PERDISTE DOS SEGUNDOS";
-    const timerId = window.setTimeout(() => enduroRoad.classList.remove("is-collision"), 260);
-    reactionTimers.push(timerId);
-  } else {
-    state.overtakes += 1;
-    enduroStatus.textContent = "ADELANTAMIENTO LIMPIO";
-  }
-  state.rivalLane = Math.floor(Math.random() * 3);
-  enduroScore.textContent = `${state.overtakes}/12`;
-  positionEnduroVehicles();
-  if (state.overtakes >= 12) finishEnduroGame();
-}
-
 function resetSimonGame() {
   gameState.simonState = { running: false, accepting: false, sequence: [], inputIndex: 0, round: 0, mistakes: 0 };
   simonPads.forEach((pad) => { pad.disabled = true; pad.classList.remove("is-active"); });
@@ -4219,14 +5272,21 @@ function pressSimonPad(index) {
   reactionTimers.push(nextTimer);
 }
 
-const memorySymbols = ["NEUMÁTICO", "CASCO", "RADIO", "VOLANTE", "BANDERA", "GUANTE"];
+const memoryPieces = [
+  { key: "tire", label: "Neumático slick", position: "0% 0%" },
+  { key: "helmet", label: "Casco de competición", position: "50% 0%" },
+  { key: "radio", label: "Radio de boxes", position: "100% 0%" },
+  { key: "wheel", label: "Volante de competición", position: "0% 100%" },
+  { key: "flag", label: "Bandera a cuadros", position: "50% 100%" },
+  { key: "glove", label: "Guante de competición", position: "100% 100%" }
+];
 
 function resetMemoryGame() {
-  gameState.memoryState = { running: false, first: null, lock: false, pairs: 0, attempts: 0 };
+  gameState.memoryState = { running: false, first: null, lock: false, pairs: 0, attempts: 0, mistakes: 0 };
   memoryGrid.innerHTML = "";
   memoryPairs.textContent = "0/6";
-  memoryAttempts.textContent = "0";
-  memoryStatus.textContent = "Encontrá las seis parejas antes de agotar los intentos.";
+  memoryAttempts.textContent = "0/5";
+  memoryStatus.textContent = "Encontrá las seis parejas. El quinto error termina la prueba.";
   memoryStartButton.disabled = false;
   memoryStartButton.textContent = "MEZCLAR Y EMPEZAR";
   memoryResult.hidden = true;
@@ -4238,18 +5298,23 @@ function finishMemoryGame(completed) {
   memoryGrid.querySelectorAll("button").forEach((button) => { button.disabled = true; });
   const score = clampValue(4 + state.pairs * 0.9 - Math.max(0, state.attempts - 8) * 0.25, 2, 10);
   const positions = clampValue(Math.round(state.pairs / 2) - Math.max(0, state.attempts - 10), -2, 4);
-  finishSkillGame({ type: "memory", score, positions, incident: false, label: completed ? "Box memorizado" : "Se agotaron los intentos", copy: `Encontraste ${state.pairs} parejas en ${state.attempts} intentos.` }, memoryResult);
+  finishSkillGame({ type: "memory", score, positions, incident: false, label: completed ? "Box memorizado" : "Se agotaron los intentos", copy: `Encontraste ${state.pairs} parejas y cometiste ${state.mistakes} errores.` }, memoryResult);
 }
 
 function startMemoryGame() {
   const state = gameState.memoryState;
   if (!state || state.running) return;
   state.running = true;
-  const cards = shuffled(memorySymbols.flatMap((symbol, pairIndex) => [
-    { id: `${pairIndex}-a`, pair: pairIndex, symbol },
-    { id: `${pairIndex}-b`, pair: pairIndex, symbol }
+  const cards = shuffled(memoryPieces.flatMap((piece, pairIndex) => [
+    { id: `${pairIndex}-a`, pair: pairIndex, piece },
+    { id: `${pairIndex}-b`, pair: pairIndex, piece }
   ]));
-  memoryGrid.innerHTML = cards.map((card) => `<button type="button" data-memory-id="${card.id}" data-memory-pair="${card.pair}" aria-label="Carta oculta"><span>${card.symbol}</span><b>?</b></button>`).join("");
+  memoryGrid.innerHTML = cards.map((card) => `
+    <button type="button" data-memory-id="${card.id}" data-memory-pair="${card.pair}" data-memory-label="${card.piece.label}" aria-label="Carta oculta">
+      <span class="memory-card-art" style="--memory-position: ${card.piece.position}" aria-hidden="true"></span>
+      <span class="memory-card-back" aria-hidden="true"></span>
+    </button>
+  `).join("");
   memoryStartButton.disabled = true;
   memoryStartButton.textContent = "MEMOTEST EN CURSO";
 }
@@ -4258,13 +5323,12 @@ function flipMemoryCard(button) {
   const state = gameState.memoryState;
   if (!state?.running || state.lock || button.classList.contains("is-matched") || button === state.first) return;
   button.classList.add("is-visible");
-  button.setAttribute("aria-label", button.querySelector("span").textContent);
+  button.setAttribute("aria-label", button.dataset.memoryLabel);
   if (!state.first) {
     state.first = button;
     return;
   }
   state.attempts += 1;
-  memoryAttempts.textContent = state.attempts;
   if (state.first.dataset.memoryPair === button.dataset.memoryPair) {
     state.first.classList.add("is-matched");
     button.classList.add("is-matched");
@@ -4274,6 +5338,8 @@ function flipMemoryCard(button) {
     memoryStatus.textContent = "PAREJA ENCONTRADA";
     if (state.pairs >= 6) finishMemoryGame(true);
   } else {
+    state.mistakes += 1;
+    memoryAttempts.textContent = `${state.mistakes}/5`;
     state.lock = true;
     memoryStatus.textContent = "NO COINCIDEN";
     const first = state.first;
@@ -4284,7 +5350,7 @@ function flipMemoryCard(button) {
       button.setAttribute("aria-label", "Carta oculta");
       state.first = null;
       state.lock = false;
-      if (state.attempts >= 12) finishMemoryGame(false);
+      if (state.mistakes >= 5) finishMemoryGame(false);
     }, 650);
     reactionTimers.push(timerId);
   }
@@ -4292,11 +5358,9 @@ function flipMemoryCard(button) {
 
 const challengeGameConfigs = {
   shifting: { category: "CAJA DE CAMBIOS", accent: "#f2b632", counter: "0/3 CAMBIOS", status: "Clavá tres cambios dentro de la franja verde.", start: "ENCENDER EL MOTOR" },
-  pitstop: { category: "TRABAJO EN BOXES", accent: "#36a2d8", counter: "4 RUEDAS", status: "Memorizá el orden indicado y tocá las ruedas sin equivocarte.", start: "MOSTRAR ORDEN" },
   racingline: { category: "LECTURA DE PISTA", accent: "#9b72e8", counter: "0/3 CURVAS", status: "Cada curva pide una solución distinta. Elegí la trazada correcta.", start: "ABRIR LA VUELTA" },
-  tires: { category: "GESTIÓN DE NEUMÁTICOS", accent: "#42c66a", counter: "VUELTA 0/5", status: "Mantené la temperatura entre 88 y 104 grados durante cinco vueltas.", start: "EMPEZAR STINT" },
+  tires: { category: "GESTIÓN DE NEUMÁTICOS", accent: "#42c66a", counter: "0,0/6,0 S", status: "Hacé clic para generar temperatura y sostenela entre 90° y 101°.", start: "EMPEZAR STINT" },
   slipstream: { category: "ATAQUE EN REBUFO", accent: "#e10600", counter: "UN INTENTO", status: "Cargá el ataque y soltalo dentro de la ventana verde.", start: "CARGAR ATAQUE" },
-  balance: { category: "CONTROL DEL KART", accent: "#e56b3f", counter: "0/8 CORRECCIONES", status: "Corregí el volante hacia el lado que marca la pantalla.", start: "SOLTAR EL KART" },
   telemetry: { category: "ANÁLISIS DE DATOS", accent: "#49b7d9", counter: "0/3 PANELES", status: "Encontrá la lectura que no coincide con las demás.", start: "ABRIR TELEMETRÍA" }
 };
 
@@ -4387,12 +5451,6 @@ function stopChallengeTimingRound() {
   reactionTimers.push(nextTimer);
 }
 
-function renderPitstopChallenge() {
-  const state = gameState.challengeState;
-  challengeCounter.textContent = `${state.index}/4 RUEDAS`;
-  challengeArena.innerHTML = `<div><div class="challenge-sequence">${state.order.map((wheel, index) => `<b class="${index < state.index ? "is-done" : ""}">${index + 1}. ${wheel}</b>`).join("")}</div><div class="challenge-grid challenge-grid--four">${["DI", "DD", "TI", "TD"].map((wheel) => `<button class="challenge-choice" type="button" data-challenge-action="pitstop" data-value="${wheel}">${wheel}</button>`).join("")}</div></div>`;
-}
-
 function renderRacingLineChallenge() {
   const state = gameState.challengeState;
   const scenario = state.scenarios[state.round];
@@ -4400,17 +5458,69 @@ function renderRacingLineChallenge() {
   challengeArena.innerHTML = `<div><div class="challenge-readout"><span>CURVA ${state.round + 1}</span><strong>${scenario.title}</strong><small>${scenario.copy}</small></div><div class="challenge-grid challenge-grid--three">${scenario.options.map(([value, label]) => `<button class="challenge-choice" type="button" data-challenge-action="racingline" data-value="${value}">${label}</button>`).join("")}</div></div>`;
 }
 
-function renderTireChallenge() {
-  const state = gameState.challengeState;
-  challengeCounter.textContent = `VUELTA ${state.round}/5`;
-  challengeArena.innerHTML = `<div><div class="challenge-readout"><span>TEMPERATURA ACTUAL</span><strong class="challenge-temperature">${Math.round(state.temperature)}°</strong><small>Ventana ideal: 88°–104°</small></div><div class="challenge-grid challenge-grid--three"><button class="challenge-choice" type="button" data-challenge-action="tires" data-value="-4">CONSERVAR</button><button class="challenge-choice" type="button" data-challenge-action="tires" data-value="1">MANTENER</button><button class="challenge-choice" type="button" data-challenge-action="tires" data-value="6">ATACAR</button></div></div>`;
+const tireChallengeRules = Object.freeze({
+  durationMs: 9000,
+  holdTargetMs: 6000,
+  idealMin: 90,
+  idealMax: 101,
+  coolingPerMs: 0.0105,
+  heatMin: 10,
+  heatVariation: 1.4
+});
+
+function coolTireTemperature(temperature, deltaMs) {
+  return clampValue(temperature - deltaMs * tireChallengeRules.coolingPerMs, 65, 125);
 }
 
-function renderBalanceChallenge() {
+function renderTireChallenge() {
   const state = gameState.challengeState;
-  const direction = state.sequence[state.index];
-  challengeCounter.textContent = `${state.index}/8 CORRECCIONES`;
-  challengeArena.innerHTML = `<div><div class="challenge-readout"><span>EL KART SE CRUZA</span><strong>${direction === "left" ? "IZQUIERDA" : "DERECHA"}</strong><small>Corregí hacia el lado indicado</small></div><div class="challenge-grid"><button class="challenge-choice" type="button" data-challenge-action="balance" data-value="left">IZQUIERDA</button><button class="challenge-choice" type="button" data-challenge-action="balance" data-value="right">DERECHA</button></div></div>`;
+  const progress = clampValue((state.temperature - 65) / 60 * 100, 0, 100);
+  const heldSeconds = state.heldMs / 1000;
+  challengeCounter.textContent = `${heldSeconds.toFixed(1).replace(".", ",")}/6,0 S`;
+  challengeArena.innerHTML = `<div class="tire-control"><div class="challenge-readout"><span>TEMPERATURA ACTUAL</span><strong class="challenge-temperature" data-tire-temperature>${Math.round(state.temperature)}°</strong><small>Sostené la goma en la franja verde durante 6 segundos</small></div><div class="tire-temperature-meter"><span aria-hidden="true"></span><i data-tire-marker style="left:${progress}%"></i></div><div class="tire-hold-progress"><i data-tire-hold style="width:${clampValue(state.heldMs / tireChallengeRules.holdTargetMs * 100, 0, 100)}%"></i></div><button class="challenge-choice tire-heat-button" type="button" data-challenge-action="tires" data-value="heat">CALENTAR NEUMÁTICOS</button><p>La temperatura cae rápido. Dosificá cada clic y evitá superar los 101°.</p></div>`;
+}
+
+function tireControlOutcome(heldMs, durationMs = tireChallengeRules.durationMs) {
+  const ratio = clampValue(heldMs / tireChallengeRules.holdTargetMs, 0, 1);
+  return {
+    score: 3.5 + ratio * 6.5,
+    positions: ratio >= 0.95 ? 3 : ratio >= 0.72 ? 1 : ratio >= 0.45 ? 0 : -1,
+    label: ratio >= 0.95 ? "Gomas en ventana" : ratio >= 0.72 ? "Stint controlado" : "Stint fuera de temperatura",
+    copy: `Mantuviste los neumáticos en la ventana ideal durante ${(heldMs / 1000).toFixed(1)} de ${(durationMs / 1000).toFixed(1)} segundos.`
+  };
+}
+
+function updateTireControlDisplay() {
+  const state = gameState.challengeState;
+  const temperature = challengeArena.querySelector("[data-tire-temperature]");
+  const marker = challengeArena.querySelector("[data-tire-marker]");
+  const hold = challengeArena.querySelector("[data-tire-hold]");
+  if (temperature) temperature.textContent = `${Math.round(state.temperature)}°`;
+  if (marker) marker.style.left = `${clampValue((state.temperature - 65) / 60 * 100, 0, 100)}%`;
+  if (hold) hold.style.width = `${clampValue(state.heldMs / tireChallengeRules.holdTargetMs * 100, 0, 100)}%`;
+  challengeCounter.textContent = `${(state.heldMs / 1000).toFixed(1).replace(".", ",")}/6,0 S`;
+}
+
+function startTireControlChallenge() {
+  const state = gameState.challengeState;
+  Object.assign(state, { temperature: 78, heldMs: 0, elapsedMs: 0, clicks: 0, lastTickAt: performance.now() });
+  renderTireChallenge();
+  const intervalDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 120 : 50;
+  const timerId = window.setInterval(() => {
+    const now = performance.now();
+    const delta = Math.max(0, now - state.lastTickAt);
+    state.lastTickAt = now;
+    state.elapsedMs += delta;
+    state.temperature = coolTireTemperature(state.temperature, delta);
+    if (state.temperature >= tireChallengeRules.idealMin && state.temperature <= tireChallengeRules.idealMax) state.heldMs += delta;
+    updateTireControlDisplay();
+    if (state.elapsedMs >= tireChallengeRules.durationMs) {
+      clearReactionSequence();
+      const outcome = tireControlOutcome(state.heldMs);
+      finishChallengeGame(outcome.score, outcome.positions, outcome.label, outcome.copy);
+    }
+  }, intervalDelay);
+  reactionTimers.push(timerId);
 }
 
 function renderTelemetryChallenge() {
@@ -4436,18 +5546,11 @@ function startChallengeGame() {
   }
   state.running = true;
   challengeStartButton.hidden = true;
-  if (state.gameId === "pitstop") {
-    Object.assign(state, { order: shuffled(["DI", "DD", "TI", "TD"]), index: 0, mistakes: 0, startedAt: performance.now() });
-    renderPitstopChallenge();
-  } else if (state.gameId === "racingline") {
+  if (state.gameId === "racingline") {
     Object.assign(state, { scenarios: shuffled(racingLineScenarios).slice(0, 3), round: 0, correct: 0 });
     renderRacingLineChallenge();
   } else if (state.gameId === "tires") {
-    Object.assign(state, { round: 0, temperature: 94, idealLaps: 0 });
-    renderTireChallenge();
-  } else if (state.gameId === "balance") {
-    Object.assign(state, { sequence: Array.from({ length: 8 }, () => Math.random() < 0.5 ? "left" : "right"), index: 0, mistakes: 0 });
-    renderBalanceChallenge();
+    startTireControlChallenge();
   } else if (state.gameId === "telemetry") {
     Object.assign(state, { round: 0, correct: 0 });
     renderTelemetryChallenge();
@@ -4457,15 +5560,6 @@ function startChallengeGame() {
 function handleChallengeAction(action, value) {
   const state = gameState.challengeState;
   if (!state?.running || state.completed) return;
-  if (action === "pitstop") {
-    if (value === state.order[state.index]) state.index += 1;
-    else state.mistakes += 1;
-    if (state.index >= 4) {
-      const seconds = Math.max(0.1, (performance.now() - state.startedAt) / 1000);
-      finishChallengeGame(9.5 - state.mistakes * 1.4 - Math.max(0, seconds - 5) * 0.25, 3 - state.mistakes, state.mistakes ? "Parada con demoras" : "Parada limpia", `Cambiaste las cuatro ruedas en ${seconds.toFixed(1)} segundos con ${state.mistakes} ${state.mistakes === 1 ? "error" : "errores"}.`);
-    } else renderPitstopChallenge();
-    return;
-  }
   if (action === "racingline") {
     const scenario = state.scenarios[state.round];
     if (value === scenario.answer) state.correct += 1;
@@ -4475,18 +5569,9 @@ function handleChallengeAction(action, value) {
     return;
   }
   if (action === "tires") {
-    state.temperature += Number(value) + (Math.random() * 2 - 1);
-    state.round += 1;
-    if (state.temperature >= 88 && state.temperature <= 104) state.idealLaps += 1;
-    if (state.round >= 5) finishChallengeGame(3.5 + state.idealLaps * 1.3, state.idealLaps - 2, state.idealLaps >= 4 ? "Gomas en ventana" : "Stint fuera de temperatura", `Mantuviste los neumáticos en la ventana ideal durante ${state.idealLaps} de 5 vueltas.`);
-    else renderTireChallenge();
-    return;
-  }
-  if (action === "balance") {
-    if (value !== state.sequence[state.index]) state.mistakes += 1;
-    state.index += 1;
-    if (state.index >= 8) finishChallengeGame(9.5 - state.mistakes * 1.4, 3 - state.mistakes, state.mistakes <= 1 ? "Kart controlado" : "Corrección tardía", `Completaste ocho correcciones con ${state.mistakes} ${state.mistakes === 1 ? "error" : "errores"}.`, state.mistakes >= 4);
-    else renderBalanceChallenge();
+    state.temperature = clampValue(state.temperature + tireChallengeRules.heatMin + Math.random() * tireChallengeRules.heatVariation, 65, 125);
+    state.clicks += 1;
+    updateTireControlDisplay();
     return;
   }
   if (action === "telemetry") {
@@ -4503,20 +5588,85 @@ function handleChallengeStart() {
   else startChallengeGame();
 }
 
-function reactionPositionsGained() {
-  if (gameState.reactionFalseStart) return -3;
-  const milliseconds = gameState.reactionTimeMs;
-  const reactionGain = milliseconds <= 200 ? 4 : milliseconds <= 300 ? 3 : milliseconds <= 450 ? 2 : milliseconds <= 650 ? 1 : 0;
-  return reactionGain + (gameState.startStrategy === "attack" ? 1 : 0);
+function reactionPositionsForMilliseconds(milliseconds, strategy = "balanced", falseStart = false) {
+  if (falseStart) return -3;
+  const reactionGain = milliseconds <= 150 ? 5
+    : milliseconds <= 200 ? 3
+      : milliseconds <= 300 ? 0
+        : milliseconds <= 400 ? -1
+          : milliseconds <= 500 ? -3
+            : milliseconds <= 650 ? -5
+              : milliseconds <= 850 ? -8
+                : milliseconds <= 1000 ? -12
+                  : -20;
+  const strategyAdjustment = strategy === "attack" && milliseconds <= 500 ? 1 : 0;
+  return reactionGain + strategyAdjustment;
 }
 
-const externalTrackFactors = [
-  { label: "La pista perdió grip con una ráfaga de viento en la primera curva.", score: -0.5, positions: -1 },
-  { label: "El mecánico encontró una presión de neumáticos especialmente buena.", score: 0.5, positions: 1 },
-  { label: "Un kart lento cerró el hueco justo cuando llegabas a la curva.", score: -0.35, positions: -1 },
-  { label: "Una neutralización anuló parte de la ventaja de la largada.", score: 0, positions: 0 },
-  { label: "El carril exterior tuvo más adherencia de la esperada.", score: 0.35, positions: 1 }
-];
+function reactionPositionsGained() {
+  return reactionPositionsForMilliseconds(gameState.reactionTimeMs, gameState.startStrategy, gameState.reactionFalseStart);
+}
+
+const externalTrackFactors = {
+  karting: [
+    { label: "La pista perdió grip con una ráfaga de viento en la primera curva.", score: -0.5, positions: -1 },
+    { label: "El mecánico encontró una presión de neumáticos especialmente buena.", score: 0.5, positions: 1 },
+    { label: "Un kart lento cerró el hueco justo cuando llegabas a la curva.", score: -0.35, positions: -1 },
+    { label: "Una neutralización anuló parte de la ventaja de la largada.", score: 0, positions: 0 },
+    { label: "El carril exterior tuvo más adherencia de la esperada.", score: 0.35, positions: 1 }
+  ],
+  formula: [
+    { label: "Una bandera amarilla apareció cuando estabas cerrando tu mejor vuelta.", score: -0.45, positions: -1 },
+    { label: "El auto quedó en una ventana aerodinámica especialmente estable.", score: 0.45, positions: 1 },
+    { label: "El tráfico te hizo perder tiempo en el sector más rápido.", score: -0.35, positions: -1 },
+    { label: "El auto de seguridad neutralizó las diferencias del pelotón.", score: 0, positions: 0 },
+    { label: "La temperatura de pista favoreció la puesta a punto elegida.", score: 0.35, positions: 1 }
+  ],
+  touring: [
+    { label: "El tráfico compacto te dejó sin aire limpio durante varias vueltas.", score: -0.4, positions: -1 },
+    { label: "Los neumáticos llegaron a temperatura antes que los de tus rivales.", score: 0.45, positions: 1 },
+    { label: "Un contacto ajeno dejó restos de fibra en la trazada.", score: -0.3, positions: -1 },
+    { label: "La salida del auto de seguridad reagrupó toda la carrera.", score: 0, positions: 0 },
+    { label: "La puesta a punto protegió muy bien el neumático delantero.", score: 0.35, positions: 1 }
+  ],
+  rally: [
+    { label: "La lluvia cambió el agarre del tramo después del paso de los primeros autos.", score: -0.5, positions: -1 },
+    { label: "Las notas describieron con precisión una zona especialmente rota.", score: 0.5, positions: 1 },
+    { label: "Una nube de polvo redujo la visibilidad en una sección rápida.", score: -0.35, positions: -1 },
+    { label: "La neutralización del tramo anuló parte de las diferencias.", score: 0, positions: 0 },
+    { label: "El orden de largada te entregó una superficie más limpia de lo esperado.", score: 0.35, positions: 1 }
+  ],
+  endurance: [
+    { label: "El tráfico de otra clase apareció justo en la zona más angosta.", score: -0.45, positions: -1 },
+    { label: "Una neutralización permitió completar una parada especialmente barata.", score: 0.5, positions: 1 },
+    { label: "Un doblado imprevisible cortó el ritmo durante varias curvas.", score: -0.35, positions: -1 },
+    { label: "El período de auto de seguridad reagrupó a los líderes.", score: 0, positions: 0 },
+    { label: "El consumo quedó por debajo de la previsión del ingeniero.", score: 0.35, positions: 1 }
+  ],
+  rallyraid: [
+    { label: "Una zona de arena blanda obligó a corregir el rumbo.", score: -0.45, positions: -1 },
+    { label: "La navegación encontró una huella más rápida entre las dunas.", score: 0.5, positions: 1 },
+    { label: "El polvo de otro vehículo redujo la visibilidad durante varios kilómetros.", score: -0.35, positions: -1 },
+    { label: "La etapa fue recortada y se neutralizó parte de la diferencia.", score: 0, positions: 0 },
+    { label: "La presión elegida funcionó mejor sobre el terreno roto.", score: 0.35, positions: 1 }
+  ]
+};
+
+function victoryFameReward(age = gameState.age) {
+  if (age < 12) return 0;
+  if (age < 16) return 1;
+  return 2;
+}
+
+function projectedEventStartPosition(team, stats = gameState.stats, discipline = teamDiscipline(team), age = gameState.age) {
+  const base = discipline === "karting" && age <= 13 ? 12 : 13;
+  return clampValue(Math.round(base - (team.pace - 50) / 4 - (stats.speed - 50) / 6), 2, 12);
+}
+
+function skillPositionGain(skill, discipline = teamDiscipline(gameState.selectedTeam), age = gameState.age) {
+  const earlyExecutionBonus = discipline === "karting" && age <= 13 && skill.score >= 9.2 && skill.positions >= 3 && !skill.incident ? 1 : 0;
+  return clampValue(skill.positions + earlyExecutionBonus, -4, 6);
+}
 
 function buildEventSummary() {
   if (gameState.eventSummary) return gameState.eventSummary;
@@ -4531,10 +5681,11 @@ function buildEventSummary() {
     label: completedSkills.length === 1 ? completedSkills[0].label : `${completedSkills.length} pruebas completadas`,
     copy: completedSkills.map((item) => `${item.label}: ${item.copy}`).join(" ")
   } : { type: "none", score: 5, positions: 0, incident: false, label: "Sin prueba de pista", copy: "Esta temporada tuvo un único momento fuera de pista." };
-  const externalFactor = randomItem(externalTrackFactors);
+  const discipline = teamDiscipline(gameState.selectedTeam);
+  const externalFactor = randomItem(externalTrackFactors[discipline] ?? externalTrackFactors.formula);
   const averageStat = Object.values(gameState.stats).reduce((total, value) => total + value, 0) / 5;
-  const startPosition = clampValue(Math.round(13 - (team.pace - 50) / 4 - (gameState.stats.speed - 50) / 6), 2, 12);
-  const gained = skill.positions;
+  const startPosition = projectedEventStartPosition(team, gameState.stats, discipline, gameState.age);
+  const gained = skillPositionGain(skill, discipline, gameState.age);
   const finishPosition = clampValue(startPosition - gained - externalFactor.positions, 1, 12);
   const incidentChance = (completedSkills.some((item) => item.type === "reaction") && gameState.startStrategy === "attack" ? 0.14 : 0.04)
     + (100 - gameState.stats.consistency) * 0.001
@@ -4557,12 +5708,13 @@ function buildEventSummary() {
   if (skill.incident) gameState.form = clampValue(gameState.form - 1, -5, 5);
   else if (skill.score >= 8) {
     gameState.form = clampValue(gameState.form + 1, -5, 5);
-    gameState.fame = Math.min(100, gameState.fame + 1);
+    if (gameState.age >= 14) gameState.fame = Math.min(100, gameState.fame + 1);
   }
   if (incident) gameState.form = clampValue(gameState.form - 1, -5, 5);
   if (victory) {
+    const fameReward = victoryFameReward();
     gameState.form = clampValue(gameState.form + 1, -5, 5);
-    gameState.fame = Math.min(100, gameState.fame + 2);
+    gameState.fame = Math.min(100, gameState.fame + fameReward);
     gameState.value += 25000;
   }
 
@@ -4576,7 +5728,7 @@ function buildEventSummary() {
         ? "Una jornada que deja buenas señales"
         : "Todavía hay tiempo que encontrar";
   const totalCost = gameState.decisionOutcome.damageCost + incidentCost;
-  const summary = { card, skill, skillCount: completedSkills.length, externalFactor, startPosition, finishPosition, gained, incident, incidentCost, totalCost, score, headline, victory };
+  const summary = { card, skill, skillCount: completedSkills.length, externalFactor, startPosition, finishPosition, gained, incident, incidentCost, totalCost, score, headline, victory, fameReward: victory ? victoryFameReward() : 0 };
   gameState.eventSummary = summary;
   updateCareerStats();
   return summary;
@@ -4622,12 +5774,12 @@ function showEventSummary() {
   eventSummaryFacts.innerHTML = `
     ${eventCrownMilestone ? `<article class="is-crown"><i></i><div><span>${eventCrownMilestone.kicker}</span><p><strong>${eventCrownMilestone.title}</strong> · ${eventCrownMilestone.copy}</p></div></article>` : ""}
     ${prestigeResult ? `<article class="${prestigeResult.won ? "is-victory" : "is-external"}"><i></i><div><span>${prestigeResult.kind}</span><p>${prestigeResult.won ? `Ganaste ${prestigeResult.name}. La victoria queda registrada entre los grandes hitos de tu carrera.` : `Competiste en ${prestigeResult.name}, pero la victoria quedó pendiente.`}</p></div></article>` : ""}
-    ${summary.victory ? `<article class="is-victory"><i></i><div><span>VICTORIA</span><p>Ganaste la prueba, sumaste 2 puntos de fama y USD 25.000 a tu valor de mercado.</p></div></article>` : ""}
+    ${summary.victory ? `<article class="is-victory"><i></i><div><span>VICTORIA</span><p>Ganaste la prueba${summary.fameReward ? `, sumaste ${summary.fameReward} ${summary.fameReward === 1 ? "punto" : "puntos"} de fama` : ""} y agregaste USD 25.000 a tu valor de mercado.</p></div></article>` : ""}
     <article><i></i><div><span>TU DECISIÓN</span><p>${summary.card.title}: ${formatCardEffects(summary.card.effects)} de mejora permanente.${Object.keys(summary.card.permanentPenalties ?? {}).length ? ` Costo permanente: ${formatCardEffects(summary.card.permanentPenalties)}.` : ""}${Object.keys(summary.card.temporaryEffects).length ? ` Efecto temporal: ${formatCardEffects(summary.card.temporaryEffects)}.` : ""}</p></div></article>
     ${summary.skillCount ? `<article><i></i><div><span>TUS PRUEBAS</span><p>${skillCopy}</p></div></article>` : ""}
     <article><i></i><div><span>TU CARÁCTER</span><p>${characterCopy}</p></div></article>
     <article class="is-external"><i></i><div><span>FUERA DE TU CONTROL</span><p>${summary.externalFactor.label}</p></div></article>
-    <article class="${summary.incident || gameState.decisionOutcome.crashed ? "is-negative" : "is-positive"}"><i></i><div><span>RESULTADO DEL KART</span><p>${incidentCopy}</p></div></article>
+    <article class="${summary.incident || gameState.decisionOutcome.crashed ? "is-negative" : "is-positive"}"><i></i><div><span>RESULTADO DEL VEHÍCULO</span><p>${incidentCopy}</p></div></article>
   `;
   eventSummaryStage.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -4669,6 +5821,10 @@ function updateCareerStats() {
   careerWins.textContent = gameState.careerResults.wins;
   careerRaces.textContent = gameState.careerResults.races;
   careerTitles.textContent = gameState.careerResults.titles;
+  teammateScorePlayer.textContent = gameState.matchupScores.teammate.player;
+  teammateScoreOther.textContent = gameState.matchupScores.teammate.other;
+  rivalScorePlayer.textContent = gameState.matchupScores.rival.player;
+  rivalScoreOther.textContent = gameState.matchupScores.rival.other;
   if (gameState.contract) {
     const remaining = gameState.contract.remaining;
     const expiryYear = gameState.currentYear + Math.max(0, remaining - 1);
@@ -4682,7 +5838,7 @@ function updateCareerStats() {
   if (gameState.programId) {
     const program = developmentPrograms[gameState.programId];
     careerProgramLabel.textContent = program.name.toUpperCase();
-    careerProgramSupport.textContent = `${Math.round(program.fundingRate * 100)}% DEL ASIENTO + ${formatMoney(program.seasonGrant)} · ${program.type}`;
+    careerProgramSupport.textContent = `${Math.round(program.fundingRate * 100)}% DEL ASIENTO + ${formatMoney(program.seasonGrant)} · RED SPONSORS +${program.sponsorReach}`;
   } else {
     careerProgramLabel.textContent = "INDEPENDIENTE";
     careerProgramSupport.textContent = "FINANCIACIÓN PROPIA · LIBERTAD TOTAL";
@@ -4705,13 +5861,7 @@ function updateCareerStats() {
   const formState = gameState.form > 0 ? "POSITIVA" : gameState.form < 0 ? "NEGATIVA" : "NEUTRA";
   formLabel.textContent = `${formState} · ${gameState.form > 0 ? "+" : ""}${gameState.form}`;
   formLabel.className = gameState.form > 0 ? "is-positive" : gameState.form < 0 ? "is-negative" : "is-neutral";
-  const phase = careerPhase();
-  careerPhaseLabel.textContent = phase.label;
-  careerPhaseCopy.textContent = phase.copy;
-  careerPeakLabel.textContent = `25–${careerDeclineAge() - 1} AÑOS`;
-  careerCareLabel.textContent = gameState.physioActiveSeason === gameState.season
-    ? `KINESIOLOGÍA ACTIVA · ${careerCareProgressCopy().toUpperCase()}`
-    : `KINESIOLOGÍA · ${careerCareProgressCopy().toUpperCase()}`;
+  updateSponsorHud();
 }
 
 function populateCareerScreen() {
@@ -4867,7 +6017,7 @@ confirmCardButton.addEventListener("click", () => {
 });
 
 openStoreButton.addEventListener("click", () => {
-  storeStatus.textContent = "Elegí con cuidado: el staff se paga por temporada y el capital también define tu futuro.";
+  storeStatus.textContent = "";
   refreshStore();
   storeDialog.showModal();
 });
@@ -4878,13 +6028,41 @@ openTrainingButton.addEventListener("click", () => {
 });
 
 openProgramButton.addEventListener("click", () => {
+  if (careerDialog.open) careerDialog.close();
   renderProgramDialog();
   programDialog.showModal();
 });
 
-openCareerButton.addEventListener("click", () => {
+openSponsorsButton.addEventListener("click", () => {
+  renderSponsorHub();
+  sponsorDialog.showModal();
+});
+
+sponsorOfferList.addEventListener("click", (event) => {
+  const offerButton = event.target.closest("[data-sponsor-offer]");
+  if (offerButton) openSponsorNegotiation(offerButton.dataset.sponsorOffer);
+});
+
+sponsorNegotiationBack.addEventListener("click", () => {
+  gameState.selectedSponsorOfferId = null;
+  gameState.sponsorNegotiation = null;
+  sponsorNegotiation.hidden = true;
+  sponsorOffersSection.hidden = false;
+});
+
+sponsorBaseSlider.addEventListener("input", renderSponsorNegotiationPreview);
+sponsorDurationSlider.addEventListener("input", renderSponsorNegotiationPreview);
+acceptOriginalSponsor.addEventListener("click", acceptOriginalSponsorOffer);
+submitSponsorCounter.addEventListener("click", () => submitSponsorCounteroffer());
+
+openCareerProfileButton.addEventListener("click", () => {
   populateHistoryDialog();
   careerDialog.showModal();
+});
+
+openChampionshipButton.addEventListener("click", () => {
+  renderChampionshipWorld();
+  championshipDialog.showModal();
 });
 
 storeDialog.addEventListener("click", (event) => {
@@ -4897,8 +6075,16 @@ careerDialog.addEventListener("click", (event) => {
   if (event.target === careerDialog) careerDialog.close();
 });
 
+championshipDialog.addEventListener("click", (event) => {
+  if (event.target === championshipDialog) championshipDialog.close();
+});
+
 programDialog.addEventListener("click", (event) => {
   if (event.target === programDialog) programDialog.close();
+});
+
+sponsorDialog.addEventListener("click", (event) => {
+  if (event.target === sponsorDialog) sponsorDialog.close();
 });
 
 marketForm.addEventListener("change", updateMarketSelection);
@@ -4942,8 +6128,6 @@ startStrategyOptions.forEach((option) => {
 reactionButton.addEventListener("click", handleReactionButton);
 showSummaryButton.addEventListener("click", continueAfterSkillGame);
 brakingButton.addEventListener("click", handleBrakingButton);
-enduroStartButton.addEventListener("click", startEnduroGame);
-enduroControls.forEach((button) => button.addEventListener("click", () => chooseEnduroLane(Number(button.dataset.enduroLane))));
 simonStartButton.addEventListener("click", startSimonGame);
 simonPads.forEach((pad) => pad.addEventListener("click", () => pressSimonPad(Number(pad.dataset.simonPad))));
 memoryStartButton.addEventListener("click", startMemoryGame);
@@ -4974,13 +6158,34 @@ trainingDialog.addEventListener("click", (event) => {
 });
 
 trainingDialog.addEventListener("close", () => {
-  gameState.trainingDraft = { speed: 0, pace: 0, fitness: 0, aggression: 0, consistency: 0 };
+  gameState.trainingDraft = { ...gameState.trainingPlan };
 });
 
 document.querySelectorAll("[data-close-dialog]").forEach((button) => {
   button.addEventListener("click", () => {
     document.querySelector(`#${button.dataset.closeDialog}`).close();
   });
+});
+
+uiTourSkip.addEventListener("click", finishUiTour);
+uiTourBack.addEventListener("click", () => showUiTourStep(uiTourIndex - 1));
+uiTourNext.addEventListener("click", advanceUiTour);
+window.addEventListener("resize", positionUiTour);
+window.addEventListener("scroll", positionUiTour, true);
+document.addEventListener("keydown", (event) => {
+  if (!uiTourActive) return;
+  if (event.key === "Tab") {
+    const controls = [uiTourSkip, uiTourBack, uiTourNext].filter((button) => !button.disabled);
+    const currentIndex = controls.indexOf(document.activeElement);
+    const direction = event.shiftKey ? -1 : 1;
+    const nextIndex = (currentIndex + direction + controls.length) % controls.length;
+    event.preventDefault();
+    controls[nextIndex].focus();
+    return;
+  }
+  if (event.key === "Escape") finishUiTour();
+  if (event.key === "ArrowRight") advanceUiTour();
+  if (event.key === "ArrowLeft" && uiTourIndex > 0) showUiTourStep(uiTourIndex - 1);
 });
 
 setCountry("", false);

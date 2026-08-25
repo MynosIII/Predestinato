@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Roboto+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,900&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -246,12 +246,12 @@
           <div class="career-hud__identity">
             <div class="career-rating"><strong id="career-rating">50</strong><span>MEDIA</span></div>
             <div class="career-driver">
-              <div class="career-driver__name">
+              <button class="career-driver__name" id="open-career-profile-button" type="button" aria-label="Abrir el perfil y el historial del piloto">
                 <img id="career-flag" src="assets/flags/ar.png" alt="" />
                 <strong id="career-driver-name">PILOTO</strong>
                 <b class="career-driver__code" id="career-driver-code">PIL</b>
                 <span>· #<b id="career-number">27</b></span>
-              </div>
+              </button>
               <small id="career-subtitle">VÉRTICE KART · 2026 · 8 AÑOS</small>
               <div class="career-context"><b id="career-championship">RMC GRAND NATIONAL · MICRO MAX</b></div>
             </div>
@@ -275,71 +275,31 @@
             <div><strong><b id="stat-consistency">50</b><i id="trend-consistency">—</i></strong><span>CONSISTENCIA</span></div>
           </div>
 
-          <div class="career-trajectory" aria-label="Evolución de la carrera">
-            <div>
-              <span>FASE DE CARRERA</span>
-              <strong id="career-phase-label">INICIACIÓN</strong>
-              <small id="career-phase-copy">El crecimiento todavía es lento.</small>
-            </div>
-            <div>
-              <span>VENTANA DE PLENITUD</span>
-              <strong id="career-peak-label">25–33 AÑOS</strong>
-              <small id="career-care-label">KINESIOLOGÍA · 0 DE 3 AÑOS EXTRA</small>
-            </div>
-          </div>
-
-          <div class="career-economy">
+          <div class="career-economy" aria-label="Resumen económico">
             <div><span>VALOR DE MERCADO</span><strong id="career-value">USD 0</strong></div>
             <div><span>GANADO EN CARRERA</span><strong id="career-earned">USD 0</strong></div>
             <div><span>CAPITAL</span><strong id="career-budget">USD 355.000</strong></div>
           </div>
 
-          <div class="career-contract-strip">
-            <div>
-              <span>CONTRATO ACTUAL</span>
-              <strong id="career-contract-label">2 TEMPORADAS · VENCE EN 2027</strong>
-              <small id="career-contract-terms">COSTO POR TEMPORADA · SIN SUELDO</small>
-            </div>
-            <div>
-              <span>PROGRAMA DE DESARROLLO</span>
-              <strong id="career-program-label">INDEPENDIENTE</strong>
-              <small id="career-program-support">FINANCIACIÓN PROPIA · LIBERTAD TOTAL</small>
-            </div>
-            <div class="superlicence-status" id="superlicence-status">
-              <span>SUPERLICENCIA FIA</span>
-              <strong><b id="superlicence-points">0</b>/40 PUNTOS</strong>
-              <small id="superlicence-copy">TODAVÍA NO SUMASTE PUNTOS · VENTANA DE 3 AÑOS</small>
-              <div class="superlicence-progress" aria-hidden="true"><i id="superlicence-progress"></i></div>
-            </div>
-          </div>
-
           <div class="career-fame">
-            <div>
-              <span>FAMA <b id="fame-label">2/100</b></span>
-              <span>FORMA <strong id="form-label">NEUTRA · 0</strong></span>
+            <div class="career-fame__header">
+              <span><small>FAMA</small><b id="fame-label">2/100</b></span>
+              <span><small>FORMA</small><strong id="form-label">NEUTRA · 0</strong></span>
             </div>
             <div class="career-fame__bar"><i id="fame-progress"></i></div>
           </div>
 
-          <div class="career-matchups">
-            <div class="matchup-card">
-              <span>COMPAÑERO DE EQUIPO</span>
-              <div><b id="teammate-name">TOMÁS ACOSTA</b><strong><i id="teammate-score-player">0</i>–<i>0</i></strong></div>
-              <small id="teammate-objective">Terminá por delante en más carreras.</small>
-            </div>
-            <div class="matchup-card matchup-card--rival">
-              <span>ARCHIRRIVAL</span>
-              <div><b id="rival-name">BRUNO FERREIRA</b><strong><i id="rival-score-player">0</i>–<i>0</i></strong></div>
-              <small id="rival-objective">Superalo a lo largo de la temporada.</small>
-            </div>
-          </div>
-
           <div class="career-hud__footer">
             <div class="season-progress">
-              <div><span>PRETEMPORADA</span><b id="season-stage-label">SEMANA 1 DE 4</b></div>
+              <div><span>PRETEMPORADA</span><b id="season-stage-label">INICIO DE TEMPORADA</b></div>
               <div class="season-progress__bar"><i id="season-progress-fill"></i></div>
             </div>
             <div class="career-hud__actions">
+              <button type="button" id="open-sponsors-button" aria-label="Abrir sponsors">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4zM8 7V5h8v2M8 12h8M12 9v6" /></svg>
+                <span>SPONSORS</span>
+                <b class="hud-action-badge" id="sponsor-offer-badge" hidden>1</b>
+              </button>
               <button type="button" id="open-store-button" aria-label="Abrir tienda">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L20.5 8H6M9 20h.01M17 20h.01" /></svg>
                 <span>TIENDA</span>
@@ -348,13 +308,9 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v6M3 10v4M18 9v6M21 10v4M6 12h12" /></svg>
                 <span>ENTRENAMIENTO</span>
               </button>
-              <button type="button" id="open-program-button" aria-label="Ver contrato y objetivos del programa de desarrollo">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5M16.5 15.5l1 1 2-2" /></svg>
-                <span>OBJETIVOS</span>
-              </button>
-              <button type="button" id="open-career-button" aria-label="Ver carrera del piloto">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4" /></svg>
-                <span>VER CARRERA</span>
+              <button type="button" id="open-championship-button" aria-label="Abrir clasificaciones de campeonatos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3a4 4 0 0 1-8 0zM12 11v5M8 20h8M9 16h6M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4" /></svg>
+                <span>CAMPEONATOS</span>
               </button>
             </div>
           </div>
@@ -362,11 +318,10 @@
 
         <div class="career-event" aria-live="polite">
           <section class="event-stage" id="card-event-stage">
-            <p class="section-kicker" id="card-event-kicker">SEMANA 1 DE 4 · PRIMERA DECISIÓN</p>
+            <p class="section-kicker" id="card-event-kicker">PRETEMPORADA · PRIMERA DECISIÓN</p>
             <h2 id="career-event-title">Tu primera jornada de pruebas</h2>
             <p id="card-event-description">El equipo te entrega el kart por primera vez. Elegí una preparación para orientar tu desarrollo.</p>
 
-            <div class="decision-deck-note"><em id="decision-risk-rule">LA CONSISTENCIA REDUCE EL RIESGO DE ACCIDENTE</em></div>
             <div class="decision-grid" id="decision-grid"></div>
 
             <div class="event-action-bar">
@@ -462,23 +417,6 @@
               <div class="reaction-result" id="braking-result" hidden></div>
             </div>
 
-            <div class="skill-game-panel enduro-game" id="enduro-game-panel" hidden>
-              <div class="enduro-hud"><span>TIEMPO <b id="enduro-time">20</b></span><span>ADELANTAMIENTOS <b id="enduro-score">0/12</b></span></div>
-              <div class="enduro-road" id="enduro-road" aria-label="Pista de tres carriles">
-                <i></i><i></i><i></i>
-                <div class="enduro-rival" id="enduro-rival"><span>RIVAL</span></div>
-                <div class="enduro-player" id="enduro-player"><span>VOS</span></div>
-              </div>
-              <p class="skill-instruction" id="enduro-status">Cambiá de carril para pasar el kart que aparece adelante.</p>
-              <div class="enduro-controls">
-                <button type="button" data-enduro-lane="0">IZQUIERDA</button>
-                <button type="button" data-enduro-lane="1">CENTRO</button>
-                <button type="button" data-enduro-lane="2">DERECHA</button>
-              </div>
-              <button class="reaction-button" type="button" id="enduro-start-button">INICIAR ENDURANCE</button>
-              <div class="reaction-result" id="enduro-result" hidden></div>
-            </div>
-
             <div class="skill-game-panel simon-game" id="simon-game-panel" hidden>
               <div class="simon-board" id="simon-board" aria-label="Secuencia de señales">
                 <button type="button" data-simon-pad="0" aria-label="Señal uno"><span>1</span></button>
@@ -492,9 +430,9 @@
             </div>
 
             <div class="skill-game-panel memory-game" id="memory-game-panel" hidden>
-              <div class="memory-hud"><span>PAREJAS <b id="memory-pairs">0/6</b></span><span>INTENTOS <b id="memory-attempts">0</b></span></div>
+              <div class="memory-hud"><span>PAREJAS <b id="memory-pairs">0/6</b></span><span>ERRORES <b id="memory-attempts">0/5</b></span></div>
               <div class="memory-grid" id="memory-grid" aria-label="Memotest de piezas de carrera"></div>
-              <p class="skill-instruction" id="memory-status">Encontrá las seis parejas antes de agotar los intentos.</p>
+              <p class="skill-instruction" id="memory-status">Encontrá las seis parejas. El quinto error termina la prueba.</p>
               <button class="reaction-button" type="button" id="memory-start-button">MEZCLAR Y EMPEZAR</button>
               <div class="reaction-result" id="memory-result" hidden></div>
             </div>
@@ -508,6 +446,11 @@
               <p class="skill-instruction" id="challenge-status">Leé la consigna y comenzá cuando estés preparado.</p>
               <button class="reaction-button challenge-start" type="button" id="challenge-start-button">INICIAR PRUEBA</button>
               <div class="reaction-result" id="challenge-result" hidden></div>
+            </div>
+
+            <div class="skill-game-panel crucial-game-panel" id="crucial-game-panel" hidden>
+              <div id="crucial-game-root"></div>
+              <div class="reaction-result" id="crucial-game-result" hidden></div>
             </div>
           </section>
 
@@ -532,7 +475,7 @@
             <p id="event-summary-lead"></p>
 
             <div class="event-summary__score">
-              <span>NOTA DE LA JORNADA</span>
+              <span>RENDIMIENTO EN PISTA</span>
               <strong id="event-summary-score">0.0</strong>
             </div>
 
@@ -547,48 +490,6 @@
           </section>
         </div>
 
-        <section class="motorsport-world" aria-labelledby="motorsport-world-title">
-          <div class="motorsport-world__header">
-            <div>
-              <p class="section-kicker">EL MUNDO SIGUE GIRANDO</p>
-              <h2 id="motorsport-world-title">Campeonatos</h2>
-              <p>Seguí tu categoría y mirá qué está pasando en la ruta hacia la Fórmula 1.</p>
-            </div>
-            <div class="motorsport-world__season"><span>TEMPORADA SIMULADA</span><strong id="world-season-label">2026</strong></div>
-          </div>
-
-          <label class="championship-picker" for="championship-select">
-            <span>VER CLASIFICACIÓN</span>
-            <select id="championship-select" aria-label="Elegir campeonato"></select>
-          </label>
-
-          <div class="standings-context">
-            <div><span id="standings-category-label">TU CAMPEONATO</span><strong id="standings-championship-name">CAMPEONATO DE KARTING</strong></div>
-            <p id="standings-world-note">Las posiciones evolucionan con ciclos de rendimiento y movimientos limitados entre temporadas.</p>
-          </div>
-
-          <div class="standings-grid">
-            <section class="standings-panel" aria-labelledby="driver-standings-title">
-              <div class="standings-panel__title"><h3 id="driver-standings-title">PILOTOS</h3><span id="driver-grid-count">0 COMPETIDORES</span></div>
-              <div class="standings-table-wrap">
-                <table class="standings-table">
-                  <thead><tr><th scope="col">POS.</th><th scope="col">PILOTO</th><th scope="col">EQUIPO</th><th scope="col">PTS.</th></tr></thead>
-                  <tbody id="driver-standings-body"></tbody>
-                </table>
-              </div>
-            </section>
-            <section class="standings-panel" aria-labelledby="team-standings-title">
-              <div class="standings-panel__title"><h3 id="team-standings-title">EQUIPOS</h3><span id="team-grid-count">0 EQUIPOS</span></div>
-              <div class="standings-table-wrap">
-                <table class="standings-table">
-                  <thead><tr><th scope="col">POS.</th><th scope="col">EQUIPO</th><th scope="col">TENDENCIA</th><th scope="col">PTS.</th></tr></thead>
-                  <tbody id="team-standings-body"></tbody>
-                </table>
-              </div>
-            </section>
-          </div>
-          <p class="motorsport-world__disclaimer">UNIVERSO FICTICIO A PARTIR DE LAS PARRILLAS INICIALES DE 2026 · LOS RESULTADOS NO SON PRONÓSTICOS REALES</p>
-        </section>
       </section>
 
       <div class="race-loading" id="race-loading" role="status" aria-live="assertive" hidden>
@@ -653,7 +554,7 @@
         </button>
       </div>
       <div class="game-dialog__body">
-        <p class="training-intro">Repartí tus puntos según el piloto que querés construir. Cada punto aporta 0,2 de mejora interna; el HUD mantiene las estadísticas redondeadas. Los siete puntos equivalen a 1,4 por temporada.</p>
+        <p class="training-intro">Armá tu plan anual. Cada punto aporta 0,2 y la distribución se repite en las próximas temporadas hasta que la cambies. Si nunca elegís una, se asigna un punto a cada habilidad.</p>
         <div class="training-list" id="training-list">
           <div class="training-row" data-training-stat="speed"><span>VELOCIDAD</span><small>Acelerar, clasificar y encontrar el límite.</small><div><button type="button" data-training-action="minus" aria-label="Quitar punto de velocidad">−</button><b id="training-speed">50</b><button type="button" data-training-action="plus" aria-label="Agregar punto de velocidad">+</button></div></div>
           <div class="training-row" data-training-stat="pace"><span>RITMO</span><small>Sostener tiempos competitivos durante la carrera.</small><div><button type="button" data-training-action="minus" aria-label="Quitar punto de ritmo">−</button><b id="training-pace">50</b><button type="button" data-training-action="plus" aria-label="Agregar punto de ritmo">+</button></div></div>
@@ -666,13 +567,60 @@
       </div>
     </dialog>
 
+    <dialog class="game-dialog championship-dialog" id="championship-dialog">
+      <div class="game-dialog__header">
+        <div>
+          <p class="section-kicker">CLASIFICACIONES</p>
+          <h2 id="championship-dialog-title">CAMPEONATOS</h2>
+        </div>
+        <div class="championship-dialog__season"><span>TEMPORADA</span><strong id="world-season-label">2026</strong></div>
+        <button class="dialog-close" type="button" data-close-dialog="championship-dialog" aria-label="Cerrar campeonatos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="game-dialog__body championship-dialog__body">
+        <section class="motorsport-world" aria-labelledby="championship-dialog-title">
+          <label class="championship-picker" for="championship-select">
+            <span>VER CLASIFICACIÓN</span>
+            <select id="championship-select" aria-label="Elegir campeonato"></select>
+          </label>
+
+          <div class="standings-context">
+            <div><span id="standings-category-label">TU CAMPEONATO</span><strong id="standings-championship-name">CAMPEONATO DE KARTING</strong></div>
+            <p id="standings-world-note" hidden>Las posiciones evolucionan con ciclos de rendimiento y movimientos limitados entre temporadas.</p>
+          </div>
+
+          <div class="standings-grid">
+            <section class="standings-panel" aria-labelledby="driver-standings-title">
+              <div class="standings-panel__title"><h3 id="driver-standings-title">PILOTOS</h3><span id="driver-grid-count">0 COMPETIDORES</span></div>
+              <div class="standings-table-wrap">
+                <table class="standings-table">
+                  <thead><tr><th scope="col">POS.</th><th scope="col">PILOTO</th><th scope="col">EQUIPO</th><th scope="col">PTS.</th></tr></thead>
+                  <tbody id="driver-standings-body"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="standings-panel" aria-labelledby="team-standings-title">
+              <div class="standings-panel__title"><h3 id="team-standings-title">EQUIPOS</h3><span id="team-grid-count">0 EQUIPOS</span></div>
+              <div class="standings-table-wrap">
+                <table class="standings-table">
+                  <thead><tr><th scope="col">POS.</th><th scope="col">EQUIPO</th><th scope="col">TENDENCIA</th><th scope="col">PTS.</th></tr></thead>
+                  <tbody id="team-standings-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </dialog>
+
     <dialog class="game-dialog career-dialog" id="career-dialog">
       <div class="game-dialog__header">
         <div>
           <p class="section-kicker">HISTORIAL DEL PILOTO</p>
-          <h2>MI CARRERA</h2>
+          <h2>PERFIL DEL PILOTO</h2>
         </div>
-        <button class="dialog-close" type="button" data-close-dialog="career-dialog" aria-label="Cerrar carrera">
+        <button class="dialog-close" type="button" data-close-dialog="career-dialog" aria-label="Cerrar perfil">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
       </div>
@@ -680,6 +628,38 @@
         <img id="history-flag" src="assets/flags/ar.png" alt="" />
         <div><strong id="history-driver-name">PILOTO #27</strong><span id="history-origin">ARGENTINA</span></div>
         <b id="history-rating">50 MEDIA</b>
+      </div>
+      <div class="career-contract-strip" aria-label="Situación contractual y deportiva">
+        <div>
+          <span>CONTRATO ACTUAL</span>
+          <strong id="career-contract-label">2 TEMPORADAS · VENCE EN 2027</strong>
+          <small id="career-contract-terms">COSTO POR TEMPORADA · SIN SUELDO</small>
+        </div>
+        <div>
+          <span>PROGRAMA DE DESARROLLO</span>
+          <strong id="career-program-label">INDEPENDIENTE</strong>
+          <small id="career-program-support">FINANCIACIÓN PROPIA · LIBERTAD TOTAL</small>
+        </div>
+        <div class="superlicence-status" id="superlicence-status">
+          <span>SUPERLICENCIA FIA</span>
+          <strong><b id="superlicence-points">0</b>/40 PUNTOS</strong>
+          <small id="superlicence-copy">TODAVÍA NO SUMASTE PUNTOS · VENTANA DE 3 AÑOS</small>
+          <div class="superlicence-progress" aria-hidden="true"><i id="superlicence-progress"></i></div>
+        </div>
+      </div>
+      <button class="career-dialog__objectives-button" type="button" id="open-program-button">
+        <span><small>PROGRAMA DE DESARROLLO</small><strong>VER OBJETIVOS</strong></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+      </button>
+      <div class="career-matchups" aria-label="Comparaciones de temporada">
+        <div class="matchup-card">
+          <span>COMPAÑERO DE EQUIPO</span>
+          <div><b id="teammate-name">TOMÁS ACOSTA</b><strong><i id="teammate-score-player">0</i>–<i id="teammate-score-other">0</i></strong></div>
+        </div>
+        <div class="matchup-card matchup-card--rival">
+          <span>ARCHIRRIVAL</span>
+          <div><b id="rival-name">BRUNO FERREIRA</b><strong><i id="rival-score-player">0</i>–<i id="rival-score-other">0</i></strong></div>
+        </div>
       </div>
       <div class="career-timeline" id="career-timeline">
         <p class="career-timeline__empty">Todavía no terminaste ninguna temporada. El historial se completa cuando se publica la clasificación final.</p>
@@ -705,6 +685,72 @@
         <section>
           <div class="program-section-title"><span>RUTA DE CARRERA</span><b id="program-career-status">SIN COMPROMISO</b></div>
           <div class="objective-list" id="program-career-objectives"></div>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog class="game-dialog sponsor-dialog" id="sponsor-dialog">
+      <div class="game-dialog__header">
+        <div>
+          <p class="section-kicker">ACUERDOS COMERCIALES</p>
+          <h2>SPONSORS</h2>
+        </div>
+        <div class="sponsor-dialog__balance"><span>CAPITAL</span><strong id="sponsor-balance">USD 0</strong></div>
+        <button class="dialog-close" type="button" data-close-dialog="sponsor-dialog" aria-label="Cerrar sponsors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="game-dialog__body sponsor-dialog__body">
+        <div class="sponsor-summary-strip">
+          <div><span>CONTRATOS ACTIVOS</span><strong id="sponsor-active-count">0/2</strong></div>
+          <div><span>INGRESOS ÚLTIMA TEMPORADA</span><strong id="sponsor-last-income">USD 0</strong></div>
+          <div><span>PODER DE NEGOCIACIÓN</span><strong id="sponsor-negotiation-power">BAJO</strong></div>
+        </div>
+
+        <section class="sponsor-section" aria-labelledby="sponsor-active-title">
+          <div class="sponsor-section__heading"><div><span>TUS ACUERDOS</span><h3 id="sponsor-active-title">CONTRATOS VIGENTES</h3></div><small>SE LIQUIDAN AL FINAL DE LA TEMPORADA</small></div>
+          <div class="sponsor-active-list" id="sponsor-active-list"></div>
+        </section>
+
+        <section class="sponsor-section" id="sponsor-offers-section" aria-labelledby="sponsor-offers-title">
+          <div class="sponsor-section__heading"><div><span>PROPUESTAS RECIBIDAS</span><h3 id="sponsor-offers-title">OFERTAS DISPONIBLES</h3></div><small>COMPARÁ EL FIJO, EL OBJETIVO Y LA RETENCIÓN</small></div>
+          <div class="sponsor-offer-list" id="sponsor-offer-list"></div>
+        </section>
+
+        <section class="sponsor-negotiation" id="sponsor-negotiation" aria-labelledby="sponsor-negotiation-title" hidden>
+          <button class="sponsor-negotiation__back" type="button" id="sponsor-negotiation-back">VOLVER A LAS OFERTAS</button>
+          <div class="sponsor-negotiation__brand">
+            <span class="sponsor-monogram" id="sponsor-negotiation-monogram">SPN</span>
+            <div><span id="sponsor-negotiation-market">EMPRESA</span><h3 id="sponsor-negotiation-title">SPONSOR</h3><p id="sponsor-negotiation-description"></p></div>
+          </div>
+          <div class="sponsor-negotiation__layout">
+            <div class="sponsor-controls">
+              <label>
+                <span><b>DINERO FIJO</b><strong id="sponsor-base-output">50%</strong></span>
+                <input id="sponsor-base-slider" type="range" min="30" max="80" value="50" step="5" />
+                <small>Subir el fijo reduce el margen para bonos y puede endurecer el objetivo.</small>
+              </label>
+              <label>
+                <span><b>DURACIÓN</b><strong id="sponsor-duration-output">2 TEMPORADAS</strong></span>
+                <input id="sponsor-duration-slider" type="range" min="1" max="4" value="2" step="1" />
+                <small>Los acuerdos largos consumen más presupuesto del sponsor.</small>
+              </label>
+              <div class="sponsor-patience"><span>PACIENCIA DEL SPONSOR <b id="sponsor-attempts">0/3 INTENTOS</b></span><i><b id="sponsor-patience-fill"></b></i></div>
+            </div>
+            <aside class="sponsor-contract-preview">
+              <span>PROPUESTA ACTUAL</span>
+              <div><small>FIJO POR FECHA</small><strong id="sponsor-preview-base">USD 0</strong></div>
+              <div><small>BONO PRINCIPAL</small><strong id="sponsor-preview-bonus">USD 0</strong></div>
+              <div><small>OBJETIVO</small><strong id="sponsor-preview-objective">TERMINAR</strong></div>
+              <div><small>RETENCIÓN POR CHOQUE</small><strong id="sponsor-preview-penalty">0%</strong></div>
+              <p>Valor esperado: <b id="sponsor-preview-expected">USD 0</b></p>
+            </aside>
+          </div>
+          <p class="sponsor-negotiation__status" id="sponsor-negotiation-status" aria-live="polite">Podés aceptar la oferta original o enviar una contraoferta.</p>
+          <div class="sponsor-negotiation__actions">
+            <button type="button" id="accept-original-sponsor">ACEPTAR OFERTA ORIGINAL</button>
+            <button class="primary-button" type="button" id="submit-sponsor-counter"><span>ENVIAR CONTRAOFERTA</span></button>
+          </div>
         </section>
       </div>
     </dialog>
@@ -735,7 +781,7 @@
           <article><span>PUNTOS</span><strong id="season-results-points">0</strong></article>
         </div>
         <div class="season-results__story" id="season-results-story"></div>
-        <div class="season-results__balance"><span>BALANCE CONTRACTUAL</span><strong id="season-results-payout">USD 0</strong><small id="season-results-next-step"></small></div>
+        <div class="season-results__balance"><span>BALANCE DE LA TEMPORADA</span><strong id="season-results-payout">USD 0</strong><small id="season-results-finance-breakdown" class="season-results__finance-breakdown"></small><small id="season-results-next-step"></small></div>
         <button class="primary-button" type="button" id="season-results-continue"><span>IR A LA PRETEMPORADA SIGUIENTE</span></button>
       </div>
     </dialog>
@@ -801,8 +847,8 @@
     <dialog class="game-dialog retirement-dialog" id="retirement-dialog">
       <div class="retirement-dialog__flag">BANDERA A CUADROS</div>
       <div class="retirement-dialog__content">
-        <p class="section-kicker">FINAL DE LA CARRERA PROFESIONAL</p>
-        <h2>La última vuelta</h2>
+        <p class="section-kicker" id="career-end-kicker">FINAL DE LA CARRERA PROFESIONAL</p>
+        <h2 id="career-end-title">La última vuelta</h2>
         <p id="retirement-copy">Con 55 años llegó el momento de dejar el asiento. El automovilismo sigue generando nuevos pilotos, pero tu historia termina acá.</p>
         <div class="retirement-summary">
           <div><span>TEMPORADAS</span><strong id="retirement-seasons">32</strong></div>
@@ -815,8 +861,29 @@
       </div>
     </dialog>
 
+    <aside class="ui-tour" id="ui-tour" aria-hidden="true" hidden>
+      <div class="ui-tour__spotlight" id="ui-tour-spotlight" aria-hidden="true"></div>
+      <section class="ui-tour__panel" id="ui-tour-panel" role="dialog" aria-modal="true" aria-labelledby="ui-tour-title" aria-describedby="ui-tour-copy">
+        <div class="ui-tour__progress">
+          <span>GUÍA RÁPIDA</span>
+          <b id="ui-tour-count">1 / 11</b>
+        </div>
+        <h2 id="ui-tour-title">Tu perfil</h2>
+        <p id="ui-tour-copy">Acá ves tu media, equipo, edad y campeonato.</p>
+        <div class="ui-tour__actions">
+          <button type="button" id="ui-tour-skip">SALTAR</button>
+          <span>
+            <button type="button" id="ui-tour-back">ATRÁS</button>
+            <button type="button" id="ui-tour-next">SIGUIENTE</button>
+          </span>
+        </div>
+      </section>
+    </aside>
+
     <script src="cards.js"></script>
+    <script src="sponsors.js"></script>
     <script src="world.js"></script>
+    <script src="crucial-games.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
