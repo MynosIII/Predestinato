@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    "integer identity validation",
+    "setup route protection",
+    "reload warning",
+    "Form affects performance",
+    "training allocation and applied-value display",
+    "idempotent season closure",
+    "200 standings consistency/re-render cases",
+    "return home after retirement"
+  ],
+  "formScores": {
+    "low": 4.566666666666666,
+    "high": 5.3999999999999995
+  }
+}

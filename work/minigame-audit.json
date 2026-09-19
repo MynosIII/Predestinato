@@ -1,0 +1,414 @@
+{
+  "method": "Production handlers with fake clock; assumed input latencies, not human-subject measurements",
+  "standard": {
+    "reaction": {
+      "type": "reaction",
+      "score": 8.147058823529411,
+      "positions": 3,
+      "incident": false,
+      "label": "Reacción de 0.200 s",
+      "copy": "Reaccionaste en 0.200 segundos con una estrategia segura."
+    },
+    "braking": {
+      "type": "braking",
+      "score": 9.727956507358698,
+      "positions": 3,
+      "incident": false,
+      "label": "Frenada perfecta",
+      "copy": "Frenaste dentro de la ventana ideal, a 0.3 puntos del centro. La consistencia y la forma definieron una zona óptima de 20%."
+    },
+    "shifting": {
+      "type": "shifting",
+      "score": 9.893225616059798,
+      "positions": 4,
+      "incident": false,
+      "label": "Cambios limpios",
+      "copy": "Completaste los tres cambios con 0 errores."
+    },
+    "slipstream": {
+      "type": "slipstream",
+      "score": 9.784852480037577,
+      "positions": 3,
+      "incident": false,
+      "label": "Ataque bien lanzado",
+      "copy": "Saliste del rebufo con espacio para completar la maniobra."
+    },
+    "simon": {
+      "type": "simon",
+      "score": 10,
+      "positions": 4,
+      "incident": false,
+      "label": "Radio perfecta",
+      "copy": "Completaste 4 de 4 rondas con 0 errores."
+    },
+    "racingline": {
+      "type": "racingline",
+      "score": 10,
+      "positions": 2,
+      "incident": false,
+      "label": "Lectura perfecta",
+      "copy": "Resolviste correctamente 3 de 3 curvas."
+    },
+    "telemetry": {
+      "type": "telemetry",
+      "score": 10,
+      "positions": 2,
+      "incident": false,
+      "label": "Diagnóstico preciso",
+      "copy": "Detectaste 3 de 3 anomalías de telemetría."
+    },
+    "tires": [
+      {
+        "latencyMs": 150,
+        "rounds": 100,
+        "fullGoalWins": 100,
+        "minHeld": 8250,
+        "maxHeld": 8700
+      },
+      {
+        "latencyMs": 250,
+        "rounds": 100,
+        "fullGoalWins": 100,
+        "minHeld": 7800,
+        "maxHeld": 8100
+      },
+      {
+        "latencyMs": 350,
+        "rounds": 100,
+        "fullGoalWins": 100,
+        "minHeld": 6650,
+        "maxHeld": 7100
+      },
+      {
+        "latencyMs": 500,
+        "rounds": 100,
+        "fullGoalWins": 0,
+        "minHeld": 5050,
+        "maxHeld": 5400
+      }
+    ],
+    "memory": {
+      "policy": "Perfect recall of revealed cards, unknown cards scanned left-to-right",
+      "deals": 10000,
+      "wins": 9940,
+      "handlerResult": {
+        "type": "memory",
+        "score": 9.15,
+        "positions": 3,
+        "incident": false,
+        "label": "Box memorizado",
+        "copy": "Encontraste 6 parejas y cometiste 3 errores."
+      }
+    }
+  },
+  "crucial": {
+    "aim": [
+      {
+        "latencyMs": 250,
+        "rounds": 30,
+        "wins": 30,
+        "example": {
+          "type": "crucial-aim",
+          "completed": true,
+          "score": 9.959999999999999,
+          "positions": 4,
+          "incident": false,
+          "label": "Referencias clavadas",
+          "copy": "Acertaste 12 de 12 referencias con 0 errores."
+        }
+      },
+      {
+        "latencyMs": 500,
+        "rounds": 30,
+        "wins": 30,
+        "example": {
+          "type": "crucial-aim",
+          "completed": true,
+          "score": 9.959999999999999,
+          "positions": 4,
+          "incident": false,
+          "label": "Referencias clavadas",
+          "copy": "Acertaste 12 de 12 referencias con 0 errores."
+        }
+      }
+    ],
+    "grid": [
+      {
+        "latencyMs": 250,
+        "rounds": 30,
+        "wins": 30,
+        "example": {
+          "type": "crucial-grid",
+          "completed": true,
+          "score": 9.600000000000001,
+          "positions": 4,
+          "incident": false,
+          "label": "Tablero bajo control",
+          "copy": "Resolviste 12 de 12 comandos con 0 fallos."
+        }
+      },
+      {
+        "latencyMs": 500,
+        "rounds": 30,
+        "wins": 30,
+        "example": {
+          "type": "crucial-grid",
+          "completed": true,
+          "score": 9.600000000000001,
+          "positions": 4,
+          "incident": false,
+          "label": "Tablero bajo control",
+          "copy": "Resolviste 12 de 12 comandos con 0 fallos."
+        }
+      }
+    ],
+    "stroop": [
+      {
+        "latencyMs": 250,
+        "rounds": 30,
+        "wins": 30,
+        "example": {
+          "type": "crucial-stroop",
+          "completed": true,
+          "score": 9.8,
+          "positions": 4,
+          "incident": false,
+          "label": "Código interpretado",
+          "copy": "Interpretaste correctamente 10 de 10 señales antes de completar la secuencia."
+        }
+      },
+      {
+        "latencyMs": 500,
+        "rounds": 30,
+        "wins": 30,
+        "example": {
+          "type": "crucial-stroop",
+          "completed": true,
+          "score": 9.8,
+          "positions": 4,
+          "incident": false,
+          "label": "Código interpretado",
+          "copy": "Interpretaste correctamente 10 de 10 señales antes de completar la secuencia."
+        }
+      }
+    ],
+    "dodge": [
+      {
+        "latencyMs": 250,
+        "rounds": 30,
+        "wins": 30,
+        "example": {
+          "type": "crucial-dodge",
+          "completed": true,
+          "score": 10,
+          "positions": 4,
+          "incident": false,
+          "label": "Tráfico limpio",
+          "copy": "14 de 14 secuencias correctas y 0 errores."
+        }
+      },
+      {
+        "latencyMs": 500,
+        "rounds": 30,
+        "wins": 30,
+        "example": {
+          "type": "crucial-dodge",
+          "completed": true,
+          "score": 10,
+          "positions": 4,
+          "incident": false,
+          "label": "Tráfico limpio",
+          "copy": "14 de 14 secuencias correctas y 0 errores."
+        }
+      }
+    ],
+    "falling": [
+      {
+        "latencyMs": 250,
+        "rounds": 30,
+        "wins": 30,
+        "example": {
+          "type": "crucial-falling",
+          "completed": true,
+          "score": 10,
+          "positions": 4,
+          "incident": false,
+          "label": "Energía recuperada",
+          "copy": "14 de 14 secuencias correctas y 0 errores."
+        }
+      },
+      {
+        "latencyMs": 500,
+        "rounds": 30,
+        "wins": 30,
+        "example": {
+          "type": "crucial-falling",
+          "completed": true,
+          "score": 10,
+          "positions": 4,
+          "incident": false,
+          "label": "Energía recuperada",
+          "copy": "14 de 14 secuencias correctas y 0 errores."
+        }
+      }
+    ],
+    "enduro": [
+      {
+        "latencyMs": 250,
+        "rounds": 30,
+        "wins": 30,
+        "example": {
+          "type": "crucial-enduro",
+          "completed": true,
+          "score": 10,
+          "positions": 4,
+          "incident": false,
+          "label": "Tráfico superado",
+          "copy": "Completaste 12 de 12 adelantamientos y sufriste 0 contactos."
+        }
+      },
+      {
+        "latencyMs": 500,
+        "rounds": 30,
+        "wins": 30,
+        "example": {
+          "type": "crucial-enduro",
+          "completed": true,
+          "score": 9.98208000000009,
+          "positions": 4,
+          "incident": false,
+          "label": "Tráfico superado",
+          "copy": "Completaste 12 de 12 adelantamientos y sufriste 0 contactos."
+        }
+      }
+    ],
+    "fourline": [
+      {
+        "opponentDepth": 3,
+        "winningWitness": {
+          "winner": 1,
+          "moves": [
+            1,
+            4,
+            4,
+            5,
+            3,
+            3,
+            3,
+            6,
+            7,
+            6,
+            3,
+            3,
+            6,
+            6,
+            1,
+            5,
+            5,
+            4,
+            5,
+            5,
+            6,
+            1,
+            1,
+            1,
+            3,
+            7,
+            7,
+            5,
+            6,
+            2,
+            4,
+            4,
+            2
+          ]
+        }
+      },
+      {
+        "opponentDepth": 4,
+        "winningWitness": {
+          "winner": 1,
+          "moves": [
+            1,
+            4,
+            4,
+            4,
+            4,
+            5,
+            3,
+            6,
+            7,
+            5,
+            5,
+            6,
+            3,
+            3,
+            3,
+            5,
+            4,
+            3,
+            1,
+            4,
+            2,
+            3,
+            2
+          ]
+        }
+      },
+      {
+        "opponentDepth": 5,
+        "winningWitness": {
+          "winner": 1,
+          "moves": [
+            1,
+            4,
+            4,
+            4,
+            4,
+            5,
+            3,
+            6,
+            7,
+            6,
+            6,
+            6,
+            3,
+            5,
+            4,
+            1,
+            7,
+            7,
+            6,
+            3,
+            3,
+            3,
+            4,
+            3,
+            1,
+            1,
+            6,
+            2,
+            7,
+            1,
+            7,
+            2,
+            5,
+            5,
+            5
+          ]
+        }
+      }
+    ]
+  },
+  "regressions": {
+    "shiftingIgnoresExtraClick": true,
+    "simonLocksBetweenRounds": true,
+    "timeoutTerminates": {
+      "aim": true,
+      "grid": true,
+      "stroop": true
+    },
+    "incompletePrestigeCannotWin": true,
+    "completedPrestigeCanWin": true
+  }
+}

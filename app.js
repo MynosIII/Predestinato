@@ -763,6 +763,15 @@ const teamChampionships = {
   saharaRaid: "Dakar · Challenger"
 };
 
+function playerChampionshipName(teamId = gameState.selectedTeam, age = gameState.age) {
+  const name = teamChampionships[teamId];
+  if (teamDiscipline(teamId) !== "karting" || age < 10) return name;
+  // Game classes keep a karting career viable without retaining childhood labels.
+  const league = name.split(" · ")[0].replace("Mini-Kart", "Kart");
+  const category = age < 13 ? "Mini" : age < 16 ? "Junior" : age < 35 ? "Senior" : "Master";
+  return `${league} · ${category}`;
+}
+
 const teamNameRegions = {
   tony: ["italy"],
   kartrepublic: ["italy"],
@@ -982,12 +991,12 @@ const storeItems = [
   { id: "psychologist", category: "staff", icon: "PSI", name: "Psicólogo deportivo", description: "Te ayuda a sostener el rendimiento bajo presión y después de un error.", duration: "DURA 1 TEMPORADA", cost: 32000, effects: { consistency: 2 } },
   { id: "trainer", category: "staff", icon: "PRE", name: "Preparador físico", description: "Construye una base física para rendir parejo durante todo el año.", duration: "DURA 1 TEMPORADA", cost: 45000, effects: { fitness: 3 } },
   { id: "manager", category: "staff", icon: "REP", name: "Representante comercial", description: "Busca sponsors, mejores contratos y oportunidades en el mercado.", duration: "DURA 1 TEMPORADA", cost: 55000, valueBonus: 25000 },
-  { id: "simulator", category: "consumable", icon: "SIM", name: "Jornada de simulador", description: "Un día completo para aprender trazadas y referencias sin romper material.", duration: "1 USO", cost: 12000, effects: { speed: 1, pace: 1 } },
-  { id: "telemetry", category: "consumable", icon: "DAT", name: "Análisis de telemetría", description: "Un especialista compara tus vueltas y encuentra tiempo escondido.", duration: "1 USO", cost: 18000, effects: { pace: 2 } },
+  { id: "simulator", category: "consumable", icon: "SIM", name: "Jornada de simulador", description: "Un día completo para aprender trazadas y referencias sin romper material.", duration: "MEJORA PERMANENTE · 1 POR TEMPORADA", cost: 12000, effects: { speed: 1, pace: 1 } },
+  { id: "telemetry", category: "consumable", icon: "DAT", name: "Análisis de telemetría", description: "Un especialista compara tus vueltas y encuentra tiempo escondido.", duration: "MEJORA PERMANENTE · 1 POR TEMPORADA", cost: 18000, effects: { pace: 2 } },
   { id: "nutrition", category: "consumable", icon: "NUT", name: "Plan nutricional", description: "Mejor recuperación y energía estable durante el fin de semana.", duration: "DURA 1 TEMPORADA", cost: 8000, effects: { fitness: 1 } },
-  { id: "tyres", category: "consumable", icon: "NEU", name: "Juego extra de neumáticos", description: "Más vueltas rápidas en pruebas y menos necesidad de cuidar goma.", duration: "1 USO", cost: 15000, effects: { speed: 1 } },
-  { id: "media", category: "consumable", icon: "MED", name: "Entrenamiento de prensa", description: "Aprendés a hablar con medios y a atraer mejores patrocinadores.", duration: "DURA 1 TEMPORADA", cost: 10000, fameBonus: 1 },
-  { id: "reset", category: "consumable", icon: "MEN", name: "Sesión de enfoque mental", description: "Una preparación específica para llegar frío a una fecha decisiva.", duration: "1 USO", cost: 9000, effects: { consistency: 1 } },
+  { id: "tyres", category: "consumable", icon: "NEU", name: "Juego extra de neumáticos", description: "Más vueltas rápidas en pruebas y menos necesidad de cuidar goma.", duration: "DURA 1 TEMPORADA", cost: 15000, effects: { speed: 1 } },
+  { id: "media", category: "consumable", icon: "MED", name: "Entrenamiento de prensa", description: "Aprendés a hablar con medios y a atraer mejores patrocinadores.", duration: "FAMA +1 PERMANENTE · 1 POR TEMPORADA", cost: 10000, fameBonus: 1 },
+  { id: "reset", category: "consumable", icon: "MEN", name: "Sesión de enfoque mental", description: "Una preparación específica para llegar frío a una fecha decisiva.", duration: "DURA 1 TEMPORADA", cost: 9000, effects: { consistency: 1 } },
   { id: "watch", category: "lifestyle", icon: "REJ", name: "Reloj deportivo", description: "Un primer gusto que mejora tu ánimo y empieza a llamar la atención fuera de pista.", duration: "FORMA +1 · FAMA +1", cost: 300000, fameBonus: 1, formBonus: 1 },
   { id: "setup", category: "lifestyle", icon: "SET", name: "Simulador en casa", description: "Un espacio propio para desconectar, competir y mantenerte conectado con el ambiente.", duration: "FORMA +1 · FAMA +2", cost: 650000, fameBonus: 2, formBonus: 1 },
   { id: "car", category: "lifestyle", icon: "AUT", name: "Auto deportivo", description: "Una recompensa de piloto profesional que mejora el ánimo y multiplica tu exposición.", duration: "FORMA +2 · FAMA +4", cost: 1500000, fameBonus: 4, formBonus: 2 },
@@ -1034,6 +1043,7 @@ let uiTourIndex = 0;
 let uiTourActive = false;
 
 const gameState = {
+  careerEnded: false,
   selectedTeam: null,
   teammateName: null,
   rivalName: null,
@@ -1066,6 +1076,7 @@ const gameState = {
   careerHistory: [],
   seasonPerformance: null,
   contractSettledSeason: null,
+  finalizedSeason: null,
   lastContractPayout: 0,
   lastContractSettlement: null,
   sponsorOffers: [],
@@ -1103,6 +1114,7 @@ const gameState = {
   legendaryCardSeen: false,
   temporaryModifiers: [],
   seasonCrashRiskBonus: 0,
+  seasonStoreValueBonus: 0,
   eventStage: "cards",
   startStrategy: null,
   reactionState: "idle",
@@ -1645,6 +1657,7 @@ function resetCareerEventFlow() {
 }
 
 function selectStartingTeam(teamId) {
+  gameState.careerEnded = false;
   gameState.selectedTeam = teamId;
   const regionalRoster = buildRegionalRoster(teamId);
   gameState.teammateName = regionalRoster.teammate;
@@ -1674,6 +1687,7 @@ function selectStartingTeam(teamId) {
   gameState.careerHistory = [];
   gameState.seasonPerformance = null;
   gameState.contractSettledSeason = null;
+  gameState.finalizedSeason = null;
   gameState.lastContractPayout = 0;
   gameState.lastContractSettlement = null;
   gameState.sponsorOffers = [];
@@ -1743,6 +1757,7 @@ function selectStartingTeam(teamId) {
   gameState.physioActiveSeason = null;
   gameState.uiTourCompleted = false;
   gameState.ownedItems.clear();
+  gameState.seasonStoreValueBonus = 0;
   styleOptions.forEach((styleOption) => { styleOption.checked = false; });
   confirmCardButton.disabled = true;
   cardSelectionNote.textContent = "Esta elección es permanente para el inicio de la partida.";
@@ -1838,6 +1853,7 @@ function updateIdentityPreview() {
     currentFlag()
   );
   codeInput.removeAttribute("aria-invalid");
+  numberInput.removeAttribute("aria-invalid");
   errorMessage.textContent = "";
 }
 
@@ -1944,7 +1960,7 @@ function advanceUiTour() {
 
 function identityIsComplete() {
   const number = Number(numberInput.value);
-  return Boolean(nameInput.value.trim() && codeInput.value.length === 3 && countrySelect.value && number >= 1 && number <= 99);
+  return Boolean(nameInput.value.trim() && /^[A-Z]{3}$/.test(codeInput.value) && countrySelect.value && Number.isInteger(number) && number >= 1 && number <= 99);
 }
 
 function showTeamSelection() {
@@ -1975,6 +1991,11 @@ function showCardSelection() {
 }
 
 function route() {
+  // Setup mutates the budget, contract and stats. Never reopen it mid-career.
+  if (gameState.stats && !gameState.careerEnded && window.location.hash !== "#carrera") {
+    goTo("carrera");
+    return;
+  }
   if (window.location.hash === "#identidad") {
     showOnly(identityForm);
     window.setTimeout(() => nameInput.focus({ preventScroll: true }), 250);
@@ -2121,10 +2142,16 @@ function buyStoreItem(itemId) {
 
   gameState.budget -= item.cost;
   gameState.ownedItems.add(item.id);
+  const seasonal = item.category === "staff" || ["nutrition", "tyres", "reset"].includes(item.id);
 
   if (item.effects) {
     Object.entries(item.effects).forEach(([stat, bonus]) => {
+      const previousValue = gameState.stats[stat];
       gameState.stats[stat] = clampValue(gameState.stats[stat] + bonus, 1, 99);
+      if (seasonal) gameState.temporaryModifiers.push({
+        itemId: item.id, stat, modifier: gameState.stats[stat] - previousValue,
+        expiresAfterSeason: gameState.season
+      });
     });
   }
   if (item.careerCare) {
@@ -2134,13 +2161,16 @@ function buyStoreItem(itemId) {
     gameState.firstPhysioAge ??= gameState.age;
     gameState.physioActiveSeason = gameState.season;
   }
-  if (item.valueBonus) gameState.value += item.valueBonus;
+  if (item.valueBonus) {
+    gameState.value += item.valueBonus;
+    if (seasonal) gameState.seasonStoreValueBonus += item.valueBonus;
+  }
   if (item.fameBonus) gameState.fame = Math.min(100, gameState.fame + item.fameBonus);
   if (item.formBonus) gameState.form = clampValue(gameState.form + item.formBonus, -5, 5);
 
   storeStatus.textContent = item.careerCare
     ? `${item.name} contratado para esta temporada. Plenitud proyectada: 25–${careerPeakEndAge()}. ${careerCareProgressCopy()}.`
-    : `${item.name} se incorporó a tu carrera. Se descontaron ${formatMoney(item.cost)}.`;
+    : `${item.name} ${seasonal ? "queda activo hasta el cierre de esta temporada" : "se incorporó a tu carrera"}. Se descontaron ${formatMoney(item.cost)}.`;
   updateCareerStats();
   if (!gameState.decisionMade) {
     gameState.currentEventRisks = {};
@@ -2165,11 +2195,12 @@ function renderTraining() {
   trainingPoints.textContent = alreadyApplied ? "APLICADO" : `${remaining} ${remaining === 1 ? "PUNTO" : "PUNTOS"}`;
 
   Object.entries(gameState.trainingDraft).forEach(([stat, allocated]) => {
-    const projectedValue = gameState.stats[stat] + allocated * TRAINING_POINT_VALUE;
+    const projectedValue = gameState.stats[stat] + (alreadyApplied ? 0 : allocated * TRAINING_POINT_VALUE);
     trainingValues[stat].textContent = visibleStat(projectedValue);
     const row = trainingList.querySelector(`[data-training-stat="${stat}"]`);
     row.classList.toggle("has-points", allocated > 0);
     row.dataset.allocated = allocated;
+    row.querySelector("span").textContent = `${statLabels[stat]} · ${allocated} PT`;
     row.querySelector('[data-training-action="minus"]').disabled = alreadyApplied || allocated === 0;
     row.querySelector('[data-training-action="plus"]').disabled = alreadyApplied || remaining === 0 || projectedValue >= 99;
   });
@@ -2499,11 +2530,13 @@ function migratePlayerChampionship(series) {
 }
 
 function createPlayerChampionship() {
-  const selectedChampionship = teamChampionships[gameState.selectedTeam];
-  const sameChampionship = Object.keys(teams).filter((teamId) => teamChampionships[teamId] === selectedChampionship);
+  const selectedChampionship = playerChampionshipName();
+  const discipline = teamDiscipline(gameState.selectedTeam);
+  const sameChampionship = Object.keys(teams).filter((teamId) => playerChampionshipName(teamId) === selectedChampionship);
   const currentCareerStage = teams[gameState.selectedTeam].veteranOnly ? "veteran" : "development";
   const regionalCandidates = Object.keys(teams).filter((teamId) => (
     teams[teamId].eligibleCountries.includes(countrySelect.value)
+    && discipline === "karting" && teamDiscipline(teamId) === discipline
     && (teams[teamId].veteranOnly ? "veteran" : "development") === currentCareerStage
   ));
   const teamIds = [...new Set([gameState.selectedTeam, ...sameChampionship, ...regionalCandidates])]
@@ -2513,6 +2546,8 @@ function createPlayerChampionship() {
   const seriesTeams = teamIds.map((teamId, index) => ({
     id: teamId,
     name: teams[teamId].name,
+    discipline,
+    championship: selectedChampionship,
     strength: clampValue(teams[teamId].pace + 12, 55, 94),
     previousRank: index + 1,
     rank: index + 1,
@@ -2520,6 +2555,19 @@ function createPlayerChampionship() {
     color: worldTeamColors[index % worldTeamColors.length],
     trend: initialTeamTrend(index)
   }));
+  // A sparse contract catalogue is not a race grid. Fill the same category with
+  // fictional competitors instead of borrowing karting teams for F1, GT or rally.
+  const rivalTeams = ["Orione Racing", "Atlas Motorsport", "Horizon Competition", "Silverstone Dynamics", "Meridian Racing", "Nova Sport", "Vela Motorsport"];
+  while (seriesTeams.length < 8) {
+    const index = seriesTeams.length;
+    seriesTeams.push({
+      id: `field-${gameState.selectedTeam}-${index}`,
+      name: rivalTeams[index - 1], discipline, championship: selectedChampionship,
+      strength: clampValue(teams[gameState.selectedTeam].pace + 12 + (index - 4) * 1.5, 55, 94),
+      previousRank: index + 1, rank: index + 1, points: 0,
+      color: worldTeamColors[index % worldTeamColors.length], trend: initialTeamTrend(index)
+    });
+  }
   const playerRating = careerAverage();
   const playerTeamStrength = seriesTeams.find((team) => team.id === gameState.selectedTeam)?.strength ?? 60;
   const sameAgeGrid = teamDiscipline(gameState.selectedTeam) === "karting";
@@ -2548,7 +2596,7 @@ function createPlayerChampionship() {
       });
       const teammate = gameState.teammateName || randomRegionalName(teamNameRegions[team.id], existingNames);
       existingNames.push(teammate);
-      drivers.push({ id: `local-${slugify(teammate)}`, name: teammate, age: gameState.age, rating: peerRating(team, Math.random() * 4 - 2), teamId: team.id, points: 0, rank: 99, generated: true, joinedYear: gameState.currentYear, poorSeasons: 0, retirementAge: 22 });
+      drivers.push({ id: `local-${slugify(teammate)}`, name: teammate, age: gameState.age, rating: peerRating(team, Math.random() * 4 - 2), teamId: team.id, points: 0, rank: 99, generated: true, joinedYear: gameState.currentYear, poorSeasons: 0, retirementAge: MOTORSPORT_RETIREMENT_AGE });
       return;
     }
     for (let seat = 0; seat < 2; seat += 1) {
@@ -2557,7 +2605,7 @@ function createPlayerChampionship() {
         : randomRegionalName(teamNameRegions[team.id] ?? countryNameRegions[countrySelect.value], existingNames);
       if (name === gameState.rivalName) rivalInserted = true;
       existingNames.push(name);
-      drivers.push({ id: `local-${team.id}-${seat}-${slugify(name)}`, name, age: sameAgeGrid ? gameState.age : gameState.age + Math.floor(Math.random() * 3), rating: peerRating(team), teamId: team.id, points: 0, rank: 99, generated: true, joinedYear: gameState.currentYear, poorSeasons: 0, retirementAge: 22 });
+      drivers.push({ id: `local-${team.id}-${seat}-${slugify(name)}`, name, age: sameAgeGrid ? gameState.age : Math.min(MOTORSPORT_RETIREMENT_AGE, gameState.age + Math.floor(Math.random() * 3)), rating: peerRating(team), teamId: team.id, points: 0, rank: 99, generated: true, joinedYear: gameState.currentYear, poorSeasons: 0, retirementAge: MOTORSPORT_RETIREMENT_AGE });
     }
   });
   return {
@@ -2566,7 +2614,7 @@ function createPlayerChampionship() {
     shortName: "MI CAMPEONATO",
     ...playerChampionshipFormat(gameState.selectedTeam),
     seatsPerTeam: 2,
-    maxDriverAge: teams[gameState.selectedTeam].veteranOnly ? MOTORSPORT_RETIREMENT_AGE : 22,
+    maxDriverAge: MOTORSPORT_RETIREMENT_AGE,
     playerTeamId: gameState.selectedTeam,
     teams: seriesTeams,
     drivers,
@@ -2598,6 +2646,9 @@ function simulatePlayerSeriesStandings(series, evolveTeams = false) {
       if (index === 0) driver.wins += 1;
     });
   }
+
+  // Keep an immutable baseline so repeated HUD renders cannot redistribute wins again.
+  series.drivers.forEach((driver) => { driver.simulatedWins = driver.wins; });
 
   series.teams.forEach((team) => {
     team.points = series.drivers
@@ -2793,7 +2844,7 @@ function initializeMotorsportWorld() {
 function syncPlayerChampionship() {
   initializeMotorsportWorld();
   let series = gameState.motorsportWorld.player;
-  if (series.playerTeamId !== gameState.selectedTeam || series.name !== teamChampionships[gameState.selectedTeam]) {
+  if (series.playerTeamId !== gameState.selectedTeam || series.name !== playerChampionshipName()) {
     series = createPlayerChampionship();
     gameState.motorsportWorld.player = series;
     simulateSeriesStandings(series, false);
@@ -2808,11 +2859,32 @@ function syncPlayerChampionship() {
   if (gameState.seasonPerformance) {
     const performance = gameState.seasonPerformance;
     const pointsCap = (series.raceCount ?? 8) * (series.pointsTable?.[0] ?? 20);
+    const minimumPoints = performance.wins * (series.pointsTable?.[0] ?? 20)
+      + Math.max(0, performance.podiums - performance.wins) * (series.pointsTable?.[2] ?? 13);
     const highestRivalPoints = Math.max(0, ...series.drivers.filter((driver) => !driver.isPlayer).map((driver) => driver.points));
-    player.points = performance.titles
-      ? Math.min(pointsCap, highestRivalPoints + 1)
-      : Math.min(clampValue(performance.points, 0, pointsCap), Math.max(0, highestRivalPoints - 1));
+    player.points = Math.min(pointsCap, Math.max(minimumPoints, performance.titles
+      ? Math.max(performance.points, highestRivalPoints + 1)
+      : Math.min(clampValue(performance.points, 0, pointsCap), Math.max(0, highestRivalPoints - 1))));
     player.wins = performance.wins;
+    const rivals = series.drivers.filter((driver) => !driver.isPlayer);
+    const remainingWins = Math.max(0, (series.raceCount ?? 8) - player.wins);
+    const weight = (driver) => driver.simulatedWins ?? driver.wins ?? 0;
+    const totalWeight = rivals.reduce((total, driver) => total + weight(driver), 0);
+    const allocations = rivals.map((driver) => {
+      const quota = remainingWins * (totalWeight ? weight(driver) / totalWeight : 1 / rivals.length);
+      const maximumWins = Math.floor(driver.points / (series.pointsTable?.[0] ?? 20));
+      return { driver, maximumWins, wins: Math.min(maximumWins, Math.floor(quota)), remainder: quota - Math.floor(quota) };
+    }).sort((a, b) => b.remainder - a.remainder || b.driver.points - a.driver.points);
+    let unassigned = remainingWins - allocations.reduce((total, entry) => total + entry.wins, 0);
+    while (unassigned > 0) {
+      const eligible = allocations.filter((entry) => entry.wins < entry.maximumWins);
+      if (!eligible.length) break;
+      for (const entry of eligible) {
+        entry.wins += 1;
+        if (--unassigned === 0) break;
+      }
+    }
+    allocations.forEach((entry) => { entry.driver.wins = entry.wins; });
     const playerTeam = series.teams.find((team) => team.id === player.teamId);
     if (playerTeam) {
       const teammatePoints = series.drivers.filter((driver) => driver.teamId === player.teamId && !driver.isPlayer).reduce((total, driver) => total + driver.points, 0);
@@ -2875,26 +2947,27 @@ function renderChampionshipWorld() {
   const world = gameState.motorsportWorld;
   if (!world[gameState.selectedChampionshipId]) gameState.selectedChampionshipId = "player";
   const series = world[gameState.selectedChampionshipId];
+  const pendingResults = series.id === "player" && !gameState.seasonPerformance;
   syncSeriesTeamColors(series);
   worldSeasonLabel.textContent = gameState.currentYear;
   championshipSelect.innerHTML = worldSeriesOrder.map((seriesId) => (
     `<option value="${seriesId}"${seriesId === gameState.selectedChampionshipId ? " selected" : ""}>${seriesId === "player" ? `TU CATEGORÍA · ${world[seriesId].shortName}` : world[seriesId].name}</option>`
   )).join("");
-  standingsCategoryLabel.textContent = series.id === "player" ? "TU CAMPEONATO ACTUAL" : "PANORAMA INTERNACIONAL";
+  standingsCategoryLabel.textContent = pendingResults ? "PRETEMPORADA · SIN FECHAS DISPUTADAS" : series.id === "player" ? "CLASIFICACIÓN FINAL" : "PANORAMA INTERNACIONAL";
   standingsChampionshipName.textContent = series.name.toUpperCase();
   const latestNews = [...gameState.worldNews].reverse().find((item) => item.seriesId === series.id);
-  standingsWorldNote.textContent = latestNews?.copy ?? "Los equipos sólo pueden moverse dos posiciones por temporada y sus ciclos de rendimiento duran entre tres y cuatro años.";
+  standingsWorldNote.textContent = pendingResults ? "Las clasificaciones se publican al cerrar la temporada. Esta es la parrilla de tu categoría." : latestNews?.copy ?? "Los equipos sólo pueden moverse dos posiciones por temporada y sus ciclos de rendimiento duran entre tres y cuatro años.";
   driverGridCount.textContent = `${series.drivers.length} COMPETIDORES`;
   teamStandingsTitle.textContent = series.id === "f1" ? "CONSTRUCTORES" : "EQUIPOS";
   teamGridCount.textContent = `${series.teams.length} ${series.id === "f1" ? "CONSTRUCTORES" : "EQUIPOS"}`;
   const teamMap = new Map(series.teams.map((team) => [team.id, team]));
-  driverStandingsBody.innerHTML = [...series.drivers].sort((first, second) => first.rank - second.rank).map((driver) => {
+  driverStandingsBody.innerHTML = [...series.drivers].sort((first, second) => pendingResults ? first.name.localeCompare(second.name) : first.rank - second.rank).map((driver) => {
     const team = teamMap.get(driver.teamId);
     const newcomer = driver.joinedYear === gameState.currentYear && !driver.isPlayer ? `<small>${driver.source ? "ASCENSO" : "NUEVO"}</small>` : "";
-    return `<tr${driver.isPlayer ? ' class="is-player"' : ""}><td>${driver.rank}</td><td><span class="standings-driver"><strong>${driver.name.toUpperCase()}</strong>${newcomer}</span></td><td><span class="standings-team-name" style="--team-color:${team?.color ?? "#aaa"}"><i></i><strong>${team?.name.toUpperCase() ?? "SIN EQUIPO"}</strong></span></td><td>${driver.points}</td></tr>`;
+    return `<tr${driver.isPlayer ? ' class="is-player"' : ""}><td>${pendingResults ? "—" : driver.rank}</td><td><span class="standings-driver"><strong>${driver.name.toUpperCase()}</strong>${newcomer}</span></td><td><span class="standings-team-name" style="--team-color:${team?.color ?? "#aaa"}"><i></i><strong>${team?.name.toUpperCase() ?? "SIN EQUIPO"}</strong></span></td><td>${pendingResults ? 0 : driver.points}</td></tr>`;
   }).join("");
-  teamStandingsBody.innerHTML = [...series.teams].sort((first, second) => first.rank - second.rank).map((team) => (
-    `<tr${team.id === gameState.selectedTeam && series.id === "player" ? ' class="is-player"' : ""}><td>${team.rank}</td><td><span class="standings-team-name" style="--team-color:${team.color}"><i></i><strong>${team.name.toUpperCase()}</strong></span></td><td>${teamTrendMarkup(team)}</td><td>${team.points}</td></tr>`
+  teamStandingsBody.innerHTML = [...series.teams].sort((first, second) => pendingResults ? first.name.localeCompare(second.name) : first.rank - second.rank).map((team) => (
+    `<tr${team.id === gameState.selectedTeam && series.id === "player" ? ' class="is-player"' : ""}><td>${pendingResults ? "—" : team.rank}</td><td><span class="standings-team-name" style="--team-color:${team.color}"><i></i><strong>${team.name.toUpperCase()}</strong></span></td><td>${teamTrendMarkup(team)}</td><td>${pendingResults ? 0 : team.points}</td></tr>`
   )).join("");
 }
 
@@ -3118,7 +3191,7 @@ function recordCompletedSeason(performance) {
     age: gameState.age,
     teamId: gameState.selectedTeam,
     teamName: team.name,
-    championship: teamChampionships[gameState.selectedTeam],
+    championship: playerChampionshipName(),
     position: performance.championshipPosition,
     averageFinish: performance.averageFinish,
     races: performance.races,
@@ -3783,6 +3856,7 @@ function showPressConference(performance) {
 }
 
 function finalizeSeasonAndContinue() {
+  if (gameState.finalizedSeason === gameState.season) return;
   ensureSeasonTrainingApplied();
   const performance = simulateSeasonPerformance(buildEventSummary());
   syncPlayerChampionship();
@@ -3804,6 +3878,7 @@ function finalizeSeasonAndContinue() {
       ? "market"
       : "next-season";
   gameState.pendingPressConference = shouldSchedulePressConference(performance);
+  gameState.finalizedSeason = gameState.season;
   renderChampionshipWorld();
   showSeasonResults(performance);
 }
@@ -3884,7 +3959,7 @@ function showSeasonResults(performance) {
   const crownMilestones = gameState.lastCrownMilestones;
   const latestCrownMilestone = crownMilestones.at(-1);
   seasonResultsTitle.textContent = latestCrownMilestone?.title ?? (prestigeResult?.won ? `Ganaste ${prestigeResult.name}` : narrative.headline);
-  seasonResultsLead.textContent = `${driverSurname()} completó ${performance.races} carreras con ${team.name} en ${teamChampionships[gameState.selectedTeam]}. ${champion ? "El campeonato terminó en tus manos." : `El año terminó en la posición ${performance.championshipPosition}.`}`;
+  seasonResultsLead.textContent = `${driverSurname()} completó ${performance.races} carreras con ${team.name} en ${playerChampionshipName()}. ${champion ? "El campeonato terminó en tus manos." : `El año terminó en la posición ${performance.championshipPosition}.`}`;
   seasonResultsPosition.textContent = `P${performance.championshipPosition}`;
   seasonResultsRating.textContent = formatSingleDecimal(rating);
   seasonResultsRatingBox.dataset.tone = rating >= 8 ? "great" : rating >= 6 ? "steady" : "hard";
@@ -3910,7 +3985,7 @@ function showSeasonResults(performance) {
   const crownFacts = crownMilestones.map((milestone) => crownMilestoneMarkup(milestone)).join("");
   const superLicenceAward = gameState.lastSuperLicenceAward;
   const superLicenceFact = superLicenceAward?.points
-    ? `<article class="season-superlicence-fact"><span>SUPERLICENCIA FIA</span><strong>+${superLicenceAward.points} PUNTOS</strong><p>Tu P${superLicenceAward.position} en ${teamChampionships[gameState.selectedTeam]} deja el total válido en ${currentSuperLicencePoints()}/40.</p></article>`
+    ? `<article class="season-superlicence-fact"><span>SUPERLICENCIA FIA</span><strong>+${superLicenceAward.points} PUNTOS</strong><p>Tu P${superLicenceAward.position} en ${playerChampionshipName()} deja el total válido en ${currentSuperLicencePoints()}/40.</p></article>`
     : superLicenceAward?.seriesId
       ? `<article><span>SUPERLICENCIA FIA</span><strong>SIN PUNTOS ESTA TEMPORADA</strong><p>La posición P${superLicenceAward.position} quedó fuera de la zona que otorga puntos.</p></article>`
       : "";
@@ -3982,6 +4057,9 @@ function prepareNextSeason() {
   const completedSeasonForm = gameState.form;
   const physioWasActive = gameState.physioActiveSeason === completedSeason;
   expireSeasonalCardPenalties(completedSeason);
+  gameState.value = Math.max(0, gameState.value - gameState.seasonStoreValueBonus);
+  gameState.seasonStoreValueBonus = 0;
+  storeItems.filter((item) => item.category !== "lifestyle").forEach((item) => gameState.ownedItems.delete(item.id));
   gameState.currentYear += 1;
   gameState.age += 1;
   gameState.seasonStartStats = { ...gameState.stats };
@@ -4031,6 +4109,7 @@ function prepareNextSeason() {
   updateSeasonEventCopy();
   renderDecisionCards();
   careerSubtitle.textContent = `${teams[gameState.selectedTeam].name.toUpperCase()} · ${gameState.currentYear} · ${gameState.age} AÑOS`;
+  careerChampionship.textContent = playerChampionshipName().toUpperCase();
   updateCareerStats();
   renderChampionshipWorld();
   cardEventStage.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -4210,11 +4289,12 @@ function applyCardEffects(card) {
   });
 
   Object.entries(card.temporaryEffects).forEach(([stat, modifier]) => {
+    const previousValue = gameState.stats[stat];
     gameState.stats[stat] = clampValue(gameState.stats[stat] + modifier, 1, 99);
     gameState.temporaryModifiers.push({
       cardId: card.id,
       stat,
-      modifier,
+      modifier: gameState.stats[stat] - previousValue,
       expiresAfterSeason: gameState.season
     });
   });
@@ -4564,13 +4644,13 @@ function beginEventTransition() {
 const skillGameDefinitions = {
   reaction: { title: "Clavá la largada", lead: "Elegí cuánto arriesgar y reaccioná cuando se apaguen las cinco luces." },
   braking: { title: "Clavá la frenada", lead: "Detené el marcador dentro de la zona óptima. Cuanto más cerca del centro, más limpia será la maniobra." },
-  simon: { title: "Las señales del ingeniero", lead: "Memorizá y repetí la secuencia de cuatro señales. Cada ronda agrega una orden nueva." },
-  memory: { title: "Memoria de box", lead: "Encontrá las parejas de piezas y referencias antes de llegar a doce intentos." },
+  simon: { title: "Las señales del ingeniero", lead: "Mirá las señales numeradas y repetilas en orden. Son 4 rondas de 3 a 6 señales. Podés pensar sin límite; un error termina la prueba." },
+  memory: { title: "Memoria de box", lead: "Encontrá las 6 parejas dando vuelta dos cartas por turno. No hay reloj; el quinto error termina la prueba." },
   shifting: { title: "Cambios al corte", lead: "Encadená tres cambios dentro de la ventana verde sin castigar el motor.", panel: "challenge" },
-  racingline: { title: "La trazada ideal", lead: "Leé cada curva y elegí la línea que conserva más velocidad.", panel: "challenge" },
-  tires: { title: "Cuidar para atacar", lead: "Gestioná cinco vueltas y mantené los neumáticos dentro de su temperatura de trabajo.", panel: "challenge" },
-  slipstream: { title: "Salir del rebufo", lead: "Cargá el ataque y soltalo dentro de la ventana útil antes de tocar al rival.", panel: "challenge" },
-  telemetry: { title: "La anomalía en los datos", lead: "Encontrá la lectura distinta antes de que el ingeniero cierre el diagnóstico.", panel: "challenge" }
+  racingline: { title: "La trazada ideal", lead: "Resolvé 3 curvas sin límite de tiempo. El ápice es el punto donde más te acercás al interior de la curva; uno tardío prioriza la salida. Leé cada situación y elegí la trazada.", panel: "challenge" },
+  tires: { title: "Cuidar para atacar", lead: "Tenés 9 segundos para acumular 6 segundos entre 90° y 101°. Cada clic calienta las gomas; entre clics se enfrían. El tiempo en verde se acumula aunque salgas de la zona.", panel: "challenge" },
+  slipstream: { title: "Salir del rebufo", lead: "Iniciá el marcador y hacé otro clic en LANZAR ATAQUE cuando esté en la zona verde. Cuanto más cerca del centro, mejor. Podés esperar otra pasada.", panel: "challenge" },
+  telemetry: { title: "La anomalía en los datos", lead: "Elegí el número que más se aleja de los demás en cada uno de los 3 paneles. No hay límite de tiempo.", panel: "challenge" }
 };
 
 const prestigeEventTemplates = {
@@ -4871,7 +4951,7 @@ function activateSkillGame(preferredGameIds = null, prestigeEvent = null) {
   prestigeEventBanner.hidden = !prestigeEvent;
   if (prestigeEvent) {
     prestigeEventName.textContent = prestigeEvent.name;
-    prestigeEventCopy.textContent = `${prestigeEvent.kind}. Ganar esta prueba quedará destacado en tu historial.`;
+    prestigeEventCopy.textContent = `${prestigeEvent.kind}. Para ganar, completá el objetivo del desafío con nota mínima de 7,5, sin perder posiciones ni sufrir un incidente.`;
   }
   const activePanel = isCrucialGameId(gameId)
     ? crucialGamePanel
@@ -5001,7 +5081,7 @@ function currentSeasonInteraction() {
 function decorateSkillResult(result) {
   if (currentSeasonInteraction()?.type !== "special" || !gameState.currentPrestigeEvent) return result;
   const event = gameState.currentPrestigeEvent;
-  const won = result.score >= 7.5 && result.positions >= 0 && !result.incident;
+  const won = result.completed !== false && result.score >= 7.5 && result.positions >= 0 && !result.incident;
   const fameReward = won ? 6 : 1;
   const valueReward = won ? (["monaco", "lemans", "indy500"].includes(event.id) ? 150000 : 100000) : 0;
   gameState.fame = clampValue(gameState.fame + fameReward, 0, 100);
@@ -5262,6 +5342,8 @@ function pressSimonPad(index) {
   }
   state.inputIndex += 1;
   if (state.inputIndex < state.sequence.length) return;
+  state.accepting = false;
+  simonPads.forEach((item) => { item.disabled = true; });
   state.round += 1;
   if (state.round >= 4) {
     finishSimonGame(true);
@@ -5360,7 +5442,7 @@ const challengeGameConfigs = {
   shifting: { category: "CAJA DE CAMBIOS", accent: "#f2b632", counter: "0/3 CAMBIOS", status: "Clavá tres cambios dentro de la franja verde.", start: "ENCENDER EL MOTOR" },
   racingline: { category: "LECTURA DE PISTA", accent: "#9b72e8", counter: "0/3 CURVAS", status: "Cada curva pide una solución distinta. Elegí la trazada correcta.", start: "ABRIR LA VUELTA" },
   tires: { category: "GESTIÓN DE NEUMÁTICOS", accent: "#42c66a", counter: "0,0/6,0 S", status: "Hacé clic para generar temperatura y sostenela entre 90° y 101°.", start: "EMPEZAR STINT" },
-  slipstream: { category: "ATAQUE EN REBUFO", accent: "#e10600", counter: "UN INTENTO", status: "Cargá el ataque y soltalo dentro de la ventana verde.", start: "CARGAR ATAQUE" },
+  slipstream: { category: "ATAQUE EN REBUFO", accent: "#e10600", counter: "UN INTENTO", status: "Hacé clic en LANZAR ATAQUE cuando el marcador esté en la ventana verde.", start: "CARGAR ATAQUE" },
   telemetry: { category: "ANÁLISIS DE DATOS", accent: "#49b7d9", counter: "0/3 PANELES", status: "Encontrá la lectura que no coincide con las demás.", start: "ABRIR TELEMETRÍA" }
 };
 
@@ -5394,14 +5476,16 @@ function startChallengeTimingRound() {
   const state = gameState.challengeState;
   clearReactionSequence();
   state.running = true;
+  state.waiting = false;
+  challengeStartButton.disabled = false;
   state.cursor = 2;
   state.direction = 1;
   state.targetWidth = state.gameId === "shifting" ? clampValue(14 + gameState.stats.consistency * 0.1, 15, 24) : clampValue(13 + gameState.stats.pace * 0.11, 15, 25);
   state.targetStart = Math.min(96 - state.targetWidth, state.gameId === "shifting" ? 62 + Math.random() * 12 : 70 + Math.random() * 7);
   challengeArena.innerHTML = challengeMeterMarkup(state.targetStart, state.targetWidth, state.cursor, state.gameId === "shifting" ? "BAJAS RPM" : "SIN IMPULSO", state.gameId === "shifting" ? "CORTE" : "CONTACTO");
   challengeStartButton.className = "reaction-button challenge-start is-running";
-  challengeStartButton.textContent = state.gameId === "shifting" ? "CAMBIAR" : "SOLTAR ATAQUE";
-  challengeStatus.textContent = state.gameId === "shifting" ? "CAMBIÁ DENTRO DE LA ZONA VERDE" : "SOLTÁ EL REBUFO DENTRO DE LA ZONA VERDE";
+  challengeStartButton.textContent = state.gameId === "shifting" ? "CAMBIAR" : "LANZAR ATAQUE";
+  challengeStatus.textContent = state.gameId === "shifting" ? "CAMBIÁ DENTRO DE LA ZONA VERDE" : "HACÉ CLIC EN LANZAR ATAQUE DENTRO DE LA ZONA VERDE";
   const cursor = challengeArena.querySelector("[data-challenge-cursor]");
   const intervalDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 80 : 16;
   const step = (0.9 + gameState.stats.speed * 0.005) * (intervalDelay / 16);
@@ -5447,6 +5531,8 @@ function stopChallengeTimingRound() {
     return;
   }
   challengeStatus.textContent = inside ? "CAMBIO LIMPIO · PREPARÁ EL SIGUIENTE" : "FUERA DE RÉGIMEN · TODAVÍA QUEDAN CAMBIOS";
+  state.waiting = true;
+  challengeStartButton.disabled = true;
   const nextTimer = window.setTimeout(startChallengeTimingRound, 650);
   reactionTimers.push(nextTimer);
 }
@@ -5477,7 +5563,7 @@ function renderTireChallenge() {
   const progress = clampValue((state.temperature - 65) / 60 * 100, 0, 100);
   const heldSeconds = state.heldMs / 1000;
   challengeCounter.textContent = `${heldSeconds.toFixed(1).replace(".", ",")}/6,0 S`;
-  challengeArena.innerHTML = `<div class="tire-control"><div class="challenge-readout"><span>TEMPERATURA ACTUAL</span><strong class="challenge-temperature" data-tire-temperature>${Math.round(state.temperature)}°</strong><small>Sostené la goma en la franja verde durante 6 segundos</small></div><div class="tire-temperature-meter"><span aria-hidden="true"></span><i data-tire-marker style="left:${progress}%"></i></div><div class="tire-hold-progress"><i data-tire-hold style="width:${clampValue(state.heldMs / tireChallengeRules.holdTargetMs * 100, 0, 100)}%"></i></div><button class="challenge-choice tire-heat-button" type="button" data-challenge-action="tires" data-value="heat">CALENTAR NEUMÁTICOS</button><p>La temperatura cae rápido. Dosificá cada clic y evitá superar los 101°.</p></div>`;
+  challengeArena.innerHTML = `<div class="tire-control"><div class="challenge-readout"><span>TEMPERATURA ACTUAL</span><strong class="challenge-temperature" data-tire-temperature>${Math.round(state.temperature)}°</strong><small>Acumulá 6 segundos en verde · quedan <b data-tire-remaining>9,0</b> s</small></div><div class="tire-temperature-meter"><span aria-hidden="true"></span><i data-tire-marker style="left:${progress}%"></i></div><div class="tire-hold-progress"><i data-tire-hold style="width:${clampValue(state.heldMs / tireChallengeRules.holdTargetMs * 100, 0, 100)}%"></i></div><button class="challenge-choice tire-heat-button" type="button" data-challenge-action="tires" data-value="heat">CALENTAR NEUMÁTICOS</button><p>Cada clic suma entre 10° y 11,4°. Una vez en verde, esperá a rondar los 92° para volver a calentar.</p></div>`;
 }
 
 function tireControlOutcome(heldMs, durationMs = tireChallengeRules.durationMs) {
@@ -5495,6 +5581,8 @@ function updateTireControlDisplay() {
   const temperature = challengeArena.querySelector("[data-tire-temperature]");
   const marker = challengeArena.querySelector("[data-tire-marker]");
   const hold = challengeArena.querySelector("[data-tire-hold]");
+  const remaining = challengeArena.querySelector("[data-tire-remaining]");
+  if (remaining) remaining.textContent = (Math.max(0, tireChallengeRules.durationMs - state.elapsedMs) / 1000).toFixed(1).replace(".", ",");
   if (temperature) temperature.textContent = `${Math.round(state.temperature)}°`;
   if (marker) marker.style.left = `${clampValue((state.temperature - 65) / 60 * 100, 0, 100)}%`;
   if (hold) hold.style.width = `${clampValue(state.heldMs / tireChallengeRules.holdTargetMs * 100, 0, 100)}%`;
@@ -5534,7 +5622,7 @@ function renderTelemetryChallenge() {
 
 function startChallengeGame() {
   const state = gameState.challengeState;
-  if (!state || state.running || state.completed) return;
+  if (!state || state.running || state.waiting || state.completed) return;
   if (state.gameId === "shifting") {
     Object.assign(state, { round: 0, totalAccuracy: 0, misses: 0 });
     startChallengeTimingRound();
@@ -5683,12 +5771,13 @@ function buildEventSummary() {
   } : { type: "none", score: 5, positions: 0, incident: false, label: "Sin prueba de pista", copy: "Esta temporada tuvo un único momento fuera de pista." };
   const discipline = teamDiscipline(gameState.selectedTeam);
   const externalFactor = randomItem(externalTrackFactors[discipline] ?? externalTrackFactors.formula);
-  const averageStat = Object.values(gameState.stats).reduce((total, value) => total + value, 0) / 5;
-  const startPosition = projectedEventStartPosition(team, gameState.stats, discipline, gameState.age);
+  const effectiveStats = Object.fromEntries(Object.entries(gameState.stats).map(([stat, value]) => [stat, clampValue(value + gameState.form, 1, 99)]));
+  const averageStat = Object.values(effectiveStats).reduce((total, value) => total + value, 0) / 5;
+  const startPosition = projectedEventStartPosition(team, effectiveStats, discipline, gameState.age);
   const gained = skillPositionGain(skill, discipline, gameState.age);
   const finishPosition = clampValue(startPosition - gained - externalFactor.positions, 1, 12);
   const incidentChance = (completedSkills.some((item) => item.type === "reaction") && gameState.startStrategy === "attack" ? 0.14 : 0.04)
-    + (100 - gameState.stats.consistency) * 0.001
+    + (100 - effectiveStats.consistency) * 0.001
     + gameState.seasonCrashRiskBonus / 100;
   const incident = skill.incident || Math.random() < incidentChance;
   const victory = finishPosition === 1 && !incident;
@@ -5719,7 +5808,7 @@ function buildEventSummary() {
   }
 
   const headline = victory
-    ? "La primera victoria se festeja con champán"
+    ? "Una victoria para festejar con el equipo"
     : skill.incident
     ? "Te ganó la ansiedad"
     : score >= 8
@@ -5751,7 +5840,7 @@ function showEventSummary() {
   seasonProgressFill.style.width = "88%";
   eventSummaryTitle.textContent = eventCrownMilestone?.title ?? (prestigeResult?.won ? `${prestigeResult.name}: una victoria para la historia` : summary.headline);
   eventSummaryLead.textContent = eventCrownMilestone?.copy ?? (summary.victory
-    ? `${driverSurname()} ganó la prueba y sube por primera vez a lo más alto. La celebración es del equipo; la nota sigue considerando todo el fin de semana.`
+    ? `${driverSurname()} ganó la prueba y sube a lo más alto. La celebración es del equipo; la nota sigue considerando todo el fin de semana.`
     : `${driverSurname()} cerró la jornada desde el puesto ${summary.finishPosition}. La nota combina los momentos de la temporada y lo que ocurrió fuera de tu control.`);
   eventSummaryScore.textContent = summary.score.toFixed(1);
   eventSummaryMoney.classList.toggle("is-negative", summary.totalCost > 0);
@@ -5760,13 +5849,13 @@ function showEventSummary() {
     ? `USD -${new Intl.NumberFormat("es-AR").format(summary.totalCost)} EN REPARACIONES`
     : "SIN GASTOS EXTRAORDINARIOS";
 
-  const skillCopy = `${summary.skill.label}: ${summary.skill.copy} El efecto de pista fue ${summary.gained >= 0 ? `ganar ${summary.gained}` : `perder ${Math.abs(summary.gained)}`} ${Math.abs(summary.gained) === 1 ? "posición" : "posiciones"}.`;
+  const skillCopy = `${summary.skill.copy} El efecto de pista fue ${summary.gained >= 0 ? `ganar ${summary.gained}` : `perder ${Math.abs(summary.gained)}`} ${Math.abs(summary.gained) === 1 ? "posición" : "posiciones"}.`;
   const damageNotes = [];
   if (gameState.decisionOutcome.crashed) {
     damageNotes.push(`La primera prueba terminó con un golpe de ${formatMoney(gameState.decisionOutcome.damageCost)}.`);
   }
   if (summary.incident) {
-    damageNotes.push(`En la largada hubo un toque menor de ${formatMoney(summary.incidentCost)}.`);
+    damageNotes.push(`Durante la actividad en pista hubo un incidente de ${formatMoney(summary.incidentCost)}.`);
   }
   const incidentCopy = damageNotes.length
     ? damageNotes.join(" ")
@@ -5806,11 +5895,12 @@ function updateCareerStats() {
     statElements[stat].textContent = displayedValue;
     statElements[stat].title = `Base ${visibleStat(gameState.stats[stat])} · Forma ${gameState.form >= 0 ? "+" : ""}${gameState.form}`;
     const seasonStartValue = gameState.seasonStartStats?.[stat] ?? gameState.stats[stat];
-    const seasonalDelta = visibleStat(gameState.stats[stat]) - visibleStat(seasonStartValue);
+    const temporaryDelta = gameState.temporaryModifiers.filter((modifier) => modifier.stat === stat).reduce((total, modifier) => total + modifier.modifier, 0);
+    const seasonalDelta = visibleStat(gameState.stats[stat] - temporaryDelta) - visibleStat(seasonStartValue);
     const trendElement = statTrendElements[stat];
     trendElement.textContent = seasonalDelta > 0 ? `▲ +${seasonalDelta}` : seasonalDelta < 0 ? `▼ ${seasonalDelta}` : "—";
     trendElement.className = seasonalDelta > 0 ? "is-up" : seasonalDelta < 0 ? "is-down" : "is-flat";
-    trendElement.title = `Variación permanente en ${gameState.currentYear}: ${seasonalDelta > 0 ? "+" : ""}${seasonalDelta}. La Forma temporal no se incluye.`;
+    trendElement.title = `Variación permanente en ${gameState.currentYear}: ${seasonalDelta > 0 ? "+" : ""}${seasonalDelta}. No incluye Forma ni efectos temporales.`;
   });
 
   const values = Object.values(effectiveStats);
@@ -5878,7 +5968,7 @@ function populateCareerScreen() {
   careerNumber.textContent = numberInput.value;
   careerFlag.src = currentFlag();
   careerSubtitle.textContent = `${team.name.toUpperCase()} · ${gameState.currentYear} · ${gameState.age} AÑOS`;
-  careerChampionship.textContent = teamChampionships[gameState.selectedTeam].toUpperCase();
+  careerChampionship.textContent = playerChampionshipName().toUpperCase();
   careerTeamLogo.hidden = !team.logo;
   careerTeamWordmark.hidden = Boolean(team.logo);
   if (team.logo) {
@@ -5898,6 +5988,11 @@ identityBackButton.addEventListener("click", () => goTo(""));
 teamBackButton.addEventListener("click", () => goTo("identidad"));
 cardBackButton.addEventListener("click", () => goTo("equipos"));
 window.addEventListener("hashchange", route);
+window.addEventListener("beforeunload", (event) => {
+  if (!gameState.stats || gameState.careerEnded) return;
+  event.preventDefault();
+  event.returnValue = "";
+});
 
 countryTrigger.addEventListener("click", () => {
   setCountryMenu(countryMenu.hidden);
@@ -5987,8 +6082,9 @@ identityForm.addEventListener("submit", (event) => {
     return;
   }
 
-  if (number < 1 || number > 99) {
-    errorMessage.textContent = "El dorsal tiene que estar entre 1 y 99.";
+  if (!Number.isInteger(number) || number < 1 || number > 99) {
+    errorMessage.textContent = "El dorsal tiene que ser un número entero entre 1 y 99.";
+    numberInput.setAttribute("aria-invalid", "true");
     numberInput.focus();
     return;
   }
@@ -6096,6 +6192,7 @@ transferDialog.addEventListener("cancel", (event) => event.preventDefault());
 retirementDialog.addEventListener("cancel", (event) => event.preventDefault());
 retirementFinishButton.addEventListener("click", () => {
   retirementDialog.close();
+  gameState.careerEnded = true;
   goTo("");
 });
 

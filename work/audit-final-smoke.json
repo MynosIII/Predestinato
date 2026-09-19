@@ -1,0 +1,962 @@
+{
+  "startYears": 2,
+  "startAnnualCost": 145000,
+  "payout": -80400,
+  "contractSettlement": {
+    "salary": 0,
+    "winBonuses": 27000,
+    "podiumBonuses": 18000,
+    "pointBonuses": 19600,
+    "performanceBonuses": 64600,
+    "grant": 0,
+    "programPerformanceGrant": 0,
+    "fundingRate": 0,
+    "seatCost": 145000,
+    "grossIncome": 64600,
+    "net": -80400
+  },
+  "performance": {
+    "races": 8,
+    "wins": 3,
+    "podiums": 6,
+    "points": 140,
+    "titles": 1,
+    "score": 9.7,
+    "averageFinish": 1.8,
+    "championshipPosition": 1,
+    "incident": false
+  },
+  "strongFirstYear": {
+    "races": 8,
+    "wins": 3,
+    "podiums": 5,
+    "points": 122,
+    "titles": 0,
+    "score": 8.8,
+    "averageFinish": 2.3,
+    "championshipPosition": 2,
+    "incident": false
+  },
+  "strongSecondYear": {
+    "races": 8,
+    "wins": 2,
+    "podiums": 4,
+    "points": 113,
+    "titles": 1,
+    "score": 8.2,
+    "averageFinish": 2.7,
+    "championshipPosition": 1,
+    "incident": false
+  },
+  "ageEightCardsAreAppropriate": true,
+  "maximumLegendaryChance": 0.003,
+  "forcedLegendaryAppearsOnce": true,
+  "normalFocusIsSemantic": true,
+  "rareFocusIsSemantic": true,
+  "ageTenDecisionIds": [
+    "repair-fund",
+    "teammate-data",
+    "unsafe-setup",
+    "engineer-board",
+    "school-week",
+    "family-extra-race",
+    "rain-practice"
+  ],
+  "ageTenPublicEventsAreBlocked": true,
+  "ageTenHasEnoughDecisions": true,
+  "ageTenVictoryHasNoFame": true,
+  "ageTenPressIsBlocked": true,
+  "kartingPeersMatchPlayerAge": true,
+  "kartingPeerRatingGap": 6,
+  "kartingDriverPointsStayUnderCap": true,
+  "kartingTeamPointsStayUnderCap": true,
+  "kartingRaceWinsAreCoherent": true,
+  "legacyKartingDetected": true,
+  "legacyKartingMigrated": true,
+  "competitiveKartingRank": 3,
+  "competitiveKartingIsNotLast": true,
+  "historyCount": 1,
+  "historyEntry": {
+    "season": 1,
+    "year": 2026,
+    "age": 8,
+    "teamId": "solgat",
+    "teamName": "Solgat Motorsport",
+    "championship": "Deutsche Mini-Kart-Meisterschaft",
+    "position": 1,
+    "averageFinish": 1.8,
+    "races": 8,
+    "wins": 3,
+    "podiums": 6,
+    "points": 140,
+    "titles": 1,
+    "rating": 52,
+    "earned": 64600,
+    "balance": -80400,
+    "prestige": null,
+    "crownMilestones": [],
+    "matchups": null,
+    "superLicencePoints": 0
+  },
+  "careerHistoryMarkup": "\n    <article class=\"career-timeline__entry career-timeline__entry--active\">\n      <div><strong>2026</strong><span>8 AÑOS</span></div>\n      <i aria-hidden=\"true\"></i>\n      <section>\n        <small>CAMPEÓN · TEMPORADA 1 · P1 FINAL</small>\n        <h3>SOLGAT MOTORSPORT</h3>\n        <p>Deutsche Mini-Kart-Meisterschaft</p>\n        \n        \n        \n        <div class=\"season-result-grid\">\n          <span><small>POS. FINAL</small><b>P1</b></span>\n          <span><small>POS. MEDIA</small><b>1,8</b></span>\n          <span><small>CARRERAS</small><b>8</b></span>\n          <span><small>VICTORIAS</small><b>3</b></span>\n          <span><small>PODIOS</small><b>6</b></span>\n          <span><small>PUNTOS</small><b>140</b></span>\n        </div>\n      </section>\n    </article>\n  ",
+  "trainedInternalSpeed": 51.4,
+  "trainedVisibleSpeed": 51,
+  "defaultTrainingAppliedOnce": true,
+  "savedTrainingRepeated": true,
+  "offerCount": 3,
+  "durations": [
+    3,
+    1,
+    2
+  ],
+  "programCount": 3,
+  "hasRealProgramOffer": true,
+  "objectives": 3,
+  "storyDecisionCount": 13,
+  "storyOptionsAreTernary": true,
+  "sponsorAppearanceIsBalanced": true,
+  "storeArtComplete": true,
+  "tourStepCount": 11,
+  "tourStartsOnFirstEntry": true,
+  "tourDoesNotRepeat": true,
+  "skillGameIds": [
+    "reaction",
+    "braking",
+    "simon",
+    "memory",
+    "shifting",
+    "racingline",
+    "tires",
+    "slipstream",
+    "telemetry",
+    "crucial-aim",
+    "crucial-grid",
+    "crucial-stroop"
+  ],
+  "crucialGameIds": [
+    "crucial-enduro",
+    "crucial-aim",
+    "crucial-dodge",
+    "crucial-falling",
+    "crucial-fourline",
+    "crucial-grid",
+    "crucial-stroop"
+  ],
+  "crucialVehicles": {
+    "kart": "kart",
+    "f1": "f1",
+    "indy": "indy",
+    "prototype": "prototype"
+  },
+  "crucialTracks": {
+    "monaco": {
+      "id": "monaco",
+      "label": "CIRCUITO DE MÓNACO",
+      "path": "M118.34 246.687c-5.14.774-6.994 2.392-9.853 7.317-4.586 7.898-9.192 18.211-11.413 27.357-2.486 10.243-2.829 25.557-1.95 39.458.445 7.034 2.23 10.04 8.243 12.045 7.17 2.387 8.339 2.488 9.949 9.801 1.61 7.319 6.389 33.36 8.047 42.434 1.188 6.495 2.042 8.91-3.805 11.704-6.436 3.07-7.9 3.95-6.729 9.07 1.17 5.12 6.805 23.714 11.023 30.435 11.51 18.336 19.262 23.945 27.311 26.726 5.165 1.784 11.935 2.284 13.315 7.946 1.317 5.416 1.181 7.937-2.341 9.074-13.167 4.244-26.043 5.56-38.334 5.268-4.24-.102-4.829-.294-4.245-5.56.442-3.967.44-9.514-3.803-14.047-3.322-3.553-10.24-13.756-16.093-28.531-9.486-23.955-16.97-48.602-19.168-60.132-2.924-15.363-5.422-36.152-6.435-49.746-1.903-25.458-.928-45.988 3.217-55.89 5.267-12.585 6.437-17.12 5.999-21.07-.878-7.9-.355-10.97 4.242-12.437 14.192-4.535 27.36-4.242 37.456-5.852 10.094-1.609 27.134-4.495 33.651-6.439 8.34-2.486 23.423-7.227 36.577-9.363 11.704-1.903 21.801-3.073 32.774-8.34 6.195-2.974 21.8-11.119 28.384-13.169 6.585-2.046 18.713-4.606 25.75-6.143 8.048-1.759 17.221-3.118 23.994-4.534 9.32-1.953 25.118-13.113 27.46-27.898 2.535-15.996-2.563-24.582-12.876-33.749-7.022-6.243-11.658-11.657-12.68-15.461-1.987-7.38.472-12.368 3.803-16.97 4.974-6.877 50.625-68.034 53.99-72.277 3.366-4.244 6.436-3.658 9.95-.88 3.509 2.783 7.415 5.432 7.023 10.39-.438 5.56-.515 9.95 1.757 13.607 2.632 4.244 3.365 5.121 6.585 9.51 2.136 2.914 3.949 5.707 5.121 9.51 1.097 3.565 6.103 5.143 8.922 2.633 2.632-2.341 3.073-6.585-.876-9.51-1.636-1.211-3.58-2.506-5.269-5.12-2.926-4.537-5.415-7.9-7.168-10.681-1.389-2.204-3.13-11.026 2.778-12.73 8.632-2.487 19.607-5.853 25.31-7.608 2.719-.835 11.123-.146 11.123 8.34 0 8.485-.294 17.848-1.17 25.896-.394 3.597-3.482 47.7-22.192 77.593-23.132 36.952-62.28 63.471-70.912 68.28-19.604 10.923-39.682 17.952-46.525 19.703-12.584 3.218-28.287 4.485-42.725 6.437-3.529.476-5.299 3.87-5.074 5.463.586 4.098-.946 5.21-4.484 5.852-8.585 1.563-10.73 2.731-12.486-.388-1.8-3.2-3.085-2.424-7.805-1.759-15.215 2.147-86.663 12.827-97.344 14.435z",
+      "surface": "street"
+    },
+    "indy": {
+      "id": "oval",
+      "label": "INDIANAPOLIS MOTOR SPEEDWAY · ÓVALO",
+      "path": "M134.043 103.495c-.5-55.97 38.307-86.52 75.633-87.39C244.26 15.298 258.888 15 284.058 15c32.812 0 76.01 28.08 76.887 83.586.688 43.635 4.257 245.788 5.008 300.47.637 46.392-34.937 81.376-67.62 83.463-28.792 1.839-62.36 2.641-84.4 2.454-28.801-.244-75.384-24.793-75.884-82.972-.337-39.29-3.645-258.249-4.006-298.506z",
+      "surface": "oval"
+    }
+  },
+  "fourLineCenterOpening": 3,
+  "fourLineWinningMove": 3,
+  "fourLineBlockingMove": 3,
+  "fourLineDifficulty": {
+    "rookie": 3,
+    "established": 4,
+    "elite": 5
+  },
+  "allPrestigeGamesExist": true,
+  "firstF1Event": {
+    "id": "f1-debut",
+    "name": "Tu debut en Fórmula 1",
+    "kind": "PRIMER GRAN PREMIO",
+    "games": [
+      "crucial-enduro"
+    ],
+    "copy": "Llegaste a la máxima categoría. El tráfico, el ritmo y cada metro de pista importan como nunca antes."
+  },
+  "titleDeciderEvent": {
+    "id": "title-decider-2029",
+    "name": "La carrera que decide el campeonato",
+    "kind": "DEFINICIÓN DEL TÍTULO",
+    "games": [
+      "crucial-fourline"
+    ],
+    "copy": "Todo el año desemboca en esta fecha. Una decisión limpia puede cambiar el destino del campeonato."
+  },
+  "rareTitleEnduro": {
+    "id": "title-decider-2029",
+    "name": "La carrera que decide el campeonato",
+    "kind": "DEFINICIÓN DEL TÍTULO",
+    "games": [
+      "crucial-enduro"
+    ],
+    "copy": "Todo el año desemboca en esta fecha. Una decisión limpia puede cambiar el destino del campeonato."
+  },
+  "strongCrucialEnduro": {
+    "type": "crucial-enduro",
+    "completed": true,
+    "score": 9.24,
+    "positions": 4,
+    "incident": false,
+    "label": "Tráfico superado",
+    "copy": "Completaste 12 de 12 adelantamientos y sufriste 0 contactos."
+  },
+  "damagedCrucialEnduro": {
+    "type": "crucial-enduro",
+    "completed": false,
+    "score": 2,
+    "positions": -2,
+    "incident": true,
+    "label": "El auto no llegó",
+    "copy": "Completaste 3 de 12 adelantamientos y sufriste 3 contactos."
+  },
+  "challengeGameCount": 5,
+  "interactionCounts": {
+    "season1": 1,
+    "season2": 2,
+    "season3": 2,
+    "season6Low": 2,
+    "season6High": 3
+  },
+  "perfectFirstSeasonCanWin": true,
+  "lateInteractionPlan": [
+    {
+      "type": "skill"
+    },
+    {
+      "type": "story"
+    },
+    {
+      "type": "story"
+    }
+  ],
+  "firstSkillCycle": [
+    "telemetry",
+    "crucial-grid",
+    "memory",
+    "crucial-aim",
+    "reaction",
+    "shifting",
+    "slipstream",
+    "crucial-stroop",
+    "simon",
+    "racingline",
+    "tires",
+    "braking"
+  ],
+  "noImmediateSkillRepeat": true,
+  "challengePlaythroughs": {
+    "racingline": "racingline",
+    "tires": "tires",
+    "telemetry": "telemetry",
+    "slipstream": "slipstream",
+    "shifting": "shifting"
+  },
+  "narrowBrakingZone": 14.3,
+  "wideBrakingZone": 28.1,
+  "perfectBrakingOutcome": {
+    "inside": true,
+    "near": true,
+    "accuracy": 1,
+    "score": 9.936363636363637,
+    "positions": 4,
+    "label": "Frenada perfecta",
+    "centerDistance": 0
+  },
+  "missedBrakingOutcome": {
+    "inside": false,
+    "near": false,
+    "accuracy": 0,
+    "score": 2.8727272727272726,
+    "positions": -1,
+    "label": "Bloqueaste los neumáticos",
+    "centerDistance": 42
+  },
+  "seasonResultsOpenedBeforeMarket": true,
+  "pendingSeasonEndAction": "market",
+  "renderedSeasonSummary": {
+    "meta": "2026 · TEMPORADA 1",
+    "title": "El año en que todo encajó",
+    "rating": "10,0",
+    "learningTitle": "GANAR TAMBIÉN ES APRENDER A REPETIRLO",
+    "learningCopy": "El título confirma que el talento alcanza para llegar. La próxima temporada va a medir si también podés sostenerlo bajo presión.",
+    "facts": "\n    \n    \n    \n    <article><span>CAMPEONATO</span><strong>CAMPEÓN</strong><p>Posición media 1,8 en 8 carreras.</p></article>\n    <article><span>RESULTADO DEPORTIVO</span><strong>3 VICTORIAS</strong><p>6 podios y 140 puntos.</p></article>\n    \n    <article><span>COMPAÑERO DE EQUIPO</span><strong>ELIAS SCHMIDT · P12</strong><p>0 victorias. Terminaste por delante.</p></article>\n    <article><span>ARCHIRRIVAL</span><strong>FINN MÜLLER · P5</strong><p>1 victoria. Le ganaste el duelo de la temporada.</p></article>\n    \n    \n    <article><span>PROGRAMA DE DESARROLLO</span><strong>RUTA INDEPENDIENTE</strong><p>Corriste como piloto independiente, sin objetivos impuestos por una estructura.</p></article>",
+    "continueLabel": "IR A LA RUEDA DE PRENSA",
+    "balance": "−USD 80.400",
+    "financeBreakdown": "primas +USD 64.600 · asiento −USD 145.000",
+    "negativeBalance": true
+  },
+  "winlessSeasonNarrative": {
+    "headline": "El año que puso todo a prueba",
+    "learningTitle": "TERMINAR TAMBIÉN ES PARTE DE APRENDER",
+    "learningCopy": "No llegaron las victorias ni los podios. La lección fue más básica y más importante: cuidar el material, completar vueltas y volver mejor preparado."
+  },
+  "seasonRatingRewardsChampionship": true,
+  "pressScheduledForChampion": true,
+  "pressOpenedAfterSummary": true,
+  "pressFinished": true,
+  "pressPromiseCreated": {
+    "target": "title",
+    "label": "VOLVER A SER CAMPEÓN",
+    "seasonMade": 1
+  },
+  "redBullPressPreferences": [
+    "swagger",
+    "formal"
+  ],
+  "mercedesPressPreferences": [
+    "formal",
+    "personality"
+  ],
+  "lowFamePressChance": 0.6300000000000001,
+  "highFamePressChance": 0.8800000000000001,
+  "failedPressPromise": {
+    "successful": false,
+    "fameDelta": -4,
+    "label": "GANAR UNA CARRERA",
+    "seasonResolved": 2
+  },
+  "fulfilledPressPromise": {
+    "successful": true,
+    "fameDelta": 4,
+    "label": "SUBIR AL PODIO",
+    "seasonResolved": 2
+  },
+  "strongSeasonSchedulesPress": true,
+  "poorSeasonSchedulesPress": true,
+  "steadySeasonSkipsPress": true,
+  "cardCounts": {
+    "normal": 70,
+    "rare": 20,
+    "legendary": 10
+  },
+  "duplicateCardBuilds": 0,
+  "duplicateCardTitles": 0,
+  "riskModifierCards": 68,
+  "duplicateSeasonCardIsBlocked": true,
+  "decisionEffectsRemainHidden": true,
+  "hiddenDecisionEffectsStillApply": true,
+  "permanentPenaltyCards": 29,
+  "temporaryPenaltyCards": 31,
+  "invalidCardValues": [],
+  "permanentBeforeExpiry": {
+    "speed": 55,
+    "pace": 50,
+    "fitness": 50,
+    "aggression": 50,
+    "consistency": 48
+  },
+  "permanentAfterExpiry": {
+    "speed": 55,
+    "pace": 50,
+    "fitness": 50,
+    "aggression": 50,
+    "consistency": 48
+  },
+  "temporaryBeforeExpiry": {
+    "speed": 53,
+    "pace": 50,
+    "fitness": 50,
+    "aggression": 51,
+    "consistency": 49
+  },
+  "temporaryAfterExpiry": {
+    "speed": 53,
+    "pace": 50,
+    "fitness": 50,
+    "aggression": 51,
+    "consistency": 50
+  },
+  "traitsAreHiddenFromDecisions": true,
+  "decisionsOnlyUseSupportedEffects": true,
+  "cardsOnlyUseRacingStats": true,
+  "initialWorldCounts": {
+    "f1": 22,
+    "f2": 22,
+    "f3": 30,
+    "wec": 24,
+    "indycar": 16,
+    "wrc": 8,
+    "formulae": 20
+  },
+  "f1TeamColors": {
+    "Mercedes": "#00A19C",
+    "Ferrari": "#E8002D",
+    "McLaren": "#FF8000",
+    "Red Bull Racing": "#3671C6",
+    "Racing Bulls": "#6692FF",
+    "Alpine": "#FF87BC",
+    "Haas F1 Team": "#B6BABD",
+    "Audi": "#F50537",
+    "Williams": "#1868DB",
+    "Aston Martin": "#229971",
+    "Cadillac": "#C5A46D"
+  },
+  "maximumTeamMovement": 2,
+  "worldHasOverageF1Driver": false,
+  "worldSeatCountsRemainValid": true,
+  "generatedWorldDrivers": 95,
+  "initialRetirementNews": [
+    "Lewis Hamilton dejó la Fórmula 1 a los 41 años.",
+    "Fernando Alonso dejó la Fórmula 1 a los 45 años.",
+    "Rafael Câmara ascendió desde FÓRMULA 2 y firmó con Ferrari.",
+    "Joshua Dürksen ascendió desde FÓRMULA 2 y firmó con Aston Martin."
+  ],
+  "marketChanges": [
+    "Santiago Romero cambió de equipo y firmó con Mercedes.",
+    "Alexander Dunne cambió de equipo y firmó con Ferrari.",
+    "Pedro Santos cambió de equipo y firmó con Alpine.",
+    "Mateo Pérez cambió de equipo y firmó con Williams."
+  ],
+  "naturalCurve": {
+    "10": 1,
+    "16": 3,
+    "23": 2,
+    "25": 1,
+    "30": 1,
+    "34": -1,
+    "36": -2,
+    "39": -3
+  },
+  "consistencyIsAgeProof": true,
+  "baseDeclineAge": 34,
+  "positiveFormDeclineAge": 35,
+  "negativeFormDeclineAge": 33,
+  "earlyCareProgressCopy": "0 de 3 años extra · 1,5/4 hacia el próximo",
+  "protectedDeclineAge": 37,
+  "protectedPeakEndAge": 36,
+  "activePhysioSoftensSomeDeclines": true,
+  "startingMarketHasVeteranTeam": false,
+  "startingOffersAreKarting": true,
+  "earlyRouteTeamIds": [
+    "lowlands",
+    "auroraFormula",
+    "alpineRallyJunior"
+  ],
+  "earlyRouteDisciplines": [
+    "karting",
+    "formula",
+    "rally"
+  ],
+  "cheapMarketOptionIsGuaranteed": true,
+  "exactBudgetKeepsCareerAlive": true,
+  "brokeMarketTriggersGameOver": true,
+  "academyCanPreventGameOver": true,
+  "officialPointSamples": {
+    "f2P4": 30,
+    "f3P8": 5,
+    "frecaP2": 20,
+    "f4P1": 12,
+    "wecP3": 7
+  },
+  "rollingPointsExcludeOldSeason": true,
+  "f1LockedWithoutPoints": true,
+  "fullF1Eligibility": {
+    "points": 42,
+    "singleSeaterSeasons": 2,
+    "age": 22,
+    "pointsReady": true,
+    "experienceReady": true,
+    "ageReady": true,
+    "eligible": true
+  },
+  "f1UnlockedWithRequirements": true,
+  "poorFeederOfferIds": [
+    "apexF3",
+    "alpineRallyJunior",
+    "prototypeAcademy"
+  ],
+  "poorFeederOfferDisciplines": [
+    "formula",
+    "rally",
+    "endurance"
+  ],
+  "poorF1OfferIds": [
+    "vertexGrandPrix",
+    "endurancePro",
+    "euroTouringJunior"
+  ],
+  "poorF1OfferDisciplines": [
+    "formula",
+    "endurance",
+    "touring"
+  ],
+  "seasonThreeDevelopmentWin": true,
+  "tireOutcomeSamples": {
+    "cold": {
+      "score": 5.125,
+      "positions": -1,
+      "label": "Stint fuera de temperatura",
+      "copy": "Mantuviste los neumáticos en la ventana ideal durante 1.5 de 9.0 segundos."
+    },
+    "controlled": {
+      "score": 7.833333333333333,
+      "positions": 0,
+      "label": "Stint fuera de temperatura",
+      "copy": "Mantuviste los neumáticos en la ventana ideal durante 4.0 de 9.0 segundos."
+    },
+    "ideal": {
+      "score": 10,
+      "positions": 3,
+      "label": "Gomas en ventana",
+      "copy": "Mantuviste los neumáticos en la ventana ideal durante 6.0 de 9.0 segundos."
+    }
+  },
+  "tireTemperatureDropPerSecond": 10.5,
+  "reactionPositionSamples": {
+    "exceptional": 3,
+    "neutral": 0,
+    "slow": -3,
+    "verySlow": -12,
+    "last": -20
+  },
+  "indyInvitation": {
+    "id": "indy500",
+    "name": "500 Millas de Indianápolis",
+    "kind": "INVITACIÓN · TRIPLE CORONA",
+    "disciplines": [
+      "formula",
+      "touring",
+      "endurance",
+      "rally",
+      "rallyraid"
+    ],
+    "minRating": 82,
+    "minFame": 60,
+    "games": [
+      "crucial-enduro"
+    ],
+    "invitation": true,
+    "copy": "Tu trayectoria abrió una invitación excepcional. La participación se decide obligatoriamente en pista."
+  },
+  "prestigePlan": [
+    {
+      "type": "story"
+    },
+    {
+      "type": "special",
+      "eventId": "indy500"
+    },
+    {
+      "type": "story"
+    }
+  ],
+  "decoratedPrestigeWin": {
+    "type": "slipstream",
+    "score": 9,
+    "positions": 2,
+    "incident": false,
+    "label": "Victoria en 500 Millas de Indianápolis",
+    "copy": "Completaste el adelantamiento. Ganaste 500 Millas de Indianápolis, sumaste 6 de fama y USD 150.000 de valor.",
+    "prestige": {
+      "eventId": "indy500",
+      "name": "500 Millas de Indianápolis",
+      "kind": "INVITACIÓN · TRIPLE CORONA",
+      "won": true,
+      "gameId": "slipstream",
+      "score": 9,
+      "year": 2029,
+      "teamId": "auroraFormula",
+      "fameReward": 6,
+      "valueReward": 150000,
+      "crownMilestone": null
+    }
+  },
+  "prestigeRewardApplied": true,
+  "eventTripleCrown": {
+    "systemId": "events",
+    "level": 3,
+    "sourceId": "lemans",
+    "year": 2029,
+    "season": 3,
+    "kicker": "TRIPLE CORONA DEL AUTOMOVILISMO",
+    "title": "ALCANZASTE LA TRIPLE CORONA",
+    "copy": "Ganaste Mónaco, las 500 Millas de Indianápolis y las 24 Horas de Le Mans. Igualaste la hazaña de Graham Hill y alcanzaste la máxima coronación clásica del automovilismo."
+  },
+  "eventFourthCrown": {
+    "systemId": "events",
+    "level": 4,
+    "sourceId": "dakar",
+    "year": 2029,
+    "season": 3,
+    "kicker": "CUARTA CORONA",
+    "title": "SOS EL PRIMERO EN CONSEGUIR UNA CUARTA CORONA",
+    "copy": "A la Triple Corona le sumaste Rally Dakar. Nadie en la historia del automovilismo reunió estas cuatro grandes victorias."
+  },
+  "eventFifthCrown": {
+    "systemId": "events",
+    "level": 5,
+    "sourceId": "montecarlo",
+    "year": 2029,
+    "season": 3,
+    "kicker": "QUINTA CORONA",
+    "title": "ALCANZASTE LA QUINTA CORONA",
+    "copy": "Mónaco, Indianápolis, Le Mans, Montecarlo y Dakar ya llevan tu nombre. Nadie en la historia del automovilismo está siquiera cerca de vos."
+  },
+  "duplicateEventCrown": null,
+  "grandTripleCrown": {
+    "systemId": "championships",
+    "level": 3,
+    "sourceId": "wec",
+    "year": 2029,
+    "season": 3,
+    "kicker": "GRAN TRIPLE CORONA",
+    "title": "ALCANZASTE LA GRAN TRIPLE CORONA",
+    "copy": "Ganaste los campeonatos de Fórmula 1, IndyCar y WEC dentro de la misma carrera. No existe un precedente para una trayectoria así."
+  },
+  "grandFourthCrown": {
+    "systemId": "championships",
+    "level": 4,
+    "sourceId": "wrc",
+    "year": 2029,
+    "season": 3,
+    "kicker": "GRAN CUARTA CORONA",
+    "title": "ALCANZASTE LA GRAN CUARTA CORONA",
+    "copy": "A los títulos de Fórmula 1, IndyCar y WEC les sumaste el campeonato de WRC. Sos el primero en construir una colección semejante."
+  },
+  "grandFifthCrown": {
+    "systemId": "championships",
+    "level": 5,
+    "sourceId": "dakar",
+    "year": 2029,
+    "season": 3,
+    "kicker": "GRAN QUINTA CORONA",
+    "title": "ALCANZASTE LA GRAN QUINTA CORONA",
+    "copy": "Sos campeón de Fórmula 1, IndyCar, WEC, WRC y Dakar. Nadie en la historia del automovilismo está siquiera cerca de vos."
+  },
+  "age35Offer": {
+    "id": "solgat-2030-0",
+    "teamId": "solgat",
+    "years": 3,
+    "remaining": 3,
+    "startYear": 2030,
+    "annualCost": 0,
+    "salary": 307000,
+    "winBonus": 10000,
+    "podiumBonus": 7000,
+    "pointBonus": 90,
+    "agePenalty": 0.055,
+    "route": null,
+    "profile": "MERCADO VETERANO · FIJO · CONTRATO PROFESIONAL"
+  },
+  "age35Programs": [
+    "independent"
+  ],
+  "age40TeamIds": [
+    "solgat",
+    "birelart",
+    "iberiaTcr"
+  ],
+  "age40VeteranCount": 1,
+  "age40StandardCount": 2,
+  "age45Offer": {
+    "id": "solgat-2030-0",
+    "teamId": "solgat",
+    "years": 1,
+    "remaining": 1,
+    "startYear": 2030,
+    "annualCost": 0,
+    "salary": 128000,
+    "winBonus": 4000,
+    "podiumBonus": 3000,
+    "pointBonus": 40,
+    "agePenalty": 0.605,
+    "route": null,
+    "profile": "MERCADO VETERANO · FIJO · CONTRATO PROFESIONAL"
+  },
+  "age45TeamIds": [
+    "solgat",
+    "vectorEndurance",
+    "iberiaTcr"
+  ],
+  "age45VeteranCount": 2,
+  "age50TeamIds": [
+    "atlanticEndurance",
+    "saharaRaid",
+    "iberiaTcr"
+  ],
+  "age50AllVeteran": true,
+  "age50DisciplineCount": 3,
+  "forcedEliteExitAt49": true,
+  "veteranCanContinueAt49": true,
+  "mandatoryRetirementAt55": true,
+  "allSponsorsHaveDescriptions": true,
+  "sponsorOffersBeforeAgeTen": 0,
+  "firstSponsorsAreLocal": true,
+  "firstSponsorCopy": [
+    "Gomería regional dedicada a alineación, balanceo y venta de neumáticos."
+  ],
+  "programUnlocksBetterSponsors": true,
+  "programImprovesNegotiation": true,
+  "programPaysGrantAndPerformanceBonus": true,
+  "slidersAreInterconnected": true,
+  "sponsorWithdrawsAfterThreeFailures": true,
+  "sponsorIncomeReachedEconomy": true,
+  "cleanSponsorPayment": 10100,
+  "multiSeasonSponsorOffer": true,
+  "cleanSponsorAutoRenewed": true,
+  "damageRetentionApplied": true,
+  "damagedSponsorPayment": 9292,
+  "damagedSponsorWasNotRenewed": true,
+  "hiddenFraudCanFail": true,
+  "hiddenRiskIsNotDisclosed": true,
+  "thirdSponsorIsBlocked": true,
+  "progressionSimulation": {
+    "excellent": {
+      "runs": 60,
+      "arrivals": 60,
+      "min": 18,
+      "median": 18,
+      "max": 18,
+      "misses": 0,
+      "sampleRoute": [
+        {
+          "age": 8,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 9,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 10,
+          "teamId": "lowlands",
+          "level": 0
+        },
+        {
+          "age": 11,
+          "teamId": "lowlands",
+          "level": 0
+        },
+        {
+          "age": 12,
+          "teamId": "auroraFormula",
+          "level": 1
+        },
+        {
+          "age": 13,
+          "teamId": "auroraFormula",
+          "level": 1
+        },
+        {
+          "age": 14,
+          "teamId": "novaRegional",
+          "level": 2
+        },
+        {
+          "age": 15,
+          "teamId": "novaRegional",
+          "level": 2
+        },
+        {
+          "age": 16,
+          "teamId": "apexF3",
+          "level": 3
+        },
+        {
+          "age": 17,
+          "teamId": "grandPrixF2",
+          "level": 4
+        },
+        {
+          "age": 18,
+          "teamId": "vertexGrandPrix",
+          "level": 5
+        }
+      ]
+    },
+    "standard": {
+      "runs": 60,
+      "arrivals": 60,
+      "min": 22,
+      "median": 22,
+      "max": 22,
+      "misses": 0,
+      "sampleRoute": [
+        {
+          "age": 8,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 9,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 10,
+          "teamId": "lowlands",
+          "level": 0
+        },
+        {
+          "age": 11,
+          "teamId": "lowlands",
+          "level": 0
+        },
+        {
+          "age": 12,
+          "teamId": "auroraFormula",
+          "level": 1
+        },
+        {
+          "age": 13,
+          "teamId": "auroraFormula",
+          "level": 1
+        },
+        {
+          "age": 14,
+          "teamId": "novaRegional",
+          "level": 2
+        },
+        {
+          "age": 15,
+          "teamId": "novaRegional",
+          "level": 2
+        },
+        {
+          "age": 16,
+          "teamId": "apexF3",
+          "level": 3
+        },
+        {
+          "age": 17,
+          "teamId": "apexF3",
+          "level": 3
+        },
+        {
+          "age": 18,
+          "teamId": "grandPrixF2",
+          "level": 4
+        },
+        {
+          "age": 19,
+          "teamId": "grandPrixF2",
+          "level": 4
+        },
+        {
+          "age": 20,
+          "teamId": "grandPrixF2",
+          "level": 4
+        },
+        {
+          "age": 21,
+          "teamId": "grandPrixF2",
+          "level": 4
+        },
+        {
+          "age": 22,
+          "teamId": "vertexGrandPrix",
+          "level": 5
+        }
+      ]
+    },
+    "poor": {
+      "runs": 60,
+      "arrivals": 0,
+      "min": null,
+      "median": null,
+      "max": null,
+      "misses": 60,
+      "sampleRoute": [
+        {
+          "age": 8,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 9,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 10,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 11,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 12,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 13,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 14,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 15,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 16,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 17,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 18,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 19,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 20,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 21,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 22,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 23,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 24,
+          "teamId": "solgat",
+          "level": 0
+        },
+        {
+          "age": 25,
+          "teamId": "solgat",
+          "level": 0
+        }
+      ]
+    }
+  }
+}

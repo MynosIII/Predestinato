@@ -1,0 +1,48 @@
+{
+  "adultKarting": {
+    "championship": "BNL Karting Series · Mini Rookie",
+    "renewalEligible": true
+  },
+  "professionalField": {
+    "championship": "Fórmula 1",
+    "teams": [
+      {
+        "name": "Vertex Grand Prix",
+        "discipline": "formula"
+      },
+      {
+        "name": "Tony Kart Racing Team",
+        "discipline": "karting"
+      },
+      {
+        "name": "Kart Republic",
+        "discipline": "karting"
+      },
+      {
+        "name": "CRG Racing Team",
+        "discipline": "karting"
+      },
+      {
+        "name": "Birelart Racing",
+        "discipline": "karting"
+      },
+      {
+        "name": "Energy Corse",
+        "discipline": "karting"
+      },
+      {
+        "name": "Solgat Motorsport",
+        "discipline": "karting"
+      },
+      {
+        "name": "Rhein Kart Sport",
+        "discipline": "karting"
+      }
+    ]
+  },
+  "expiredStaff": {
+    "displayedDuration": "DURA 1 TEMPORADA",
+    "stillOwnedNextSeason": true,
+    "temporaryEffectsRegistered": 0
+  }
+}

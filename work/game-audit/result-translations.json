@@ -1,0 +1,110 @@
+[
+  {
+    "es": "Reacción de 0.200 s",
+    "en": "Reaction of 0.200 s"
+  },
+  {
+    "es": "Reaccionaste en 0.200 segundos con una estrategia segura.",
+    "en": "You reacted in 0.200 seconds using a safe strategy."
+  },
+  {
+    "es": "Frenada perfecta",
+    "en": "Perfect braking"
+  },
+  {
+    "es": "Frenaste dentro de la ventana ideal, a 0.3 puntos del centro. La consistencia y la forma definieron una zona óptima de 20%.",
+    "en": "You braked in the ideal window, 0.3 points from the center. Consistency and form defined an ideal zone of 20%."
+  },
+  {
+    "es": "Cambios limpios",
+    "en": "Clean shifts"
+  },
+  {
+    "es": "Completaste los tres cambios con 0 errores.",
+    "en": "You completed all three shifts with 0 mistakes."
+  },
+  {
+    "es": "Ataque bien lanzado",
+    "en": "Well-timed attack"
+  },
+  {
+    "es": "Saliste del rebufo con espacio para completar la maniobra.",
+    "en": "You left the slipstream with room to complete the move."
+  },
+  {
+    "es": "Radio perfecta",
+    "en": "Perfect radio"
+  },
+  {
+    "es": "Completaste 4 de 4 rondas con 0 errores.",
+    "en": "You completed 4 of 4 rounds with 0 mistakes."
+  },
+  {
+    "es": "Lectura perfecta",
+    "en": "Perfect reading"
+  },
+  {
+    "es": "Resolviste correctamente 3 de 3 curvas.",
+    "en": "You correctly solved 3 of 3 corners."
+  },
+  {
+    "es": "Diagnóstico preciso",
+    "en": "Precise diagnosis"
+  },
+  {
+    "es": "Detectaste 3 de 3 anomalías de telemetría.",
+    "en": "You detected 3 of 3 telemetry anomalies."
+  },
+  {
+    "es": "Box memorizado",
+    "en": "Pit memorized"
+  },
+  {
+    "es": "Encontraste 6 parejas y cometiste 3 errores.",
+    "en": "You found 6 pairs with 3 mistakes."
+  },
+  {
+    "es": "Referencias clavadas",
+    "en": "Targets hit"
+  },
+  {
+    "es": "Acertaste 12 de 12 referencias con 0 errores.",
+    "en": "You hit 12 of 12 targets with 0 mistakes."
+  },
+  {
+    "es": "Tablero bajo control",
+    "en": "Board under control"
+  },
+  {
+    "es": "Resolviste 12 de 12 comandos con 0 fallos.",
+    "en": "You solved 12 of 12 commands with 0 mistakes."
+  },
+  {
+    "es": "Código interpretado",
+    "en": "Code interpreted"
+  },
+  {
+    "es": "Interpretaste correctamente 10 de 10 señales antes de completar la secuencia.",
+    "en": "You correctly interpreted 10 of 10 signals before completing the sequence."
+  },
+  {
+    "es": "Tráfico limpio",
+    "en": "Clean traffic"
+  },
+  {
+    "es": "14 de 14 secuencias correctas y 0 errores.",
+    "en": "14 of 14 sequences correct and 0 mistakes."
+  },
+  {
+    "es": "Energía recuperada",
+    "en": "Energy recovered"
+  },
+  {
+    "es": "Tráfico superado",
+    "en": "Traffic cleared"
+  },
+  {
+    "es": "Completaste 12 de 12 adelantamientos y sufriste 0 contactos.",
+    "en": "You completed 12 of 12 overtakes and made contact 0 times."
+  }
+]

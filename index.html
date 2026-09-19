@@ -12,6 +12,16 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="career-theme.css" />
+    <script src="game-translations.js"></script>
+    <script src="career-translations.js"></script>
+    <script src="career-translations-teams.js"></script>
+    <script src="career-translations-ui.js"></script>
+    <script src="career-translations-story.js"></script>
+    <script src="career-translations-results.js"></script>
+    <script src="career-translations-cards.js"></script>
+    <script src="career-translations-sponsors.js"></script>
+    <script src="game-language.js"></script>
   </head>
   <body>
     <main class="garage-shell">
@@ -39,6 +49,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
           </button>
           <p class="intro-note">NUEVA PARTIDA · UNA DECISIÓN A LA VEZ</p>
+          <p class="hero__description session-note">Prototipo sin guardado: tu carrera dura mientras esta pestaña siga abierta. Recargar la página borra el progreso.</p>
         </div>
         <div class="hero__race-line" aria-hidden="true"><span>START</span><i></i><b>01</b></div>
       </section>
@@ -67,9 +78,9 @@
           </label>
 
           <div class="field field--country">
-            <span>PAÍS DE NACIMIENTO</span>
+            <span id="country-label">PAÍS DE NACIMIENTO</span>
             <div class="country-picker" id="country-picker">
-              <button class="country-picker__trigger" id="country-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <button class="country-picker__trigger" id="country-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="country-label country-trigger-content" aria-controls="country-menu">
                 <span id="country-trigger-content">Elegí un país</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
               </button>
@@ -514,7 +525,7 @@
       </footer>
     </main>
 
-    <dialog class="game-dialog store-dialog" id="store-dialog">
+    <dialog class="game-dialog store-dialog" id="store-dialog" aria-label="Tienda">
       <div class="game-dialog__header">
         <div>
           <p class="section-kicker">MEJORAS Y CONSUMIBLES</p>
@@ -542,7 +553,7 @@
       <p class="store-status" id="store-status" aria-live="polite"></p>
     </dialog>
 
-    <dialog class="game-dialog training-dialog" id="training-dialog">
+    <dialog class="game-dialog training-dialog" id="training-dialog" aria-label="Puntos de refuerzo">
       <div class="game-dialog__header">
         <div>
           <p class="section-kicker">DESARROLLO DEL PILOTO</p>
@@ -567,7 +578,7 @@
       </div>
     </dialog>
 
-    <dialog class="game-dialog championship-dialog" id="championship-dialog">
+    <dialog class="game-dialog championship-dialog" id="championship-dialog" aria-labelledby="championship-dialog-title">
       <div class="game-dialog__header">
         <div>
           <p class="section-kicker">CLASIFICACIONES</p>
@@ -614,7 +625,7 @@
       </div>
     </dialog>
 
-    <dialog class="game-dialog career-dialog" id="career-dialog">
+    <dialog class="game-dialog career-dialog" id="career-dialog" aria-label="Perfil del piloto">
       <div class="game-dialog__header">
         <div>
           <p class="section-kicker">HISTORIAL DEL PILOTO</p>
@@ -666,7 +677,7 @@
       </div>
     </dialog>
 
-    <dialog class="game-dialog program-dialog" id="program-dialog">
+    <dialog class="game-dialog program-dialog" id="program-dialog" aria-label="Mi programa">
       <div class="game-dialog__header">
         <div>
           <p class="section-kicker">DESARROLLO Y FINANCIACIÓN</p>
@@ -689,7 +700,7 @@
       </div>
     </dialog>
 
-    <dialog class="game-dialog sponsor-dialog" id="sponsor-dialog">
+    <dialog class="game-dialog sponsor-dialog" id="sponsor-dialog" aria-label="Sponsors">
       <div class="game-dialog__header">
         <div>
           <p class="section-kicker">ACUERDOS COMERCIALES</p>
@@ -755,7 +766,7 @@
       </div>
     </dialog>
 
-    <dialog class="game-dialog season-results-dialog" id="season-results-dialog">
+    <dialog class="game-dialog season-results-dialog" id="season-results-dialog" aria-labelledby="season-results-title">
       <div class="season-results__masthead">
         <strong>PREDESTINATO MOTORSPORT</strong>
         <span id="season-results-meta">2026 · TEMPORADA 1</span>
@@ -786,7 +797,7 @@
       </div>
     </dialog>
 
-    <dialog class="game-dialog press-dialog" id="press-dialog">
+    <dialog class="game-dialog press-dialog" id="press-dialog" aria-label="La rueda de prensa">
       <div class="press-dialog__masthead">
         <div><p class="section-kicker">SALA DE PRENSA</p><h2>La rueda de prensa</h2></div>
         <div class="press-dialog__fame"><span>FAMA</span><strong id="press-fame">0</strong></div>
@@ -816,7 +827,7 @@
       </div>
     </dialog>
 
-    <dialog class="game-dialog transfer-dialog" id="transfer-dialog">
+    <dialog class="game-dialog transfer-dialog" id="transfer-dialog" aria-label="Mercado de pilotos">
       <div class="game-dialog__header">
         <div>
           <p class="section-kicker">VENTANA CONTRACTUAL</p>
@@ -844,7 +855,7 @@
       </form>
     </dialog>
 
-    <dialog class="game-dialog retirement-dialog" id="retirement-dialog">
+    <dialog class="game-dialog retirement-dialog" id="retirement-dialog" aria-labelledby="career-end-title">
       <div class="retirement-dialog__flag">BANDERA A CUADROS</div>
       <div class="retirement-dialog__content">
         <p class="section-kicker" id="career-end-kicker">FINAL DE LA CARRERA PROFESIONAL</p>

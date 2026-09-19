@@ -1,0 +1,303 @@
+{
+  "summary": [
+    {
+      "difficulty": "easy",
+      "profile": "novice",
+      "startingTier": "budget",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 0
+    },
+    {
+      "difficulty": "easy",
+      "profile": "novice",
+      "startingTier": "mid",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 0
+    },
+    {
+      "difficulty": "easy",
+      "profile": "novice",
+      "startingTier": "top",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 1
+    },
+    {
+      "difficulty": "easy",
+      "profile": "steady",
+      "startingTier": "budget",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 10
+    },
+    {
+      "difficulty": "easy",
+      "profile": "steady",
+      "startingTier": "mid",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 9
+    },
+    {
+      "difficulty": "easy",
+      "profile": "steady",
+      "startingTier": "top",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 9
+    },
+    {
+      "difficulty": "easy",
+      "profile": "expert",
+      "startingTier": "budget",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 10
+    },
+    {
+      "difficulty": "easy",
+      "profile": "expert",
+      "startingTier": "mid",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 10
+    },
+    {
+      "difficulty": "easy",
+      "profile": "expert",
+      "startingTier": "top",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 10
+    },
+    {
+      "difficulty": "normal",
+      "profile": "novice",
+      "startingTier": "budget",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 0
+    },
+    {
+      "difficulty": "normal",
+      "profile": "novice",
+      "startingTier": "mid",
+      "runs": 10,
+      "retired": 2,
+      "bankrupt": 8,
+      "minYears": 6,
+      "maxYears": 48,
+      "f1": 0
+    },
+    {
+      "difficulty": "normal",
+      "profile": "novice",
+      "startingTier": "top",
+      "runs": 10,
+      "retired": 9,
+      "bankrupt": 1,
+      "minYears": 6,
+      "maxYears": 48,
+      "f1": 1
+    },
+    {
+      "difficulty": "normal",
+      "profile": "steady",
+      "startingTier": "budget",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 10
+    },
+    {
+      "difficulty": "normal",
+      "profile": "steady",
+      "startingTier": "mid",
+      "runs": 10,
+      "retired": 9,
+      "bankrupt": 1,
+      "minYears": 6,
+      "maxYears": 48,
+      "f1": 8
+    },
+    {
+      "difficulty": "normal",
+      "profile": "steady",
+      "startingTier": "top",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 9
+    },
+    {
+      "difficulty": "normal",
+      "profile": "expert",
+      "startingTier": "budget",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 10
+    },
+    {
+      "difficulty": "normal",
+      "profile": "expert",
+      "startingTier": "mid",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 10
+    },
+    {
+      "difficulty": "normal",
+      "profile": "expert",
+      "startingTier": "top",
+      "runs": 10,
+      "retired": 10,
+      "bankrupt": 0,
+      "minYears": 48,
+      "maxYears": 48,
+      "f1": 10
+    },
+    {
+      "difficulty": "hard",
+      "profile": "novice",
+      "startingTier": "budget",
+      "runs": 10,
+      "retired": 0,
+      "bankrupt": 10,
+      "minYears": 3,
+      "maxYears": 5,
+      "f1": 0
+    },
+    {
+      "difficulty": "hard",
+      "profile": "novice",
+      "startingTier": "mid",
+      "runs": 10,
+      "retired": 0,
+      "bankrupt": 10,
+      "minYears": 2,
+      "maxYears": 2,
+      "f1": 0
+    },
+    {
+      "difficulty": "hard",
+      "profile": "novice",
+      "startingTier": "top",
+      "runs": 10,
+      "retired": 0,
+      "bankrupt": 10,
+      "minYears": 1,
+      "maxYears": 1,
+      "f1": 0
+    },
+    {
+      "difficulty": "hard",
+      "profile": "steady",
+      "startingTier": "budget",
+      "runs": 10,
+      "retired": 1,
+      "bankrupt": 9,
+      "minYears": 3,
+      "maxYears": 48,
+      "f1": 1
+    },
+    {
+      "difficulty": "hard",
+      "profile": "steady",
+      "startingTier": "mid",
+      "runs": 10,
+      "retired": 0,
+      "bankrupt": 10,
+      "minYears": 2,
+      "maxYears": 2,
+      "f1": 0
+    },
+    {
+      "difficulty": "hard",
+      "profile": "steady",
+      "startingTier": "top",
+      "runs": 10,
+      "retired": 0,
+      "bankrupt": 10,
+      "minYears": 1,
+      "maxYears": 3,
+      "f1": 0
+    },
+    {
+      "difficulty": "hard",
+      "profile": "expert",
+      "startingTier": "budget",
+      "runs": 10,
+      "retired": 7,
+      "bankrupt": 3,
+      "minYears": 5,
+      "maxYears": 48,
+      "f1": 7
+    },
+    {
+      "difficulty": "hard",
+      "profile": "expert",
+      "startingTier": "mid",
+      "runs": 10,
+      "retired": 0,
+      "bankrupt": 10,
+      "minYears": 2,
+      "maxYears": 2,
+      "f1": 0
+    },
+    {
+      "difficulty": "hard",
+      "profile": "expert",
+      "startingTier": "top",
+      "runs": 10,
+      "retired": 0,
+      "bankrupt": 10,
+      "minYears": 1,
+      "maxYears": 5,
+      "f1": 0
+    }
+  ],
+  "totalSeasons": 8825,
+  "inconsistentGridWins": 0
+}

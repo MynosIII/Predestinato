@@ -1,0 +1,7 @@
+{
+  "scope": "Inter-round regressions captured before fixes. Early simulation metrics omitted because the canvas test fixture needed correction.",
+  "regressions": {
+    "shiftingIgnoresExtraClick": false,
+    "simonLocksBetweenRounds": false
+  }
+}

@@ -913,6 +913,7 @@ button, select { cursor: pointer; }
 body.is-touring { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .ui-tour__spotlight,
   .ui-tour__panel { transition: none; }
 }
@@ -927,7 +928,6 @@ body.is-touring { overflow: hidden; }
 .training-row { min-height: 76px; display: grid; grid-template-columns: minmax(130px, .65fr) 1fr auto; align-items: center; gap: 18px; padding: 12px 15px; border: 1px solid #242a32; background: rgba(17,22,27,.76); transition: 150ms ease; }
 .training-row.has-points { border-color: rgba(255,178,28,.42); background: rgba(255,178,28,.045); }
 .training-row > span { color: #e6e3dc; font: 800 14px/1 var(--display); letter-spacing: .08em; }
-.training-row[data-allocated]:not([data-allocated="0"]) > span::after { content: "+" attr(data-allocated) " PT"; margin-left: 8px; color: var(--amber); font-size: 8px; }
 .training-row > small { color: #737c87; font-size: 9px; line-height: 1.4; }
 .training-row > div { display: grid; grid-template-columns: 34px 50px 34px; align-items: center; gap: 5px; }
 .training-row button { width: 34px; height: 34px; border: 1px solid #3a424c; color: #c6ccd3; background: #11161c; font: 700 19px/1 var(--body); }
@@ -1268,6 +1268,9 @@ body.is-touring { overflow: hidden; }
   .season-race-track::before, .season-race-track i, .season-race-car, .reaction-button.is-go, .champagne-spray path, .champagne-bottle, .decision-card--legendary::after { animation: none; }
 }
 
+.session-note { max-width: 48ch; font-size: 12px; line-height: 1.6; color: #b1b6bf; }
+.crucial-grid button.is-active { color: #fff; font-size: 24px; }
+
 /* Legibilidad base: la información secundaria sigue siendo secundaria, pero nunca microscópica. */
 .setup-card__intro,
 .screen-panel__header > div:first-child > p:last-child { color: #b1b6bf; font-size: 13px; }
@@ -1308,6 +1311,7 @@ body.is-touring { overflow: hidden; }
 .decision-card__risk em { font-size: 11px; }
 
 /* Momentos cruciales: adaptaciones de los juegos externos, aisladas de la rotación normal. */
+#crucial-game-root { display: contents; }
 .crucial-game-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(180px, 250px);
@@ -1390,6 +1394,7 @@ body.is-touring { overflow: hidden; }
 .crucial-game-panel > .reaction-result { grid-column: 1 / -1; }
 
 @media (max-width: 800px) {
+  #crucial-game-root.is-playing .crucial-context { display: none; }
   .crucial-game-panel { grid-template-columns: 1fr; }
   .crucial-context,
   .crucial-brief,

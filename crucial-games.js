@@ -1,11 +1,11 @@
 const CRUCIAL_GAME_DEFINITIONS = {
-  "crucial-enduro": { source: "Enduro Game", title: "La carrera de tu vida", lead: "Atravesá el tráfico, cuidá el auto y completá los adelantamientos antes de la bandera a cuadros." },
-  "crucial-aim": { source: "Aim Trainer", title: "Puntos de frenada", lead: "Marcá las referencias que aparecen sobre la pista antes de que desaparezcan." },
-  "crucial-dodge": { source: "Side-Stepping Dodge Game", title: "Sobrevivir al tráfico", lead: "Elegí el carril libre mientras los incidentes bloquean la pista delante tuyo." },
-  "crucial-falling": { source: "Falling Objects", title: "Ventana de energía", lead: "Recuperá energía útil y evitá las alertas que pueden comprometer el auto." },
-  "crucial-fourline": { source: "Four In Line", title: "Duelo en el muro", lead: "Encadená cuatro decisiones antes que el equipo rival para ganar la batalla estratégica." },
-  "crucial-grid": { source: "Grid Clicker", title: "Tablero de emergencia", lead: "Activá cada comando correcto antes de que el sistema cambie de prioridad." },
-  "crucial-stroop": { source: "Stroop Effect Test", title: "Código de banderas", lead: "Respondé al color real de la señal, aunque el texto intente confundirte." }
+  "crucial-enduro": { source: "Enduro Game", title: "La carrera de tu vida", lead: "Adelantá 12 autos en 30 segundos. Cambiá de carril con los botones o las flechas ← →; el tercer contacto termina la carrera. Para ganar un evento de prestigio, terminá con menos de 2 contactos." },
+  "crucial-aim": { source: "Aim Trainer", title: "Puntos de frenada", lead: "Tocá o hacé clic en 12 blancos antes de que desaparezcan. Se achican y duran cada vez menos: de 1,18 a 0,76 segundos. Fallar un clic o dejar pasar un blanco suma un error; el tercero termina la prueba." },
+  "crucial-dodge": { source: "Side-Stepping Dodge Game", title: "Sobrevivir al tráfico", lead: "Superá 14 sectores evitando el carril que dice INCIDENTE. Usá los botones o las teclas 1, 2 y 3 para elegir izquierda, centro o derecha. Cada sector dura menos de un segundo; el tercer error termina la prueba." },
+  "crucial-falling": { source: "Falling Objects", title: "Ventana de energía", lead: "Resolvé 14 señales: elegí el carril de RECUPERAR y evitá el de ALERTA. Usá los botones o las teclas 1, 2 y 3. Tenés menos de un segundo por señal; el tercer error termina la prueba." },
+  "crucial-fourline": { source: "Four In Line", title: "Duelo en el muro", lead: "Sos rojo y jugás primero contra la IA blanca. Elegí una columna: tu ficha cae al espacio libre más bajo. Ganás al conectar 4 fichas en horizontal, vertical o diagonal. No hay reloj; un tablero lleno sin ganador es empate." },
+  "crucial-grid": { source: "Grid Clicker", title: "Tablero de emergencia", lead: "Tocá o hacé clic en la casilla con ● hasta completar 12 comandos. Cada señal dura entre 0,95 y 0,57 segundos. Una casilla equivocada o una señal vencida suma un fallo; el tercero termina la prueba." },
+  "crucial-stroop": { source: "Stroop Effect Test", title: "Código de banderas", lead: "Elegí el color de la tinta, no la palabra escrita. Por ejemplo, ROJO escrito en azul se responde AZUL. Acertá 10 señales: el tiempo baja de 1,7 a 0,8 segundos por señal. Una respuesta incorrecta o fuera de tiempo termina la prueba." }
 };
 
 const CRUCIAL_MONACO_PATH = "M118.34 246.687c-5.14.774-6.994 2.392-9.853 7.317-4.586 7.898-9.192 18.211-11.413 27.357-2.486 10.243-2.829 25.557-1.95 39.458.445 7.034 2.23 10.04 8.243 12.045 7.17 2.387 8.339 2.488 9.949 9.801 1.61 7.319 6.389 33.36 8.047 42.434 1.188 6.495 2.042 8.91-3.805 11.704-6.436 3.07-7.9 3.95-6.729 9.07 1.17 5.12 6.805 23.714 11.023 30.435 11.51 18.336 19.262 23.945 27.311 26.726 5.165 1.784 11.935 2.284 13.315 7.946 1.317 5.416 1.181 7.937-2.341 9.074-13.167 4.244-26.043 5.56-38.334 5.268-4.24-.102-4.829-.294-4.245-5.56.442-3.967.44-9.514-3.803-14.047-3.322-3.553-10.24-13.756-16.093-28.531-9.486-23.955-16.97-48.602-19.168-60.132-2.924-15.363-5.422-36.152-6.435-49.746-1.903-25.458-.928-45.988 3.217-55.89 5.267-12.585 6.437-17.12 5.999-21.07-.878-7.9-.355-10.97 4.242-12.437 14.192-4.535 27.36-4.242 37.456-5.852 10.094-1.609 27.134-4.495 33.651-6.439 8.34-2.486 23.423-7.227 36.577-9.363 11.704-1.903 21.801-3.073 32.774-8.34 6.195-2.974 21.8-11.119 28.384-13.169 6.585-2.046 18.713-4.606 25.75-6.143 8.048-1.759 17.221-3.118 23.994-4.534 9.32-1.953 25.118-13.113 27.46-27.898 2.535-15.996-2.563-24.582-12.876-33.749-7.022-6.243-11.658-11.657-12.68-15.461-1.987-7.38.472-12.368 3.803-16.97 4.974-6.877 50.625-68.034 53.99-72.277 3.366-4.244 6.436-3.658 9.95-.88 3.509 2.783 7.415 5.432 7.023 10.39-.438 5.56-.515 9.95 1.757 13.607 2.632 4.244 3.365 5.121 6.585 9.51 2.136 2.914 3.949 5.707 5.121 9.51 1.097 3.565 6.103 5.143 8.922 2.633 2.632-2.341 3.073-6.585-.876-9.51-1.636-1.211-3.58-2.506-5.269-5.12-2.926-4.537-5.415-7.9-7.168-10.681-1.389-2.204-3.13-11.026 2.778-12.73 8.632-2.487 19.607-5.853 25.31-7.608 2.719-.835 11.123-.146 11.123 8.34 0 8.485-.294 17.848-1.17 25.896-.394 3.597-3.482 47.7-22.192 77.593-23.132 36.952-62.28 63.471-70.912 68.28-19.604 10.923-39.682 17.952-46.525 19.703-12.584 3.218-28.287 4.485-42.725 6.437-3.529.476-5.299 3.87-5.074 5.463.586 4.098-.946 5.21-4.484 5.852-8.585 1.563-10.73 2.731-12.486-.388-1.8-3.2-3.085-2.424-7.805-1.759-15.215 2.147-86.663 12.827-97.344 14.435z";
@@ -152,6 +152,7 @@ function crucialEnduroOutcome(passed, collisions, remainingSeconds, goal = 12) {
   const score = Math.max(2, Math.min(10, 3.5 + completion * 5.5 + Math.max(0, remainingSeconds) * 0.06 - collisions * 1.15));
   return {
     type: "crucial-enduro",
+    completed: passed >= goal,
     score,
     positions: Math.max(-2, Math.min(4, Math.round(completion * 5 - collisions * 1.4))),
     incident: collisions >= 2,
@@ -163,6 +164,7 @@ function crucialEnduroOutcome(passed, collisions, remainingSeconds, goal = 12) {
 const CrucialGames = (() => {
   let cleanupTasks = [];
   let finishCallback = null;
+  let activePlay = null;
 
   function schedule(callback, delay) {
     const id = window.setTimeout(callback, delay);
@@ -180,8 +182,11 @@ const CrucialGames = (() => {
   }
 
   function finish(result) {
+    const callback = finishCallback;
+    finishCallback = null;
     stop();
-    finishCallback?.(result);
+    activePlay?.querySelectorAll("button").forEach((button) => { button.disabled = true; });
+    callback?.(result);
   }
 
   function mapMarkup(track, vehicle) {
@@ -191,7 +196,8 @@ const CrucialGames = (() => {
   function shell(root, definition, context) {
     const vehicle = crucialVehicleProfileFor(context);
     const track = crucialTrackProfileFor(context);
-    root.innerHTML = `${mapMarkup(track, vehicle)}<div class="crucial-brief"><span>MOMENTO CRUCIAL · ${definition.source.toUpperCase()}</span><strong>${definition.title}</strong><p>${definition.lead}</p></div><div class="crucial-play" data-crucial-play></div>`;
+    root.classList.remove("is-playing");
+    root.innerHTML = `${mapMarkup(track, vehicle)}<div class="crucial-brief"><span>MOMENTO CRUCIAL</span><strong>${definition.title}</strong><p>${definition.lead}</p></div><div class="crucial-play" data-crucial-play></div>`;
     return { play: root.querySelector("[data-crucial-play]"), vehicle, track };
   }
 
@@ -251,6 +257,7 @@ const CrucialGames = (() => {
     const changeLane = (lane) => { state.lane = Math.max(0, Math.min(2, lane)); buttons.forEach((button) => button.classList.toggle("is-active", Number(button.dataset.lane) === state.lane)); };
     buttons.forEach((button) => on(button, "click", () => changeLane(Number(button.dataset.lane))));
     const keyHandler = (event) => {
+      if (["ArrowLeft", "ArrowRight"].includes(event.key)) event.preventDefault();
       if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") changeLane(state.lane - 1);
       if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") changeLane(state.lane + 1);
     };
@@ -333,14 +340,14 @@ const CrucialGames = (() => {
     const arena = play.querySelector("[data-arena]");
     let score = 0, misses = 0, current = null, timer = null;
     function conclude() {
-      finish({ type: "crucial-aim", score: Math.max(2, Math.min(10, 3 + score * .58 - misses)), positions: Math.max(-2, Math.min(4, Math.round(score / 3 - misses))), incident: false, label: score >= 10 ? "Referencias clavadas" : "Faltó precisión", copy: `Acertaste ${score} de 12 referencias con ${misses} ${misses === 1 ? "error" : "errores"}.` });
+      finish({ type: "crucial-aim", completed: score >= 12, score: Math.max(2, Math.min(10, 3 + score * .58 - misses)), positions: Math.max(-2, Math.min(4, Math.round(score / 3 - misses))), incident: false, label: score >= 12 ? "Referencias clavadas" : "Faltó precisión", copy: `Acertaste ${score} de 12 referencias con ${misses} ${misses === 1 ? "error" : "errores"}.` });
     }
     function spawn() {
       if (score >= 12 || misses >= 3) { conclude(); return; }
       current?.remove();
       const target = document.createElement("button");
       target.type = "button"; target.className = "crucial-target"; target.setAttribute("aria-label", "Marcar referencia");
-      target.style.left = `${8 + Math.random() * 80}%`; target.style.top = `${10 + Math.random() * 72}%`;
+      target.style.left = `clamp(44px, ${8 + Math.random() * 80}%, calc(100% - 44px))`; target.style.top = `${14 + Math.random() * 68}%`;
       target.style.setProperty("--target-size", `${72 - score * 2}px`);
       arena.append(target); current = target;
       on(target, "click", (event) => { event.stopPropagation(); window.clearTimeout(timer); score += 1; play.querySelector("[data-score]").textContent = `${score}/12`; spawn(); });
@@ -358,10 +365,13 @@ const CrucialGames = (() => {
     const player = play.querySelector("[data-player]");
     const choose = (next) => { lane = next; player.style.left = `${16.667 + lane * 33.333}%`; buttons.forEach((button) => button.classList.toggle("is-active", Number(button.dataset.lane) === lane)); };
     buttons.forEach((button) => on(button, "click", () => choose(Number(button.dataset.lane))));
+    on(window, "keydown", (event) => {
+      if (["1", "2", "3"].includes(event.key)) { event.preventDefault(); choose(Number(event.key) - 1); }
+    });
     choose(1);
     function conclude() {
       const label = isDodge ? (errors ? "Tráfico con roces" : "Tráfico limpio") : (score >= 10 ? "Energía recuperada" : "Gestión incompleta");
-      finish({ type: `crucial-${type}`, score: Math.max(2, Math.min(10, 3 + score * .5 - errors * .7)), positions: Math.max(-2, Math.min(4, Math.round(score / 4 - errors))), incident: errors >= 2, label, copy: `${score} de 14 secuencias correctas y ${errors} ${errors === 1 ? "error" : "errores"}.` });
+      finish({ type: `crucial-${type}`, completed: round >= 14 && errors < 3, score: Math.max(2, Math.min(10, 3 + score * .5 - errors * .7)), positions: Math.max(-2, Math.min(4, Math.round(score / 4 - errors))), incident: errors >= 2, label, copy: `${score} de 14 secuencias correctas y ${errors} ${errors === 1 ? "error" : "errores"}.` });
     }
     function next() {
       if (round >= 14 || errors >= 3) { conclude(); return; }
@@ -391,7 +401,7 @@ const CrucialGames = (() => {
     let completed = false;
     function render() {
       boardEl.classList.toggle("is-thinking", thinking);
-      boardEl.innerHTML = Array.from({ length: columns }, (_, column) => `<button type="button" data-column="${column}" aria-label="Columna ${column + 1}"${thinking || completed || crucialFourLineAvailableRow(board, column) < 0 ? " disabled" : ""}>${Array.from({ length: rows }, (_, visualRow) => { const row = rows - 1 - visualRow; return `<i class="player-${board[column][row]}"></i>`; }).join("")}</button>`).join("");
+      boardEl.innerHTML = Array.from({ length: columns }, (_, column) => `<button type="button" data-column="${column}" aria-label="Columna ${column + 1}, de abajo hacia arriba: ${board[column].map((cell) => cell === 1 ? "rojo" : cell === 2 ? "blanco" : "vacío").join(", ")}"${thinking || completed || crucialFourLineAvailableRow(board, column) < 0 ? " disabled" : ""}>${Array.from({ length: rows }, (_, visualRow) => { const row = rows - 1 - visualRow; return `<i class="player-${board[column][row]}"></i>`; }).join("")}</button>`).join("");
     }
     function rowFor(column) { return crucialFourLineAvailableRow(board, column); }
     function won(column, row, player) {
@@ -404,7 +414,9 @@ const CrucialGames = (() => {
     function finishDuel(outcome) {
       completed = true;
       const win = outcome === 1, draw = outcome === 0;
-      finish({ type: "crucial-fourline", score: win ? 9.2 : draw ? 6.2 : 3.4, positions: win ? 3 : draw ? 0 : -1, incident: false, label: win ? "Ganaste la batalla estratégica" : draw ? "Estrategias igualadas" : "El rival leyó tu estrategia", copy: win ? "Encadenaste cuatro decisiones antes que el muro rival." : draw ? "Ninguno de los dos equipos consiguió imponer una secuencia." : "El equipo rival cerró primero una secuencia de cuatro decisiones." });
+      turnLabel.textContent = win ? "GANASTE" : draw ? "EMPATE" : "GANÓ EL RIVAL";
+      render();
+      finish({ type: "crucial-fourline", completed: win, score: win ? 9.2 : draw ? 6.2 : 3.4, positions: win ? 3 : draw ? 0 : -1, incident: false, label: win ? "Ganaste la batalla estratégica" : draw ? "Estrategias igualadas" : "El rival leyó tu estrategia", copy: win ? "Conectaste cuatro fichas antes que el rival." : draw ? "El tablero se llenó sin una línea de cuatro." : "El rival conectó primero cuatro fichas." });
     }
     function aiMove() {
       const valid = Array.from({ length: columns }, (_, column) => column).filter((column) => rowFor(column) >= 0);
@@ -440,13 +452,19 @@ const CrucialGames = (() => {
     grid.innerHTML = Array.from({ length: 16 }, (_, index) => `<button type="button" data-cell="${index}" aria-label="Comando ${index + 1}"></button>`).join("");
     let active = -1, score = 0, errors = 0, timer = null;
     function conclude() {
-      finish({ type: "crucial-grid", score: Math.max(2, Math.min(10, 3 + score * .55 - errors)), positions: Math.max(-2, Math.min(4, Math.round(score / 3 - errors))), incident: false, label: score >= 10 ? "Tablero bajo control" : "Sistemas inestables", copy: `Resolviste ${score} de 12 comandos con ${errors} ${errors === 1 ? "fallo" : "fallos"}.` });
+      finish({ type: "crucial-grid", completed: score >= 12, score: Math.max(2, Math.min(10, 3 + score * .55 - errors)), positions: Math.max(-2, Math.min(4, Math.round(score / 3 - errors))), incident: false, label: score >= 12 ? "Tablero bajo control" : "Sistemas inestables", copy: `Resolviste ${score} de 12 comandos con ${errors} ${errors === 1 ? "fallo" : "fallos"}.` });
     }
     function activate() {
       if (score >= 12 || errors >= 3) { conclude(); return; }
-      [...grid.children].forEach((cell) => cell.classList.remove("is-active", "is-error"));
+      [...grid.children].forEach((cell, index) => {
+        cell.classList.remove("is-active", "is-error");
+        cell.setAttribute("aria-label", `Comando ${index + 1}`);
+        cell.textContent = "";
+      });
       let next; do next = Math.floor(Math.random() * 16); while (next === active);
       active = next; grid.children[active].classList.add("is-active");
+      grid.children[active].textContent = "●";
+      grid.children[active].setAttribute("aria-label", `Comando ${active + 1}: activar ahora`);
       timer = schedule(() => { errors += 1; play.querySelector("[data-errors]").textContent = `${errors}/3`; activate(); }, Math.max(430, 950 - score * 35));
     }
     on(grid, "click", (event) => {
@@ -466,7 +484,7 @@ const CrucialGames = (() => {
     play.innerHTML = `<div class="crucial-hud"><span>SEÑALES <b data-score>0/10</b></span><span>TIEMPO <b data-time>1.7</b></span></div><div class="crucial-stroop-word" data-word></div><div class="crucial-stroop-options">${colors.map((color, index) => `<button type="button" data-color="${index}">${color.name}</button>`).join("")}</div>`;
     let score = 0, expected = 0, remaining = 1.7, interval = null;
     function conclude(error = false) {
-      finish({ type: "crucial-stroop", score: Math.max(2, Math.min(10, 3 + score * .68)), positions: Math.max(-2, Math.min(4, Math.round(score / 2.6 - (error ? 1 : 0)))), incident: false, label: score >= 8 ? "Código interpretado" : "La señal te confundió", copy: `Interpretaste correctamente ${score} de 10 señales antes de ${error ? "cometer un error" : "completar la secuencia"}.` });
+      finish({ type: "crucial-stroop", completed: score >= 10 && !error, score: Math.max(2, Math.min(10, 3 + score * .68)), positions: Math.max(-2, Math.min(4, Math.round(score / 2.6 - (error ? 1 : 0)))), incident: false, label: score >= 10 ? "Código interpretado" : "La señal te confundió", copy: `Interpretaste correctamente ${score} de 10 señales antes de ${error ? "equivocarte o quedarte sin tiempo" : "completar la secuencia"}.` });
     }
     function next() {
       if (score >= 10) { conclude(false); return; }
@@ -504,7 +522,13 @@ const CrucialGames = (() => {
     const definition = CRUCIAL_GAME_DEFINITIONS[gameId];
     if (!definition) throw new Error(`Minijuego crucial desconocido: ${gameId}`);
     const { play, vehicle, track } = shell(root, definition, context);
-    startButton(play, "INICIAR MOMENTO CRUCIAL", () => { stop(); finishCallback = onComplete; launch(play, gameId, context, vehicle, track); });
+    activePlay = play;
+    startButton(play, "INICIAR MOMENTO CRUCIAL", () => {
+      stop(); finishCallback = onComplete;
+      root.classList.add("is-playing");
+      launch(play, gameId, context, vehicle, track);
+      play.scrollIntoView({ behavior: "instant", block: "start" });
+    });
   }
 
   return { mount, stop };

@@ -1,0 +1,444 @@
+{
+  "passed": true,
+  "classes": [
+    {
+      "age": 8,
+      "name": "BNL Karting Series · Mini Rookie"
+    },
+    {
+      "age": 10,
+      "name": "BNL Karting Series · Mini"
+    },
+    {
+      "age": 13,
+      "name": "BNL Karting Series · Junior"
+    },
+    {
+      "age": 16,
+      "name": "BNL Karting Series · Senior"
+    },
+    {
+      "age": 35,
+      "name": "BNL Karting Series · Master"
+    },
+    {
+      "age": 55,
+      "name": "BNL Karting Series · Master"
+    }
+  ],
+  "startingOffers": [
+    {
+      "country": "Argentina",
+      "tiers": [
+        "top",
+        "mid",
+        "budget"
+      ]
+    },
+    {
+      "country": "Brasil",
+      "tiers": [
+        "top",
+        "mid",
+        "budget"
+      ]
+    },
+    {
+      "country": "Inglaterra",
+      "tiers": [
+        "top",
+        "mid",
+        "budget"
+      ]
+    },
+    {
+      "country": "España",
+      "tiers": [
+        "top",
+        "mid",
+        "budget"
+      ]
+    },
+    {
+      "country": "Francia",
+      "tiers": [
+        "top",
+        "mid",
+        "budget"
+      ]
+    },
+    {
+      "country": "Italia",
+      "tiers": [
+        "top",
+        "mid",
+        "budget"
+      ]
+    },
+    {
+      "country": "Alemania",
+      "tiers": [
+        "top",
+        "mid",
+        "budget"
+      ]
+    },
+    {
+      "country": "Países Bajos",
+      "tiers": [
+        "top",
+        "mid",
+        "budget"
+      ]
+    },
+    {
+      "country": "Bélgica",
+      "tiers": [
+        "top",
+        "mid",
+        "budget"
+      ]
+    },
+    {
+      "country": "Portugal",
+      "tiers": [
+        "top",
+        "mid",
+        "budget"
+      ]
+    }
+  ],
+  "grids": [
+    {
+      "teamId": "tony",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "kartrepublic",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "birelart",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "crg",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "crosta",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "m101",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "prisma",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "sur",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "pdkart",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "plata",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "horizonte",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "pampa",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "dpk",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "solgat",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "strawberry",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "fusion",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "victorylane",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "energy",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "iberia",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "rhein",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "thames",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "riviera",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "lowlands",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "auroraFormula",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "pampaFormula",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "euroTouringJunior",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "condorTouring",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "alpineRallyJunior",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "andesRallyJunior",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "atlanticGtAcademy",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "prototypeAcademy",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "novaRegional",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "apexF3",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "grandPrixF2",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "vertexGrandPrix",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "pacificIndy",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "continentalTouring",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "summitRally",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "titanWrc",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "endurancePro",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "nordsternTcr",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "iberiaTcr",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "vectorEndurance",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "atlanticEndurance",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "atacamaRaid",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    },
+    {
+      "teamId": "saharaRaid",
+      "teams": 8,
+      "drivers": 16,
+      "coherent": true
+    }
+  ],
+  "preseasonIsUnscored": true,
+  "purchased": {
+    "speed": 51,
+    "pace": 53,
+    "fitness": 51,
+    "aggression": 50,
+    "consistency": 51
+  },
+  "expired": {
+    "speed": 51,
+    "pace": 51,
+    "fitness": 50,
+    "aggression": 50,
+    "consistency": 50
+  },
+  "storedModifiers": 3,
+  "temporaryTrendExcluded": true,
+  "renewable": true,
+  "managerValueExpired": true,
+  "rehireWorks": true,
+  "capModifier": 0,
+  "professionalTeams": [
+    {
+      "name": "Vertex Grand Prix",
+      "discipline": "formula"
+    },
+    {
+      "name": "Orione Racing",
+      "discipline": "formula"
+    },
+    {
+      "name": "Atlas Motorsport",
+      "discipline": "formula"
+    },
+    {
+      "name": "Horizon Competition",
+      "discipline": "formula"
+    },
+    {
+      "name": "Silverstone Dynamics",
+      "discipline": "formula"
+    },
+    {
+      "name": "Meridian Racing",
+      "discipline": "formula"
+    },
+    {
+      "name": "Nova Sport",
+      "discipline": "formula"
+    },
+    {
+      "name": "Vela Motorsport",
+      "discipline": "formula"
+    }
+  ]
+}
