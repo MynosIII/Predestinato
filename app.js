@@ -1564,9 +1564,15 @@ const offerTierLabels = {
 
 const startingContractYears = { top: 1, mid: 2, budget: 3 };
 
+// The whole starting contract is paid up front; if the capital only covers one season, the deal is cut to one.
+function startingYears(team) {
+  const years = startingContractYears[team.offerTier];
+  return years > 1 && team.cost * years > (gameState.startingCapital ?? Infinity) ? 1 : years;
+}
+
 function buildStartingContract(teamId) {
   const team = teams[teamId];
-  const years = startingContractYears[team.offerTier];
+  const years = startingYears(team);
   return {
     teamId,
     startYear: 2026,
@@ -1660,7 +1666,7 @@ function resetCareerEventFlow() {
 
 function selectStartingTeam(teamId) {
   const offeredTeam = teams[teamId];
-  if (!offeredTeam || offeredTeam.cost * startingContractYears[offeredTeam.offerTier] > gameState.startingCapital) return;
+  if (!offeredTeam || offeredTeam.cost * startingYears(offeredTeam) > gameState.startingCapital) return;
   gameState.careerEnded = false;
   gameState.selectedTeam = teamId;
   const regionalRoster = buildRegionalRoster(teamId);
@@ -1775,7 +1781,7 @@ function selectStartingTeam(teamId) {
 
 function startingContractBudgetCopy(teamId) {
   const team = teams[teamId];
-  const years = startingContractYears[team.offerTier];
+  const years = startingYears(team);
   const total = team.cost * years;
   const left = gameState.startingCapital - total;
   const cheapestSeat = Math.min(...(gameState.offeredTeams.length ? gameState.offeredTeams : [teamId]).map((id) => teams[id].cost));
@@ -1790,7 +1796,7 @@ function renderTeamCards(teamIds = gameState.offeredTeams) {
     const logo = team.logo
       ? `<img src="${team.logo}" alt="Logo de ${team.name}" />`
       : `<span class="team-card__wordmark">${team.wordmark}</span>`;
-    const unaffordable = team.cost * startingContractYears[team.offerTier] > gameState.startingCapital;
+    const unaffordable = team.cost * startingYears(team) > gameState.startingCapital;
     const checked = gameState.selectedTeam === id && !unaffordable ? " checked" : "";
 
     return `
@@ -1807,8 +1813,8 @@ function renderTeamCards(teamIds = gameState.offeredTeams) {
             <span><small>APOYO</small><b>${team.support}</b></span>
           </span>
           <span class="team-card__offer"><small>COSTO POR TEMPORADA</small><b>${formatMoney(team.cost)}</b></span>
-          <span class="team-card__contract"><small>CONTRATO</small><b>${startingContractYears[team.offerTier]} ${startingContractYears[team.offerTier] === 1 ? "AÑO" : "AÑOS"}</b></span>
-          <span class="team-card__perk">${unaffordable ? `Fuera de presupuesto: el contrato completo cuesta ${formatMoney(team.cost * startingContractYears[team.offerTier])}.` : team.perk}</span>
+          <span class="team-card__contract"><small>CONTRATO</small><b>${startingYears(team)} ${startingYears(team) === 1 ? "AÑO" : "AÑOS"}</b></span>
+          <span class="team-card__perk">${unaffordable ? `Fuera de presupuesto: el contrato completo cuesta ${formatMoney(team.cost * startingYears(team))}.` : team.perk}</span>
           <i class="team-card__check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8 2.5 2.5L12 5" /></svg></i>
         </span>
       </label>
@@ -1935,7 +1941,7 @@ function positionUiTour() {
   const centeredLeft = rect.left + rect.width / 2 - panelWidth / 2;
 
   uiTourPanel.style.left = `${Math.min(viewportWidth - panelWidth - safeMargin, Math.max(safeMargin, centeredLeft))}px`;
-  uiTourPanel.style.top = `${panelTop}px`;
+  uiTourPanel.style.top = `${Math.max(topInset, panelTop)}px`;
 }
 
 function showUiTourStep(index) {
@@ -1992,7 +1998,7 @@ function showTeamSelection() {
   }
 
   const chosen = teams[gameState.selectedTeam];
-  if (chosen && chosen.cost * startingContractYears[chosen.offerTier] > gameState.startingCapital) resetStartingTeamSelection();
+  if (chosen && chosen.cost * startingYears(chosen) > gameState.startingCapital) resetStartingTeamSelection();
   renderTeamCards();
   teamDriverName.textContent = nameInput.value.trim().toUpperCase();
   teamDriverOrigin.textContent = `${codeInput.value} · ${countrySelect.value.toUpperCase()} · #${numberInput.value} · ${formatMoney(gameState.startingCapital)}`;
@@ -2000,7 +2006,7 @@ function showTeamSelection() {
   if (gameState.selectedTeam) {
     gameState.budget = gameState.startingCapital;
     const team = teams[gameState.selectedTeam];
-    const contractYears = startingContractYears[team.offerTier];
+    const contractYears = startingYears(team);
     teamSelectionSummary.innerHTML = `<strong>${team.name.toUpperCase()}</strong>&nbsp; · &nbsp;Contrato por ${contractYears} ${contractYears === 1 ? "temporada" : "temporadas"}.${startingContractBudgetCopy(gameState.selectedTeam)}`;
   }
   showOnly(teamScreen);
@@ -3284,19 +3290,24 @@ function buildMarketContractOffer(teamId, index) {
     : formationContract
     ? profile === "PRIMAS ALTAS" ? 1 : 2
     : profile === "FIJO" ? 3 : profile === "PRIMAS ALTAS" ? 1 : 2;
-  const years = marketAge >= 45 ? 1 : marketAge >= SECOND_CAREER_AGE ? Math.min(2, baseYears) : baseYears;
+  let years = marketAge >= 45 ? 1 : marketAge >= SECOND_CAREER_AGE ? Math.min(2, baseYears) : baseYears;
   const agePenalty = marketAge < VETERAN_MARKET_AGE
     ? 0
     : Math.min(0.65, (marketAge - (VETERAN_MARKET_AGE - 1)) * 0.055);
   const veteranValueFactor = 1 - agePenalty;
   const baseBonus = Math.max(6000, Math.round((team.pace * 130 + average * 90) / 1000) * 1000);
   let salary = 0;
-  let annualCost = Math.max(25000, Math.round(team.cost * clampValue(1.06 - average / 190 - gameState.fame / 260, 0.48, 0.92) / 1000) * 1000);
+  // A strong last season makes teams cheaper to join: results, not luck, keep a funded career alive.
+  const formDiscount = Math.max(0, (gameState.seasonPerformance?.score ?? 5) - 5) * 0.07;
+  let annualCost = Math.max(20000, Math.round(team.cost * clampValue(1.06 - average / 190 - gameState.fame / 260 - formDiscount, 0.4, 0.92) / 1000) * 1000);
   if (professional) {
     annualCost = 0;
     const baseSalary = Math.max(35000, Math.round(((average - 55) * 6500 + team.pace * 900) / 5000) * 5000);
     salary = Math.max(15000, Math.round(baseSalary * (profile === "FIJO" ? 1.25 : profile === "PRIMAS ALTAS" ? 0.62 : 0.92) * veteranValueFactor / 1000) * 1000);
   }
+  // Seats are paid in full up front: when the player can cover one season but not the whole
+  // deal, the team offers a single season instead of shutting the door.
+  if (annualCost > 0 && years > 1 && annualCost * years > gameState.budget) years = 1;
   return {
     id: `${teamId}-${gameState.currentYear + 1}-${index}`,
     teamId,
@@ -4015,7 +4026,7 @@ function showSeasonResults(performance) {
   const crownMilestones = gameState.lastCrownMilestones;
   const latestCrownMilestone = crownMilestones.at(-1);
   seasonResultsTitle.textContent = latestCrownMilestone?.title ?? (prestigeResult?.won ? `Ganaste ${prestigeResult.name}` : narrative.headline);
-  seasonResultsLead.textContent = `${driverSurname()} completó ${performance.races} carreras con ${team.name} en ${playerChampionshipName()}. ${champion ? "El campeonato terminó en tus manos." : `El año terminó en la posición ${performance.championshipPosition}.`}`;
+  seasonResultsLead.textContent = `${driverSurname()} completó ${performance.races} carreras con ${team.name} (${playerChampionshipName()}). ${champion ? "El campeonato terminó en tus manos." : `El año terminó en la posición ${performance.championshipPosition}.`}`;
   seasonResultsPosition.textContent = `P${performance.championshipPosition}`;
   seasonResultsRating.textContent = formatSingleDecimal(rating);
   seasonResultsRatingBox.dataset.tone = rating >= 8 ? "great" : rating >= 6 ? "steady" : "hard";
@@ -4213,7 +4224,7 @@ function projectedConsistency(card) {
 
 function crashProbability(card) {
   const inverseConsistency = 100 - projectedConsistency(card);
-  const baseProbability = inverseConsistency * 0.25;
+  const baseProbability = inverseConsistency * 0.12;
   return clampValue(baseProbability + (card.seasonRiskBonus ?? 0), 0.5, 45);
 }
 
@@ -5837,15 +5848,17 @@ function buildEventSummary() {
   const startPosition = projectedEventStartPosition(team, effectiveStats, discipline, gameState.age);
   const gained = skillPositionGain(skill, discipline, gameState.age);
   const finishPosition = clampValue(startPosition - gained - externalFactor.positions, 1, 12);
-  const incidentChance = (completedSkills.some((item) => item.type === "reaction") && gameState.startStrategy === "attack" ? 0.14 : 0.04)
-    + (100 - effectiveStats.consistency) * 0.001
+  // Incidents come from risks the player chose (attacking start, risky cards, low consistency), not pure luck.
+  const incidentChance = (completedSkills.some((item) => item.type === "reaction") && gameState.startStrategy === "attack" ? 0.14 : 0)
+    + Math.max(0, 55 - effectiveStats.consistency) * 0.002
     + gameState.seasonCrashRiskBonus / 100;
   const incident = skill.incident || Math.random() < incidentChance;
   const victory = finishPosition === 1 && !incident;
-  const incidentCost = incident ? Math.round((6000 + Math.random() * 7000) / 1000) * 1000 : 0;
+  const incidentCost = incident ? 9000 : 0;
   if (incidentCost) gameState.budget = Math.max(0, gameState.budget - incidentCost);
 
-  const skillBonus = clampValue((skill.score - 5) * 0.24, -1, 1.5);
+  // Execution on track is what the player controls, so it carries real weight in the season grade.
+  const skillBonus = clampValue((skill.score - 5) * 0.45, -1.5, 2.2);
   const rarityBonus = card.rarity === "legendary" ? 0.8 : card.rarity === "rare" ? 0.5 : 0.3;
   const incidentPenalty = incident ? 1.4 : 0;
   const earlierCrashPenalty = gameState.decisionOutcome.crashed ? 1.2 : 0;
