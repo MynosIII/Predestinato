@@ -99,12 +99,19 @@
   }
   window.GameI18n = {t:translate,setLanguage,get language(){return language;},refresh};
   function init() {
-    const bar = document.createElement('nav');
-    bar.className = 'telemetry-language';
-    bar.setAttribute('aria-label','Language / Idioma');
-    bar.innerHTML = '<span>TELEMETRY <b>1</b></span><div><button type="button" data-language="es" lang="es">Español</button><button type="button" data-language="en" lang="en">English</button></div>';
-    document.body.prepend(bar);
-    bar.querySelectorAll('button').forEach(button => button.addEventListener('click',()=>setLanguage(button.dataset.language)));
+    // Inside the Telemetry One site the page already has its own header and language switch:
+    // it passes ?lang= and the game drops its duplicate bar.
+    let embedded = false;
+    try { embedded = window.self !== window.top && new URLSearchParams(location.search).has('lang'); } catch {}
+    if (embedded) document.documentElement.classList.add('is-embedded');
+    else {
+      const bar = document.createElement('nav');
+      bar.className = 'telemetry-language';
+      bar.setAttribute('aria-label','Language / Idioma');
+      bar.innerHTML = '<span>TELEMETRY <b>1</b></span><div><button type="button" data-language="es" lang="es">Español</button><button type="button" data-language="en" lang="en">English</button></div>';
+      document.body.prepend(bar);
+      bar.querySelectorAll('button').forEach(button => button.addEventListener('click',()=>setLanguage(button.dataset.language)));
+    }
     observer = new MutationObserver(records => {
       observer.disconnect();
       const roots = new Set();
