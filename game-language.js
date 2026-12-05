@@ -38,6 +38,8 @@
         if (found) {
           result = pattern[language];
           pattern.keys.forEach((token,index) => { result = result.replaceAll(token, exact.get(found[index+1])?.[language] || found[index+1]); });
+          // Placeholders can carry Spanish copy from a longer template: translate what is left of it.
+          if (language === 'en' && fragmentPattern) result = result.replace(fragmentPattern,part=>fragments[part]);
           break;
         }
       }

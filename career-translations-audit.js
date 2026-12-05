@@ -46,6 +46,23 @@ Indianápolis · Estados Unidos|Indianapolis · United States
 Río de Janeiro · Brasil|Rio de Janeiro · Brazil
 Empezá desde cero y construí una vida en el automovilismo. Cada decisión, cada riesgo y cada décima pueden cambiar tu destino.|Start from scratch and build a life in motorsport. Every decision, every risk and every tenth of a second can change your future.
 de abajo hacia arriba|from bottom to top
+y agregaste USD 25.000 a tu valor de mercado.|and added USD 25.000 to your market value.
+Tu fama actual aporta hasta|Your current fame adds up to
+agregaste USD 25.000 a tu valor de mercado.|added USD 25.000 to your market value.
+CANCHERO Y FORMAL|SWAGGER AND FORMAL
+FORMAL Y PERSONALIDAD|FORMAL AND PERSONALITY
+PERSONALIDAD Y HUMILDE|PERSONALITY AND HUMBLE
+PERSONALIDAD Y FORMAL|PERSONALITY AND FORMAL
+FORMAL Y HUMILDE|FORMAL AND HUMBLE
+HUMILDE Y FORMAL|HUMBLE AND FORMAL
+HUMILDE Y PERSONALIDAD|HUMBLE AND PERSONALITY
+CANCHERO Y PERSONALIDAD|SWAGGER AND PERSONALITY
+PERSONALIDAD Y CANCHERO|PERSONALITY AND SWAGGER
+FORMAL Y CANCHERO|FORMAL AND SWAGGER
+CANCHERO Y HUMILDE|SWAGGER AND HUMBLE
+HUMILDE Y CANCHERO|HUMBLE AND SWAGGER
+Ganaste la prueba|You won the event
+Carrera de casa de|Home race in
 Ganaste una carrera.|You won a race.
 Ganaste|You won
 carreras.|races.
@@ -61,3 +78,10 @@ por 4 temporadas|for 4 seasons
 3 temporadas|3 seasons
 4 temporadas|4 seasons
 `.trim().split('\n').map(line=>line.split('|'))));
+
+window.GAME_TRANSLATIONS.push(
+  ['Your P{0} in {1} leaves your valid total at {2}/40.','Tu P{0} en {1} deja el total válido en {2}/40.'],
+  ['At {0}, permanent retirement arrived. No new contracts appear, but your career closes with all its results.','Con {0} años llegó el retiro definitivo del automovilismo. Ya no aparecen nuevos contratos, pero tu trayectoria queda cerrada con todos sus resultados.']
+);
+// Reaction copy is followed by the event result in the same text node; match it before the shorter template.
+window.GAME_TRANSLATIONS.unshift(['You reacted in {0} seconds using a {1} strategy. {2}','Reaccionaste en {0} segundos con una estrategia {1}. {2}']);
