@@ -808,8 +808,10 @@ const teamNameRegions = {
   apexF3: ["france", "england", "italy"],
   grandPrixF2: ["england", "france", "italy"],
   vertexGrandPrix: ["england", "germany", "netherlands"],
+  pacificIndy: ["england", "brazil", "netherlands", "argentina"],
   continentalTouring: ["germany", "belgium", "spain"],
   summitRally: ["france", "germany", "italy"],
+  titanWrc: ["france", "belgium", "spain", "germany"],
   endurancePro: ["belgium", "france", "england"],
   nordsternTcr: ["germany", "netherlands", "belgium"],
   iberiaTcr: ["spain", "portugal", "france"],
@@ -1562,9 +1564,15 @@ const offerTierLabels = {
 
 const startingContractYears = { top: 1, mid: 2, budget: 3 };
 
+// The whole starting contract is paid up front; if the capital only covers one season, the deal is cut to one.
+function startingYears(team) {
+  const years = startingContractYears[team.offerTier];
+  return years > 1 && team.cost * years > (gameState.startingCapital ?? Infinity) ? 1 : years;
+}
+
 function buildStartingContract(teamId) {
   const team = teams[teamId];
-  const years = startingContractYears[team.offerTier];
+  const years = startingYears(team);
   return {
     teamId,
     startYear: 2026,
@@ -1657,6 +1665,8 @@ function resetCareerEventFlow() {
 }
 
 function selectStartingTeam(teamId) {
+  const offeredTeam = teams[teamId];
+  if (!offeredTeam || offeredTeam.cost * startingYears(offeredTeam) > gameState.startingCapital) return;
   gameState.careerEnded = false;
   gameState.selectedTeam = teamId;
   const regionalRoster = buildRegionalRoster(teamId);
@@ -1766,7 +1776,18 @@ function selectStartingTeam(teamId) {
   resetCareerEventFlow();
   confirmTeamButton.disabled = false;
   const team = teams[teamId];
-  teamSelectionSummary.innerHTML = `<strong>${team.name.toUpperCase()}</strong>&nbsp; · &nbsp;Contrato por ${gameState.contract.years} ${gameState.contract.years === 1 ? "temporada" : "temporadas"}. ${team.summary}`;
+  teamSelectionSummary.innerHTML = `<strong>${team.name.toUpperCase()}</strong>&nbsp; · &nbsp;Contrato por ${gameState.contract.years} ${gameState.contract.years === 1 ? "temporada" : "temporadas"}.${startingContractBudgetCopy(teamId)}`;
+}
+
+function startingContractBudgetCopy(teamId) {
+  const team = teams[teamId];
+  const years = startingYears(team);
+  const total = team.cost * years;
+  const left = gameState.startingCapital - total;
+  const cheapestSeat = Math.min(...(gameState.offeredTeams.length ? gameState.offeredTeams : [teamId]).map((id) => teams[id].cost));
+  if (left < 0) return ` <b class="is-warning">El contrato completo cuesta ${formatMoney(total)} y tu capital es de ${formatMoney(gameState.startingCapital)}: no vas a poder pagarlo entero.</b>`;
+  if (left < cheapestSeat) return ` <b class="is-warning">Al terminar el contrato te quedarían ${formatMoney(left)}, menos de lo que cuesta un asiento para seguir.</b>`;
+  return ` Al terminar el contrato te quedarían ${formatMoney(left)} más lo que ganes.`;
 }
 
 function renderTeamCards(teamIds = gameState.offeredTeams) {
@@ -1775,11 +1796,12 @@ function renderTeamCards(teamIds = gameState.offeredTeams) {
     const logo = team.logo
       ? `<img src="${team.logo}" alt="Logo de ${team.name}" />`
       : `<span class="team-card__wordmark">${team.wordmark}</span>`;
-    const checked = gameState.selectedTeam === id ? " checked" : "";
+    const unaffordable = team.cost * startingYears(team) > gameState.startingCapital;
+    const checked = gameState.selectedTeam === id && !unaffordable ? " checked" : "";
 
     return `
-      <label class="team-option">
-        <input type="radio" name="kartTeam" value="${id}"${checked} />
+      <label class="team-option${unaffordable ? " is-unaffordable" : ""}">
+        <input type="radio" name="kartTeam" value="${id}"${checked}${unaffordable ? " disabled" : ""} />
         <span class="team-card team-card--${team.offerTier}">
           <span class="team-card__topline"><small>OFERTA ${String(index + 1).padStart(2, "0")}</small><b>${offerTierLabels[team.offerTier]}</b></span>
           <span class="team-card__logo-wrap">${logo}</span>
@@ -1791,8 +1813,8 @@ function renderTeamCards(teamIds = gameState.offeredTeams) {
             <span><small>APOYO</small><b>${team.support}</b></span>
           </span>
           <span class="team-card__offer"><small>COSTO POR TEMPORADA</small><b>${formatMoney(team.cost)}</b></span>
-          <span class="team-card__contract"><small>CONTRATO</small><b>${startingContractYears[team.offerTier]} ${startingContractYears[team.offerTier] === 1 ? "AÑO" : "AÑOS"}</b></span>
-          <span class="team-card__perk">${team.perk}</span>
+          <span class="team-card__contract"><small>CONTRATO</small><b>${startingYears(team)} ${startingYears(team) === 1 ? "AÑO" : "AÑOS"}</b></span>
+          <span class="team-card__perk">${unaffordable ? `Fuera de presupuesto: el contrato completo cuesta ${formatMoney(team.cost * startingYears(team))}.` : team.perk}</span>
           <i class="team-card__check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8 2.5 2.5L12 5" /></svg></i>
         </span>
       </label>
@@ -1901,22 +1923,25 @@ function positionUiTour() {
   const viewportHeight = window.innerHeight;
   const safeMargin = 16;
   const spotlightGap = 7;
+  // The fixed language bar sits above everything; keep the panel clear of it.
+  const topInset = (document.querySelector(".telemetry-language")?.getBoundingClientRect().bottom ?? 0) + safeMargin;
 
   uiTourSpotlight.style.left = `${Math.max(safeMargin, rect.left - spotlightGap)}px`;
-  uiTourSpotlight.style.top = `${Math.max(safeMargin, rect.top - spotlightGap)}px`;
+  const spotlightTop = Math.max(topInset, rect.top - spotlightGap);
+  uiTourSpotlight.style.top = `${spotlightTop}px`;
   uiTourSpotlight.style.width = `${Math.min(viewportWidth - safeMargin * 2, rect.width + spotlightGap * 2)}px`;
-  uiTourSpotlight.style.height = `${Math.min(viewportHeight - safeMargin * 2, rect.height + spotlightGap * 2)}px`;
+  uiTourSpotlight.style.height = `${Math.max(0, Math.min(viewportHeight - safeMargin - spotlightTop, rect.bottom + spotlightGap - spotlightTop))}px`;
 
   const panelWidth = Math.min(350, viewportWidth - safeMargin * 2);
   uiTourPanel.style.width = `${panelWidth}px`;
   const panelHeight = uiTourPanel.offsetHeight || 190;
   const below = rect.bottom + 18;
   const above = rect.top - panelHeight - 18;
-  const panelTop = below + panelHeight <= viewportHeight - safeMargin ? below : Math.max(safeMargin, above);
+  const panelTop = below + panelHeight <= viewportHeight - safeMargin ? below : Math.max(topInset, above);
   const centeredLeft = rect.left + rect.width / 2 - panelWidth / 2;
 
   uiTourPanel.style.left = `${Math.min(viewportWidth - panelWidth - safeMargin, Math.max(safeMargin, centeredLeft))}px`;
-  uiTourPanel.style.top = `${panelTop}px`;
+  uiTourPanel.style.top = `${Math.max(topInset, panelTop)}px`;
 }
 
 function showUiTourStep(index) {
@@ -1972,6 +1997,8 @@ function showTeamSelection() {
     resetStartingTeamSelection();
   }
 
+  const chosen = teams[gameState.selectedTeam];
+  if (chosen && chosen.cost * startingYears(chosen) > gameState.startingCapital) resetStartingTeamSelection();
   renderTeamCards();
   teamDriverName.textContent = nameInput.value.trim().toUpperCase();
   teamDriverOrigin.textContent = `${codeInput.value} · ${countrySelect.value.toUpperCase()} · #${numberInput.value} · ${formatMoney(gameState.startingCapital)}`;
@@ -1979,8 +2006,8 @@ function showTeamSelection() {
   if (gameState.selectedTeam) {
     gameState.budget = gameState.startingCapital;
     const team = teams[gameState.selectedTeam];
-    const contractYears = startingContractYears[team.offerTier];
-    teamSelectionSummary.innerHTML = `<strong>${team.name.toUpperCase()}</strong>&nbsp; · &nbsp;Contrato por ${contractYears} ${contractYears === 1 ? "temporada" : "temporadas"}. ${team.summary}`;
+    const contractYears = startingYears(team);
+    teamSelectionSummary.innerHTML = `<strong>${team.name.toUpperCase()}</strong>&nbsp; · &nbsp;Contrato por ${contractYears} ${contractYears === 1 ? "temporada" : "temporadas"}.${startingContractBudgetCopy(gameState.selectedTeam)}`;
   }
   showOnly(teamScreen);
 }
@@ -2055,7 +2082,8 @@ function weightedItem(items) {
 }
 
 function randomRegionalName(regions, excludedNames = []) {
-  const availableRegions = Array.isArray(regions) ? regions : [regions];
+  const availableRegions = (Array.isArray(regions) ? regions : [regions]).filter((region) => regionalNamePools[region]);
+  if (!availableRegions.length) availableRegions.push("england");
   const exclusions = new Set(excludedNames.map((name) => name.trim().toLocaleLowerCase("es")));
 
   for (let attempt = 0; attempt < 40; attempt += 1) {
@@ -2069,7 +2097,7 @@ function randomRegionalName(regions, excludedNames = []) {
 }
 
 function buildRegionalRoster(teamId) {
-  const regions = teamNameRegions[teamId];
+  const regions = teamNameRegions[teamId] ?? countryNameRegions[countrySelect.value] ?? "england";
   const teammate = randomRegionalName(regions, [nameInput.value]);
   const rival = randomRegionalName(regions, [nameInput.value, teammate]);
   return { teammate, rival };
@@ -2121,8 +2149,24 @@ function renderStore() {
   refreshStore();
 }
 
+// Seat cost still owed for the current contract, this season included until it is settled.
+function contractSeatObligation() {
+  const contract = gameState.contract;
+  if (!contract || contract.salary > 0) return 0;
+  const program = gameState.programId ? developmentPrograms[gameState.programId] : null;
+  const perSeason = Math.round(contract.annualCost * (1 - (program?.fundingRate ?? 0)) / 1000) * 1000;
+  // remaining counts this season until finalizeSeasonAndContinue settles and decrements it.
+  return Math.max(0, perSeason - (program?.seasonGrant ?? 0)) * Math.max(0, contract.remaining);
+}
+
+function storeSpendableBudget() {
+  return Math.max(0, gameState.budget - contractSeatObligation());
+}
+
 function refreshStore() {
   storeBalance.textContent = formatMoney(gameState.budget);
+  const reserved = contractSeatObligation();
+  storeStatus.textContent = reserved ? `${formatMoney(reserved)} quedan reservados para pagar tu asiento hasta el final del contrato.` : "";
 
   storeItems.forEach((item) => {
     const card = storeDialog.querySelector(`[data-item="${item.id}"]`);
@@ -2131,14 +2175,14 @@ function refreshStore() {
 
     const owned = gameState.ownedItems.has(item.id);
     card.classList.toggle("is-owned", owned);
-    button.disabled = owned || item.cost > gameState.budget;
+    button.disabled = owned || item.cost > storeSpendableBudget();
     button.textContent = owned ? "COMPRADO" : formatMoney(item.cost);
   });
 }
 
 function buyStoreItem(itemId) {
   const item = storeItems.find((candidate) => candidate.id === itemId);
-  if (!item || gameState.ownedItems.has(item.id) || item.cost > gameState.budget) return;
+  if (!item || gameState.ownedItems.has(item.id) || item.cost > storeSpendableBudget()) return;
 
   gameState.budget -= item.cost;
   gameState.ownedItems.add(item.id);
@@ -3157,7 +3201,8 @@ function settleSeasonContract(performance) {
   const seatCost = Math.round(contract.annualCost * (1 - fundingRate) / 1000) * 1000;
   const grossIncome = salary + performanceBonuses + grant + programPerformanceGrant;
   const payout = grossIncome - seatCost;
-  gameState.budget = Math.max(0, gameState.budget + payout);
+  // May go negative here: sponsors settle next, then finalizeSeasonAndContinue checks for an unpaid seat.
+  gameState.budget += payout;
   gameState.earned += grossIncome;
   gameState.careerResults.wins += performance.wins;
   gameState.careerResults.races += performance.races;
@@ -3245,19 +3290,24 @@ function buildMarketContractOffer(teamId, index) {
     : formationContract
     ? profile === "PRIMAS ALTAS" ? 1 : 2
     : profile === "FIJO" ? 3 : profile === "PRIMAS ALTAS" ? 1 : 2;
-  const years = marketAge >= 45 ? 1 : marketAge >= SECOND_CAREER_AGE ? Math.min(2, baseYears) : baseYears;
+  let years = marketAge >= 45 ? 1 : marketAge >= SECOND_CAREER_AGE ? Math.min(2, baseYears) : baseYears;
   const agePenalty = marketAge < VETERAN_MARKET_AGE
     ? 0
     : Math.min(0.65, (marketAge - (VETERAN_MARKET_AGE - 1)) * 0.055);
   const veteranValueFactor = 1 - agePenalty;
   const baseBonus = Math.max(6000, Math.round((team.pace * 130 + average * 90) / 1000) * 1000);
   let salary = 0;
-  let annualCost = Math.max(25000, Math.round(team.cost * clampValue(1.06 - average / 190 - gameState.fame / 260, 0.48, 0.92) / 1000) * 1000);
+  // A strong last season makes teams cheaper to join: results, not luck, keep a funded career alive.
+  const formDiscount = Math.max(0, (gameState.seasonPerformance?.score ?? 5) - 5) * 0.07;
+  let annualCost = Math.max(20000, Math.round(team.cost * clampValue(1.06 - average / 190 - gameState.fame / 260 - formDiscount, 0.4, 0.92) / 1000) * 1000);
   if (professional) {
     annualCost = 0;
     const baseSalary = Math.max(35000, Math.round(((average - 55) * 6500 + team.pace * 900) / 5000) * 5000);
     salary = Math.max(15000, Math.round(baseSalary * (profile === "FIJO" ? 1.25 : profile === "PRIMAS ALTAS" ? 0.62 : 0.92) * veteranValueFactor / 1000) * 1000);
   }
+  // Seats are paid in full up front: when the player can cover one season but not the whole
+  // deal, the team offers a single season instead of shutting the door.
+  if (annualCost > 0 && years > 1 && annualCost * years > gameState.budget) years = 1;
   return {
     id: `${teamId}-${gameState.currentYear + 1}-${index}`,
     teamId,
@@ -3509,13 +3559,18 @@ function contractPrimaryAmount(contract) {
 
 function marketFinancingQuote(contract, programId = "independent") {
   const program = programId === "independent" ? null : developmentPrograms[programId];
-  const netCost = contract.salary > 0
+  const years = contract.years ?? 1;
+  const seasonCost = contract.salary > 0
     ? 0
     : Math.round(contract.annualCost * (1 - (program?.fundingRate ?? 0)) / 1000) * 1000;
-  const available = gameState.budget + (program?.seasonGrant ?? 0);
+  // The whole contract has to be covered: every season's seat, less the program's yearly grant.
+  const netCost = seasonCost * years;
+  const available = gameState.budget + (program?.seasonGrant ?? 0) * years;
   return {
     programId,
-    programName: program?.name ?? "financiación propia",
+    programName: program?.name ?? null,
+    seasonCost,
+    years,
     netCost,
     available,
     affordable: contract.salary > 0 || netCost <= available
@@ -3593,10 +3648,10 @@ function updateMarketSelection() {
   confirmMarketButton.disabled = !affordable;
   const financialCopy = contract.salary > 0
     ? `Sueldo ${formatMoney(contract.salary)} más primas.`
-    : `Costo neto del asiento ${formatMoney(fundedCost)}${program ? ` después del apoyo de ${program.name}` : ""}.`;
+    : `Asiento ${formatMoney(quote.seasonCost)} por temporada${program ? ` después del apoyo de ${program.name}` : ""}; ${formatMoney(fundedCost)} en total.`;
   marketSelectionSummary.textContent = affordable
     ? `${teams[contract.teamId].name.toUpperCase()} · ${contract.years} ${contract.years === 1 ? "TEMPORADA" : "TEMPORADAS"}. ${financialCopy}`
-    : `NO ALCANZA EL CAPITAL: DISPONÉS DE ${formatMoney(available)} Y EL ASIENTO EXIGE ${formatMoney(fundedCost)}.`;
+    : `NO ALCANZA EL CAPITAL: DISPONÉS DE ${formatMoney(available)} Y ${quote.years === 1 ? "EL ASIENTO EXIGE" : `LAS ${quote.years} TEMPORADAS DE ASIENTO EXIGEN`} ${formatMoney(fundedCost)}.`;
 }
 
 function showTransferMarket() {
@@ -3679,8 +3734,16 @@ function showFinancialGameOver(cheapestOffer) {
   careerEndKicker.textContent = "GAME OVER · FIN DE LA CARRERA";
   careerEndTitle.textContent = "Te quedaste sin plata";
   retirementCopy.textContent = cheapestOffer && quote
-    ? `La opción más barata era ${teams[cheapestOffer.teamId].name}, con un costo neto de ${formatMoney(quote.netCost)}. Incluso con ${quote.programName}, sólo disponías de ${formatMoney(quote.available)}. Sin fondos para asegurar un asiento, tu carrera termina acá.`
+    ? `La opción más barata era ${teams[cheapestOffer.teamId].name}: ${formatMoney(quote.netCost)} por ${quote.years} ${quote.years === 1 ? "temporada" : "temporadas"}${quote.programName ? ` con el apoyo de ${quote.programName}` : ""}. Sólo disponías de ${formatMoney(quote.available)}. Sin fondos para asegurar un asiento, tu carrera termina acá.`
     : "No apareció ninguna estructura capaz de financiar la próxima temporada. Sin fondos para asegurar un asiento, tu carrera termina acá.";
+  retirementDialog.showModal();
+}
+
+function showUnpaidSeatGameOver() {
+  populateCareerEndSummary();
+  careerEndKicker.textContent = "GAME OVER · FIN DE LA CARRERA";
+  careerEndTitle.textContent = "Te quedaste sin plata";
+  retirementCopy.textContent = `No pudiste pagar el asiento de ${teams[gameState.selectedTeam].name}: faltaron ${formatMoney(gameState.seatShortfall)}. El equipo rescindió el contrato y tu carrera termina acá.`;
   retirementDialog.showModal();
 }
 
@@ -3863,6 +3926,8 @@ function finalizeSeasonAndContinue() {
   resolvePressPromise(performance);
   settleSeasonContract(performance);
   settleSponsors(performance);
+  gameState.seatShortfall = Math.max(0, -gameState.budget);
+  if (gameState.seatShortfall) gameState.budget = 0;
   recordSuperLicenceSeason(performance);
   evaluateChampionshipCrown(performance);
   resolveSeasonMatchups(performance);
@@ -3872,7 +3937,9 @@ function finalizeSeasonAndContinue() {
   updateCareerStats();
   const mustLeaveElite = mustLeaveEliteAtSeasonEnd();
   if (mustLeaveElite) gameState.contract.remaining = 0;
-  gameState.pendingSeasonEndAction = shouldRetireFromMotorsport()
+  gameState.pendingSeasonEndAction = gameState.seatShortfall
+    ? "bankrupt"
+    : shouldRetireFromMotorsport()
     ? "retire"
     : gameState.contract.remaining <= 0 || mustLeaveElite
       ? "market"
@@ -3959,7 +4026,7 @@ function showSeasonResults(performance) {
   const crownMilestones = gameState.lastCrownMilestones;
   const latestCrownMilestone = crownMilestones.at(-1);
   seasonResultsTitle.textContent = latestCrownMilestone?.title ?? (prestigeResult?.won ? `Ganaste ${prestigeResult.name}` : narrative.headline);
-  seasonResultsLead.textContent = `${driverSurname()} completó ${performance.races} carreras con ${team.name} en ${playerChampionshipName()}. ${champion ? "El campeonato terminó en tus manos." : `El año terminó en la posición ${performance.championshipPosition}.`}`;
+  seasonResultsLead.textContent = `${driverSurname()} completó ${performance.races} carreras con ${team.name} (${playerChampionshipName()}). ${champion ? "El campeonato terminó en tus manos." : `El año terminó en la posición ${performance.championshipPosition}.`}`;
   seasonResultsPosition.textContent = `P${performance.championshipPosition}`;
   seasonResultsRating.textContent = formatSingleDecimal(rating);
   seasonResultsRatingBox.dataset.tone = rating >= 8 ? "great" : rating >= 6 ? "steady" : "hard";
@@ -4009,6 +4076,7 @@ function showSeasonResults(performance) {
     <article><span>PROGRAMA DE DESARROLLO</span><strong>${programReview?.successful ? "OBJETIVOS CUMPLIDOS" : programReview ? "REVISIÓN PENDIENTE" : "RUTA INDEPENDIENTE"}</strong><p>${programCopy}</p></article>`;
   const actionCopy = {
     retire: "No habrá otra pretemporada: llegó el momento de cerrar la carrera profesional.",
+    bankrupt: `No alcanzó la plata para pagar el asiento: faltaron ${formatMoney(gameState.seatShortfall)}. El equipo rescinde el contrato y tu carrera termina acá.`,
     market: "Tu contrato terminó. El próximo paso será comparar ofertas para la temporada siguiente.",
     "next-season": `Tu contrato continúa por ${gameState.contract.remaining} ${gameState.contract.remaining === 1 ? "temporada" : "temporadas"}. Después de este balance empieza la pretemporada ${gameState.currentYear + 1}.`
   }[gameState.pendingSeasonEndAction];
@@ -4019,7 +4087,7 @@ function showSeasonResults(performance) {
     ? "IR A LA RUEDA DE PRENSA"
     : gameState.pendingSeasonEndAction === "market"
     ? "IR AL MERCADO DE PILOTOS"
-    : gameState.pendingSeasonEndAction === "retire"
+    : ["retire", "bankrupt"].includes(gameState.pendingSeasonEndAction)
       ? "CERRAR MI CARRERA"
       : "EMPEZAR LA PRÓXIMA PRETEMPORADA";
   seasonResultsDialog.showModal();
@@ -4035,6 +4103,10 @@ function continueAfterSeasonResults() {
 }
 
 function continuePostSeasonAction() {
+  if (gameState.pendingSeasonEndAction === "bankrupt") {
+    showUnpaidSeatGameOver();
+    return;
+  }
   if (gameState.pendingSeasonEndAction === "retire") {
     showPlayerRetirement();
     return;
@@ -4152,7 +4224,7 @@ function projectedConsistency(card) {
 
 function crashProbability(card) {
   const inverseConsistency = 100 - projectedConsistency(card);
-  const baseProbability = inverseConsistency * 0.25;
+  const baseProbability = inverseConsistency * 0.12;
   return clampValue(baseProbability + (card.seasonRiskBonus ?? 0), 0.5, 45);
 }
 
@@ -5219,7 +5291,7 @@ function resetBrakingGame() {
     targetWidth
   };
   brakingZoneReadout.textContent = `${Math.round(targetWidth)}%`;
-  brakingStatus.textContent = "Iniciá la medición y preparate para frenar.";
+  brakingStatus.textContent = "";
   brakingButton.disabled = false;
   brakingButton.className = "reaction-button braking-button";
   brakingButton.textContent = "INICIAR MEDICIÓN";
@@ -5281,7 +5353,7 @@ function handleBrakingButton() {
 function resetSimonGame() {
   gameState.simonState = { running: false, accepting: false, sequence: [], inputIndex: 0, round: 0, mistakes: 0 };
   simonPads.forEach((pad) => { pad.disabled = true; pad.classList.remove("is-active"); });
-  simonStatus.textContent = "Memorizá la secuencia de señales del ingeniero.";
+  simonStatus.textContent = "";
   simonStartButton.disabled = false;
   simonStartButton.textContent = "MOSTRAR SECUENCIA";
   simonResult.hidden = true;
@@ -5368,7 +5440,7 @@ function resetMemoryGame() {
   memoryGrid.innerHTML = "";
   memoryPairs.textContent = "0/6";
   memoryAttempts.textContent = "0/5";
-  memoryStatus.textContent = "Encontrá las seis parejas. El quinto error termina la prueba.";
+  memoryStatus.textContent = "";
   memoryStartButton.disabled = false;
   memoryStartButton.textContent = "MEZCLAR Y EMPEZAR";
   memoryResult.hidden = true;
@@ -5459,13 +5531,13 @@ function resetChallengeGame(gameId) {
   challengeGamePanel.style.setProperty("--challenge-accent", config.accent);
   challengeCategory.textContent = config.category;
   challengeCounter.textContent = config.counter;
-  challengeStatus.textContent = config.status;
+  challengeStatus.textContent = "";
   challengeStartButton.hidden = false;
   challengeStartButton.disabled = false;
   challengeStartButton.className = "reaction-button challenge-start";
   challengeStartButton.textContent = config.start;
   challengeResult.hidden = true;
-  challengeArena.innerHTML = `<div class="challenge-readout"><span>${config.category}</span><strong>LISTO</strong><small>${config.status}</small></div>`;
+  challengeArena.innerHTML = `<div class="challenge-readout"><span>${config.category}</span><strong>LISTO</strong></div>`;
 }
 
 function challengeMeterMarkup(targetStart, targetWidth, cursor = 2, leftLabel = "MUY PRONTO", rightLabel = "MUY TARDE") {
@@ -5776,15 +5848,17 @@ function buildEventSummary() {
   const startPosition = projectedEventStartPosition(team, effectiveStats, discipline, gameState.age);
   const gained = skillPositionGain(skill, discipline, gameState.age);
   const finishPosition = clampValue(startPosition - gained - externalFactor.positions, 1, 12);
-  const incidentChance = (completedSkills.some((item) => item.type === "reaction") && gameState.startStrategy === "attack" ? 0.14 : 0.04)
-    + (100 - effectiveStats.consistency) * 0.001
+  // Incidents come from risks the player chose (attacking start, risky cards, low consistency), not pure luck.
+  const incidentChance = (completedSkills.some((item) => item.type === "reaction") && gameState.startStrategy === "attack" ? 0.14 : 0)
+    + Math.max(0, 55 - effectiveStats.consistency) * 0.002
     + gameState.seasonCrashRiskBonus / 100;
   const incident = skill.incident || Math.random() < incidentChance;
   const victory = finishPosition === 1 && !incident;
-  const incidentCost = incident ? Math.round((6000 + Math.random() * 7000) / 1000) * 1000 : 0;
+  const incidentCost = incident ? 9000 : 0;
   if (incidentCost) gameState.budget = Math.max(0, gameState.budget - incidentCost);
 
-  const skillBonus = clampValue((skill.score - 5) * 0.24, -1, 1.5);
+  // Execution on track is what the player controls, so it carries real weight in the season grade.
+  const skillBonus = clampValue((skill.score - 5) * 0.45, -1.5, 2.2);
   const rarityBonus = card.rarity === "legendary" ? 0.8 : card.rarity === "rare" ? 0.5 : 0.3;
   const incidentPenalty = incident ? 1.4 : 0;
   const earlierCrashPenalty = gameState.decisionOutcome.crashed ? 1.2 : 0;
@@ -5842,7 +5916,7 @@ function showEventSummary() {
   eventSummaryLead.textContent = eventCrownMilestone?.copy ?? (summary.victory
     ? `${driverSurname()} ganó la prueba y sube a lo más alto. La celebración es del equipo; la nota sigue considerando todo el fin de semana.`
     : `${driverSurname()} cerró la jornada desde el puesto ${summary.finishPosition}. La nota combina los momentos de la temporada y lo que ocurrió fuera de tu control.`);
-  eventSummaryScore.textContent = summary.score.toFixed(1);
+  eventSummaryScore.textContent = formatSingleDecimal(summary.score);
   eventSummaryMoney.classList.toggle("is-negative", summary.totalCost > 0);
   eventSummaryMoney.classList.toggle("is-clean", summary.totalCost === 0);
   eventSummaryMoneyCopy.textContent = summary.totalCost

@@ -35,6 +35,7 @@ button, select { cursor: pointer; }
   position: relative;
   min-height: 100vh;
   overflow: hidden;
+  overflow: clip;
   padding: 0 clamp(22px, 5vw, 78px) 28px;
   background: var(--bg);
 }
@@ -240,6 +241,9 @@ button, select { cursor: pointer; }
 .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
 .team-option { display: block; cursor: pointer; }
 .team-option > input { position: absolute; opacity: 0; pointer-events: none; }
+.team-option.is-unaffordable { cursor: not-allowed; }
+.team-option.is-unaffordable .team-card { opacity: .5; transform: none; }
+.team-option.is-unaffordable .team-card__perk { color: #ff6b63; }
 .team-card { min-height: 438px; position: relative; display: flex; flex-direction: column; align-items: center; padding: 22px 22px 38px; overflow: hidden; border: 1px solid #38383f; background: linear-gradient(160deg, #1f1f27, #15151e); transition: 180ms ease; }
 .team-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: transparent; transition: background 180ms ease; }
 .team-option:hover .team-card { transform: translateY(-3px); border-color: #505660; }
@@ -274,8 +278,9 @@ button, select { cursor: pointer; }
 .team-card__check { position: absolute; right: 17px; top: 46px; width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid #4b515b; border-radius: 50%; color: transparent; }
 .team-card__check svg { width: 13px; fill: none; stroke: currentColor; stroke-width: 2; }
 .team-option input:checked + .team-card .team-card__check { color: #090a0d; border-color: var(--amber); background: var(--amber); }
-.team-selection-summary { min-height: 56px; margin: 20px 0 14px; display: flex; align-items: center; justify-content: center; padding: 12px 16px; border: 1px solid #262a31; color: #737984; background: rgba(5,6,8,.55); font: 700 10px/1.4 var(--display); letter-spacing: .1em; text-align: center; }
+.team-selection-summary { min-height: 56px; margin: 20px 0 14px; display: block; padding: 12px 16px; border: 1px solid #262a31; color: #737984; background: rgba(5,6,8,.55); font: 700 10px/1.4 var(--display); letter-spacing: .1em; text-align: center; }
 .team-selection-summary strong { color: var(--text); }
+.team-selection-summary .is-warning { color: #ff6b63; }
 .primary-button:disabled { cursor: not-allowed; opacity: .34; filter: grayscale(.4); }
 .style-picker--standalone { margin-top: 0; }
 .style-picker--standalone .style-card { min-height: 210px; }
@@ -567,8 +572,11 @@ button, select { cursor: pointer; }
 .prestige-event-banner::after { content: "P1"; position: absolute; right: 18px; bottom: -15px; color: rgba(255,224,125,.08); font: italic 900 78px/.8 var(--display); }
 .prestige-event-banner span, .prestige-event-banner strong { display: block; position: relative; z-index: 1; }
 .prestige-event-banner span { color: #e8c45d; font: 800 9px/1 var(--display); letter-spacing: .14em; }
+/* The event name is already the stage title right above. */
+#prestige-event-name { display: none; }
 .prestige-event-banner strong { margin-top: 8px; color: white; font: italic 900 30px/.95 var(--display); }
 .prestige-event-banner p { max-width: 680px; position: relative; z-index: 1; margin: 8px 0 0 !important; color: #c8c2ae !important; font-size: 11px !important; line-height: 1.5 !important; }
+.skill-instruction:empty { display: none; }
 .skill-instruction { margin: 15px 0 !important; color: #c4c7cd !important; font: 700 11px/1.5 var(--display); letter-spacing: .06em; text-align: center; }
 .braking-brief { padding: 19px 21px; border: 1px solid #3b434e; border-top: 3px solid var(--red); background: linear-gradient(120deg, rgba(225,6,0,.08), #17171e 46%); }
 .braking-brief span, .braking-brief strong { display: block; }
@@ -766,7 +774,7 @@ button, select { cursor: pointer; }
 .game-dialog__header { position: sticky; z-index: 3; top: 0; min-height: 92px; display: flex; align-items: center; gap: 24px; padding: 22px 28px; border-bottom: 1px solid #252b33; background: rgba(9,13,17,.97); }
 .game-dialog__header .section-kicker { margin-bottom: 6px; }
 .game-dialog__header h2 { margin: 0; font: italic 900 44px/.9 var(--display); letter-spacing: .02em; }
-.dialog-close { width: 40px; height: 40px; margin-left: auto; display: grid; place-items: center; border: 1px solid #353c45; color: #8e98a4; background: #11151a; }
+.dialog-close { flex: none; width: 40px; height: 40px; margin-left: auto; display: grid; place-items: center; border: 1px solid #353c45; color: #8e98a4; background: #11151a; }
 .dialog-close:hover { color: white; border-color: var(--red); }
 .dialog-close svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .game-dialog__body { max-height: calc(90vh - 145px); padding: 27px 28px 38px; overflow-y: auto; }
@@ -1224,8 +1232,9 @@ body.is-touring { overflow: hidden; }
   .motorsport-celebration__copy { padding-inline: 72px; }
   .motorsport-celebration__copy strong { font-size: 30px; }
   .race-loading > strong { font-size: 35px; }
-  .game-dialog__header { padding: 18px; }
-  .game-dialog__header h2 { font-size: 34px; }
+  .game-dialog__header { padding: 18px; gap: 12px; }
+  .game-dialog__header > div:first-child { min-width: 0; }
+  .game-dialog__header h2 { font-size: clamp(26px, 8vw, 34px); }
   .game-dialog__body { padding: 20px 16px 30px; }
   .season-results__header { grid-template-columns: 1fr; padding: 28px 20px 24px; }
   .season-results__position { padding: 14px 0 0; border-top: 1px solid #3a3a42; border-left: 0; text-align: left; }

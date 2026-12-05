@@ -197,7 +197,8 @@ const CrucialGames = (() => {
     const vehicle = crucialVehicleProfileFor(context);
     const track = crucialTrackProfileFor(context);
     root.classList.remove("is-playing");
-    root.innerHTML = `${mapMarkup(track, vehicle)}<div class="crucial-brief"><span>MOMENTO CRUCIAL</span><strong>${definition.title}</strong><p>${definition.lead}</p></div><div class="crucial-play" data-crucial-play></div>`;
+    // Title and instructions already live in the event header above; repeating them here only adds noise.
+    root.innerHTML = `${mapMarkup(track, vehicle)}<div class="crucial-play" data-crucial-play></div>`;
     return { play: root.querySelector("[data-crucial-play]"), vehicle, track };
   }
 

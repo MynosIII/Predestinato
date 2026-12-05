@@ -5,6 +5,9 @@ h1,h2,h3 { font-style:normal; line-height:1.15; text-wrap:balance; }
 .setup-card,.screen-panel,.team-card,.career-card,.skill-panel,.challenge-arena,.career-dialog { border-radius:18px; }
 button,input,.store-item,.story-choice,.team-card,.instinct-card { border-radius:10px; }
 .country-picker img,.driver-preview__copy img,.career-driver__name img,.career-dialog__profile img { object-fit:contain; }
+html { scroll-padding-top:74px; }
+html.is-embedded { scroll-padding-top:16px; }
+html.is-embedded body { padding-top:0; }
 .telemetry-language { position:fixed; inset:0 0 auto; z-index:10000; height:58px; padding:8px clamp(12px,3vw,32px); display:flex; align-items:center; justify-content:space-between; gap:12px; background:#080808; border-bottom:1px solid #333; }
 .telemetry-language>span { font:750 12px/1.2 "Segoe UI",sans-serif; letter-spacing:.12em; }
 .telemetry-language b { color:#ff453a; }
