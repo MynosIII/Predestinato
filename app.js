@@ -808,8 +808,10 @@ const teamNameRegions = {
   apexF3: ["france", "england", "italy"],
   grandPrixF2: ["england", "france", "italy"],
   vertexGrandPrix: ["england", "germany", "netherlands"],
+  pacificIndy: ["england", "brazil", "netherlands", "argentina"],
   continentalTouring: ["germany", "belgium", "spain"],
   summitRally: ["france", "germany", "italy"],
+  titanWrc: ["france", "belgium", "spain", "germany"],
   endurancePro: ["belgium", "france", "england"],
   nordsternTcr: ["germany", "netherlands", "belgium"],
   iberiaTcr: ["spain", "portugal", "france"],
@@ -1766,7 +1768,18 @@ function selectStartingTeam(teamId) {
   resetCareerEventFlow();
   confirmTeamButton.disabled = false;
   const team = teams[teamId];
-  teamSelectionSummary.innerHTML = `<strong>${team.name.toUpperCase()}</strong>&nbsp; · &nbsp;Contrato por ${gameState.contract.years} ${gameState.contract.years === 1 ? "temporada" : "temporadas"}. ${team.summary}`;
+  teamSelectionSummary.innerHTML = `<strong>${team.name.toUpperCase()}</strong>&nbsp; · &nbsp;Contrato por ${gameState.contract.years} ${gameState.contract.years === 1 ? "temporada" : "temporadas"}.${startingContractBudgetCopy(teamId)}`;
+}
+
+function startingContractBudgetCopy(teamId) {
+  const team = teams[teamId];
+  const years = startingContractYears[team.offerTier];
+  const total = team.cost * years;
+  const left = gameState.startingCapital - total;
+  const cheapestSeat = Math.min(...(gameState.offeredTeams.length ? gameState.offeredTeams : [teamId]).map((id) => teams[id].cost));
+  if (left < 0) return ` <b class="is-warning">El contrato completo cuesta ${formatMoney(total)} y tu capital es de ${formatMoney(gameState.startingCapital)}: no vas a poder pagarlo entero.</b>`;
+  if (left < cheapestSeat) return ` <b class="is-warning">Al terminar el contrato te quedarían ${formatMoney(left)}, menos de lo que cuesta un asiento para seguir.</b>`;
+  return ` Al terminar el contrato te quedarían ${formatMoney(left)} más lo que ganes.`;
 }
 
 function renderTeamCards(teamIds = gameState.offeredTeams) {
@@ -1901,9 +1914,11 @@ function positionUiTour() {
   const viewportHeight = window.innerHeight;
   const safeMargin = 16;
   const spotlightGap = 7;
+  // The fixed language bar sits above everything; keep the panel clear of it.
+  const topInset = (document.querySelector(".telemetry-language")?.getBoundingClientRect().bottom ?? 0) + safeMargin;
 
   uiTourSpotlight.style.left = `${Math.max(safeMargin, rect.left - spotlightGap)}px`;
-  uiTourSpotlight.style.top = `${Math.max(safeMargin, rect.top - spotlightGap)}px`;
+  uiTourSpotlight.style.top = `${Math.max(topInset, rect.top - spotlightGap)}px`;
   uiTourSpotlight.style.width = `${Math.min(viewportWidth - safeMargin * 2, rect.width + spotlightGap * 2)}px`;
   uiTourSpotlight.style.height = `${Math.min(viewportHeight - safeMargin * 2, rect.height + spotlightGap * 2)}px`;
 
@@ -1912,7 +1927,7 @@ function positionUiTour() {
   const panelHeight = uiTourPanel.offsetHeight || 190;
   const below = rect.bottom + 18;
   const above = rect.top - panelHeight - 18;
-  const panelTop = below + panelHeight <= viewportHeight - safeMargin ? below : Math.max(safeMargin, above);
+  const panelTop = below + panelHeight <= viewportHeight - safeMargin ? below : Math.max(topInset, above);
   const centeredLeft = rect.left + rect.width / 2 - panelWidth / 2;
 
   uiTourPanel.style.left = `${Math.min(viewportWidth - panelWidth - safeMargin, Math.max(safeMargin, centeredLeft))}px`;
@@ -1980,7 +1995,7 @@ function showTeamSelection() {
     gameState.budget = gameState.startingCapital;
     const team = teams[gameState.selectedTeam];
     const contractYears = startingContractYears[team.offerTier];
-    teamSelectionSummary.innerHTML = `<strong>${team.name.toUpperCase()}</strong>&nbsp; · &nbsp;Contrato por ${contractYears} ${contractYears === 1 ? "temporada" : "temporadas"}. ${team.summary}`;
+    teamSelectionSummary.innerHTML = `<strong>${team.name.toUpperCase()}</strong>&nbsp; · &nbsp;Contrato por ${contractYears} ${contractYears === 1 ? "temporada" : "temporadas"}.${startingContractBudgetCopy(gameState.selectedTeam)}`;
   }
   showOnly(teamScreen);
 }
@@ -2055,7 +2070,8 @@ function weightedItem(items) {
 }
 
 function randomRegionalName(regions, excludedNames = []) {
-  const availableRegions = Array.isArray(regions) ? regions : [regions];
+  const availableRegions = (Array.isArray(regions) ? regions : [regions]).filter((region) => regionalNamePools[region]);
+  if (!availableRegions.length) availableRegions.push("england");
   const exclusions = new Set(excludedNames.map((name) => name.trim().toLocaleLowerCase("es")));
 
   for (let attempt = 0; attempt < 40; attempt += 1) {
@@ -2069,7 +2085,7 @@ function randomRegionalName(regions, excludedNames = []) {
 }
 
 function buildRegionalRoster(teamId) {
-  const regions = teamNameRegions[teamId];
+  const regions = teamNameRegions[teamId] ?? countryNameRegions[countrySelect.value] ?? "england";
   const teammate = randomRegionalName(regions, [nameInput.value]);
   const rival = randomRegionalName(regions, [nameInput.value, teammate]);
   return { teammate, rival };
@@ -5219,7 +5235,7 @@ function resetBrakingGame() {
     targetWidth
   };
   brakingZoneReadout.textContent = `${Math.round(targetWidth)}%`;
-  brakingStatus.textContent = "Iniciá la medición y preparate para frenar.";
+  brakingStatus.textContent = "";
   brakingButton.disabled = false;
   brakingButton.className = "reaction-button braking-button";
   brakingButton.textContent = "INICIAR MEDICIÓN";
@@ -5281,7 +5297,7 @@ function handleBrakingButton() {
 function resetSimonGame() {
   gameState.simonState = { running: false, accepting: false, sequence: [], inputIndex: 0, round: 0, mistakes: 0 };
   simonPads.forEach((pad) => { pad.disabled = true; pad.classList.remove("is-active"); });
-  simonStatus.textContent = "Memorizá la secuencia de señales del ingeniero.";
+  simonStatus.textContent = "";
   simonStartButton.disabled = false;
   simonStartButton.textContent = "MOSTRAR SECUENCIA";
   simonResult.hidden = true;
@@ -5368,7 +5384,7 @@ function resetMemoryGame() {
   memoryGrid.innerHTML = "";
   memoryPairs.textContent = "0/6";
   memoryAttempts.textContent = "0/5";
-  memoryStatus.textContent = "Encontrá las seis parejas. El quinto error termina la prueba.";
+  memoryStatus.textContent = "";
   memoryStartButton.disabled = false;
   memoryStartButton.textContent = "MEZCLAR Y EMPEZAR";
   memoryResult.hidden = true;
@@ -5459,13 +5475,13 @@ function resetChallengeGame(gameId) {
   challengeGamePanel.style.setProperty("--challenge-accent", config.accent);
   challengeCategory.textContent = config.category;
   challengeCounter.textContent = config.counter;
-  challengeStatus.textContent = config.status;
+  challengeStatus.textContent = "";
   challengeStartButton.hidden = false;
   challengeStartButton.disabled = false;
   challengeStartButton.className = "reaction-button challenge-start";
   challengeStartButton.textContent = config.start;
   challengeResult.hidden = true;
-  challengeArena.innerHTML = `<div class="challenge-readout"><span>${config.category}</span><strong>LISTO</strong><small>${config.status}</small></div>`;
+  challengeArena.innerHTML = `<div class="challenge-readout"><span>${config.category}</span><strong>LISTO</strong></div>`;
 }
 
 function challengeMeterMarkup(targetStart, targetWidth, cursor = 2, leftLabel = "MUY PRONTO", rightLabel = "MUY TARDE") {
@@ -5842,7 +5858,7 @@ function showEventSummary() {
   eventSummaryLead.textContent = eventCrownMilestone?.copy ?? (summary.victory
     ? `${driverSurname()} ganó la prueba y sube a lo más alto. La celebración es del equipo; la nota sigue considerando todo el fin de semana.`
     : `${driverSurname()} cerró la jornada desde el puesto ${summary.finishPosition}. La nota combina los momentos de la temporada y lo que ocurrió fuera de tu control.`);
-  eventSummaryScore.textContent = summary.score.toFixed(1);
+  eventSummaryScore.textContent = formatSingleDecimal(summary.score);
   eventSummaryMoney.classList.toggle("is-negative", summary.totalCost > 0);
   eventSummaryMoney.classList.toggle("is-clean", summary.totalCost === 0);
   eventSummaryMoneyCopy.textContent = summary.totalCost

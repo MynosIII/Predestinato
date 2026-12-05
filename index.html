@@ -413,17 +413,12 @@
             </div>
 
             <div class="skill-game-panel braking-game" id="braking-game-panel" hidden>
-              <div class="braking-brief">
-                <span>FRENADA DE ATAQUE</span>
-                <strong>Encontrá el punto exacto</strong>
-                <p>El marcador recorre la barra. Frená cuando esté dentro de la zona óptima; cuanto más cerca del centro, mejor será la maniobra.</p>
-              </div>
               <div class="braking-hud"><span>ZONA ÓPTIMA <b id="braking-zone-readout">20%</b></span><span>INTENTO <b>ÚNICO</b></span></div>
               <div class="braking-meter" id="braking-meter" role="img" aria-label="Barra de precisión de frenada">
                 <span class="braking-meter__target" id="braking-target"></span>
                 <i class="braking-meter__cursor" id="braking-cursor"></i>
               </div>
-              <p class="skill-instruction" id="braking-status">Iniciá la medición y preparate para frenar.</p>
+              <p class="skill-instruction" id="braking-status"></p>
               <button class="reaction-button braking-button" type="button" id="braking-button">INICIAR MEDICIÓN</button>
               <div class="reaction-result" id="braking-result" hidden></div>
             </div>
@@ -435,7 +430,7 @@
                 <button type="button" data-simon-pad="2" aria-label="Señal tres"><span>3</span></button>
                 <button type="button" data-simon-pad="3" aria-label="Señal cuatro"><span>4</span></button>
               </div>
-              <p class="skill-instruction" id="simon-status">Memorizá la secuencia de señales del ingeniero.</p>
+              <p class="skill-instruction" id="simon-status"></p>
               <button class="reaction-button" type="button" id="simon-start-button">MOSTRAR SECUENCIA</button>
               <div class="reaction-result" id="simon-result" hidden></div>
             </div>
@@ -443,7 +438,7 @@
             <div class="skill-game-panel memory-game" id="memory-game-panel" hidden>
               <div class="memory-hud"><span>PAREJAS <b id="memory-pairs">0/6</b></span><span>ERRORES <b id="memory-attempts">0/5</b></span></div>
               <div class="memory-grid" id="memory-grid" aria-label="Memotest de piezas de carrera"></div>
-              <p class="skill-instruction" id="memory-status">Encontrá las seis parejas. El quinto error termina la prueba.</p>
+              <p class="skill-instruction" id="memory-status"></p>
               <button class="reaction-button" type="button" id="memory-start-button">MEZCLAR Y EMPEZAR</button>
               <div class="reaction-result" id="memory-result" hidden></div>
             </div>
@@ -454,7 +449,7 @@
                 <strong id="challenge-counter">LISTO</strong>
               </div>
               <div class="challenge-arena" id="challenge-arena" aria-live="polite"></div>
-              <p class="skill-instruction" id="challenge-status">Leé la consigna y comenzá cuando estés preparado.</p>
+              <p class="skill-instruction" id="challenge-status"></p>
               <button class="reaction-button challenge-start" type="button" id="challenge-start-button">INICIAR PRUEBA</button>
               <div class="reaction-result" id="challenge-result" hidden></div>
             </div>

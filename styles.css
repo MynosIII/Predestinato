@@ -35,6 +35,7 @@ button, select { cursor: pointer; }
   position: relative;
   min-height: 100vh;
   overflow: hidden;
+  overflow: clip;
   padding: 0 clamp(22px, 5vw, 78px) 28px;
   background: var(--bg);
 }
@@ -274,8 +275,9 @@ button, select { cursor: pointer; }
 .team-card__check { position: absolute; right: 17px; top: 46px; width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid #4b515b; border-radius: 50%; color: transparent; }
 .team-card__check svg { width: 13px; fill: none; stroke: currentColor; stroke-width: 2; }
 .team-option input:checked + .team-card .team-card__check { color: #090a0d; border-color: var(--amber); background: var(--amber); }
-.team-selection-summary { min-height: 56px; margin: 20px 0 14px; display: flex; align-items: center; justify-content: center; padding: 12px 16px; border: 1px solid #262a31; color: #737984; background: rgba(5,6,8,.55); font: 700 10px/1.4 var(--display); letter-spacing: .1em; text-align: center; }
+.team-selection-summary { min-height: 56px; margin: 20px 0 14px; display: block; padding: 12px 16px; border: 1px solid #262a31; color: #737984; background: rgba(5,6,8,.55); font: 700 10px/1.4 var(--display); letter-spacing: .1em; text-align: center; }
 .team-selection-summary strong { color: var(--text); }
+.team-selection-summary .is-warning { color: #ff6b63; }
 .primary-button:disabled { cursor: not-allowed; opacity: .34; filter: grayscale(.4); }
 .style-picker--standalone { margin-top: 0; }
 .style-picker--standalone .style-card { min-height: 210px; }
@@ -567,8 +569,11 @@ button, select { cursor: pointer; }
 .prestige-event-banner::after { content: "P1"; position: absolute; right: 18px; bottom: -15px; color: rgba(255,224,125,.08); font: italic 900 78px/.8 var(--display); }
 .prestige-event-banner span, .prestige-event-banner strong { display: block; position: relative; z-index: 1; }
 .prestige-event-banner span { color: #e8c45d; font: 800 9px/1 var(--display); letter-spacing: .14em; }
+/* The event name is already the stage title right above. */
+#prestige-event-name { display: none; }
 .prestige-event-banner strong { margin-top: 8px; color: white; font: italic 900 30px/.95 var(--display); }
 .prestige-event-banner p { max-width: 680px; position: relative; z-index: 1; margin: 8px 0 0 !important; color: #c8c2ae !important; font-size: 11px !important; line-height: 1.5 !important; }
+.skill-instruction:empty { display: none; }
 .skill-instruction { margin: 15px 0 !important; color: #c4c7cd !important; font: 700 11px/1.5 var(--display); letter-spacing: .06em; text-align: center; }
 .braking-brief { padding: 19px 21px; border: 1px solid #3b434e; border-top: 3px solid var(--red); background: linear-gradient(120deg, rgba(225,6,0,.08), #17171e 46%); }
 .braking-brief span, .braking-brief strong { display: block; }
