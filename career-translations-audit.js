@@ -86,3 +86,8 @@ window.GAME_TRANSLATIONS.push(
 );
 // Reaction copy is followed by the event result in the same text node; match it before the shorter template.
 window.GAME_TRANSLATIONS.unshift(['You reacted in {0} seconds using a {1} strategy. {2}','Reaccionaste en {0} segundos con una estrategia {1}. {2}']);
+window.GAME_TRANSLATIONS.push(
+  ['Average position {0} in {1} races.','Posición media {0} en {1} carreras.'],
+  ['{0} podiums and {1} points.','{0} podios y {1} puntos.'],
+  ['1 podium and {0} points.','1 podio y {0} puntos.']
+);
