@@ -3729,6 +3729,7 @@ function populateCareerEndSummary() {
 }
 
 function showFinancialGameOver(cheapestOffer) {
+  gameState.careerEndStatus = "broke";
   const quote = cheapestOffer ? bestMarketFinancingQuote(cheapestOffer, gameState.marketProgramOffers) : null;
   populateCareerEndSummary();
   careerEndKicker.textContent = "GAME OVER · FIN DE LA CARRERA";
@@ -3740,6 +3741,7 @@ function showFinancialGameOver(cheapestOffer) {
 }
 
 function showUnpaidSeatGameOver() {
+  gameState.careerEndStatus = "broke";
   populateCareerEndSummary();
   careerEndKicker.textContent = "GAME OVER · FIN DE LA CARRERA";
   careerEndTitle.textContent = "Te quedaste sin plata";
@@ -3748,6 +3750,7 @@ function showUnpaidSeatGameOver() {
 }
 
 function showPlayerRetirement() {
+  gameState.careerEndStatus = "retired";
   populateCareerEndSummary();
   careerEndKicker.textContent = "FINAL DE LA CARRERA PROFESIONAL";
   careerEndTitle.textContent = "La última vuelta";
@@ -6363,3 +6366,159 @@ setCountry("", false);
 updateIdentityPreview();
 renderStore();
 route();
+
+/* ---------- Sharing a career ----------
+ * The game has no server, so the career is posted to Telemetry One, which keeps it, gives it its own page and
+ * draws its picture. Inside the site's iframe the referrer names the site; played on its own, it posts to
+ * telemetry-one.com.
+ */
+const SHARE_DEFAULT_HOST = "https://telemetry-one.com";
+const SHARE_HOSTS = [SHARE_DEFAULT_HOST, "https://www.telemetry-one.com", "https://telemetry-1.vercel.app"];
+const shareCache = new Map();
+
+function shareHost() {
+  try {
+    const params = new URLSearchParams(location.search);
+    const forced = params.get("shareHost");
+    if (forced && /^http:\/\/localhost(:\d+)?$/.test(forced)) return forced;
+    const referrer = document.referrer ? new URL(document.referrer).origin : "";
+    if (window.parent !== window && (SHARE_HOSTS.includes(referrer) || /^http:\/\/localhost(:\d+)?$/.test(referrer))) return referrer;
+  } catch {}
+  return SHARE_DEFAULT_HOST;
+}
+
+function shareLanguage() {
+  try {
+    const language = new URLSearchParams(location.search).get("lang") || localStorage.getItem("telemetry-language");
+    return language === "en" ? "en" : "es";
+  } catch {
+    return "es";
+  }
+}
+
+function careerSharePayload(status) {
+  const int = (value) => Math.max(0, Math.round(Number(value) || 0));
+  const results = gameState.careerResults;
+  return {
+    v: 1,
+    name: nameInput.value.trim() || "Piloto",
+    code: codeInput.value.trim().slice(0, 4),
+    number: Math.min(999, int(numberInput.value)),
+    country: countrySelect.value || "",
+    rating: Math.min(100, int(careerAverage())),
+    age: Math.min(99, Math.max(5, int(gameState.age))),
+    status,
+    capital: Math.round(Number(gameState.budget) || 0),
+    totals: {
+      seasons: gameState.careerHistory.length,
+      races: int(results.races),
+      wins: int(results.wins),
+      podiums: int(results.podiums),
+      titles: int(results.titles)
+    },
+    history: gameState.careerHistory
+      .filter((season) => Number(season.position) >= 1)
+      .slice(-100)
+      .map((season) => ({
+        year: int(season.year),
+        age: Math.min(99, Math.max(5, int(season.age))),
+        team: String(season.teamName || "").slice(0, 60),
+        championship: String(season.championship || "").slice(0, 70),
+        pos: Math.min(200, int(season.position)),
+        races: Math.min(100, int(season.races)),
+        wins: Math.min(100, int(season.wins)),
+        podiums: Math.min(100, int(season.podiums)),
+        points: Math.min(100000, int(season.points)),
+        titles: season.titles ? 1 : 0
+      }))
+  };
+}
+
+function saveCareerShare(status) {
+  const payload = careerSharePayload(status);
+  const key = JSON.stringify(payload);
+  if (!shareCache.has(key)) {
+    const host = shareHost();
+    const lang = shareLanguage();
+    const request = fetch(`${host}/api/predestinado/carreras`, { method: "POST", headers: { "Content-Type": "application/json" }, body: key })
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+      .then((data) => ({
+        id: data.id,
+        url: `${host}${lang === "en" ? "/en" : ""}/juegos/predestinato/carrera/${data.id}`,
+        image: `${host}/api/predestinado/carreras/${data.id}/imagen?formato=ig${lang === "en" ? "&lang=en" : ""}`
+      }))
+      .catch((error) => { shareCache.delete(key); throw error; });
+    shareCache.set(key, request);
+  }
+  return { payload, saved: shareCache.get(key) };
+}
+
+function careerShareText(payload) {
+  const { wins, titles } = payload.totals;
+  return shareLanguage() === "en"
+    ? `${payload.name} in El Predestinado: ${titles} ${titles === 1 ? "title" : "titles"}, ${wins} ${wins === 1 ? "win" : "wins"}.`
+    : `${payload.name} en El Predestinado: ${titles} ${titles === 1 ? "título" : "títulos"}, ${wins} ${wins === 1 ? "victoria" : "victorias"}.`;
+}
+
+document.querySelectorAll("[data-career-share]").forEach((box) => {
+  const note = box.querySelector("small");
+  const say = (es, en) => { note.textContent = shareLanguage() === "en" ? en : es; };
+  box.addEventListener("click", async (event) => {
+    const button = event.target.closest("button[data-share]");
+    if (!button) return;
+    const kind = button.dataset.share;
+    const status = box.dataset.careerShare === "end" ? (gameState.careerEndStatus || "retired") : "active";
+    const { payload, saved } = saveCareerShare(status);
+    const text = careerShareText(payload);
+    // The tab opens on the click itself (later would be a blocked popup) and goes to the address once the link exists.
+    const tab = kind === "x" || kind === "whatsapp" ? window.open("", "_blank") : null;
+    if (tab) tab.opener = null;
+    let link;
+    try {
+      if (kind === "image") say("Preparando la imagen…", "Preparing the image…");
+      link = await saved;
+    } catch {
+      if (tab) tab.close();
+      say("No se pudo compartir. Probá de nuevo.", "Couldn't share. Try again.");
+      return;
+    }
+    if (kind === "x" || kind === "whatsapp") {
+      const address = kind === "x"
+        ? `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(link.url)}`
+        : `https://wa.me/?text=${encodeURIComponent(`${text} ${link.url}`)}`;
+      if (tab) tab.location.href = address;
+      else window.open(address, "_blank", "noopener");
+      return;
+    }
+    if (kind === "copy") {
+      try {
+        await navigator.clipboard.writeText(link.url);
+        say("Link copiado.", "Link copied.");
+      } catch {
+        note.textContent = link.url;
+      }
+      return;
+    }
+    try {
+      const response = await fetch(link.image);
+      if (!response.ok) throw new Error(String(response.status));
+      const blob = await response.blob();
+      const file = new File([blob], `predestinado-${link.id}.png`, { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], text: `${text} ${link.url}` }).catch(() => undefined);
+      } else {
+        const href = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.download = file.name;
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(href), 2000);
+      }
+      note.textContent = "";
+    } catch {
+      say("No se pudo crear la imagen. Probá de nuevo.", "Couldn't make the image. Try again.");
+    }
+  });
+});
