@@ -1589,3 +1589,12 @@ body.is-touring { overflow: hidden; }
   .standings-driver strong,
   .standings-team-name strong { font-size: 12px; }
 }
+
+/* Sharing a career: profile dialog and end of career. */
+.career-share { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 14px 28px 4px; padding: 12px 0; border-top: 1px solid #282f38; }
+.retirement-dialog .career-share { margin: 0 0 20px; }
+.career-share > span { margin-right: 6px; color: #737b86; font: 700 9px/1 var(--display); letter-spacing: .09em; }
+.career-share button { min-height: 34px; padding: 0 13px; border: 1px solid #3a414c; color: #fff; background: #11161c; font: 700 11px/1 var(--display); letter-spacing: .06em; cursor: pointer; }
+.career-share button:hover { border-color: #8a929e; }
+.career-share small { flex-basis: 100%; min-height: 1em; color: #9299a4; font-size: 11px; text-align: center; word-break: break-all; }
+.career-share small:empty { display: none; }

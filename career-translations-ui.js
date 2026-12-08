@@ -1,5 +1,8 @@
 Object.assign(window.GAME_TRANSLATION_FRAGMENTS,Object.fromEntries(`
 Abrir el perfil y el historial del piloto|Open driver profile and history
+Compartir la carrera|Share the career
+Copiar link|Copy link
+Imagen para Instagram|Image for Instagram
 Resumen económico|Financial summary
 Abrir sponsors|Open sponsors
 Abrir tienda|Open store
